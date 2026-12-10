@@ -475,13 +475,42 @@ export class CollectionScene extends Phaser.Scene {
 
       this.detailOverlay.add([lvBtn, starBtn, gearBtn]);
     } else {
+      const unlockCost = SaveManager.getShardUnlockCost(hero.rarity);
+      const canUnlockShards = bonuses.shards >= unlockCost;
+      const shardUnlockBtn = createButton(
+        this,
+        132,
+        610,
+        186,
+        40,
+        `★ Хэлтэрхий (${bonuses.shards}/${unlockCost})`,
+        () => {
+          const res = SaveManager.unlockHeroWithShards(hero);
+          if (res.ok) {
+            SoundFX.ultimate();
+            this.renderGrid();
+            this.openHeroDetails(hero, true);
+          } else {
+            SoundFX.click();
+          }
+        },
+        {
+          disabled: !canUnlockShards,
+          fillColor: 0x064e3b,
+          borderColor: COLORS.emerald,
+          textColor: '#6ee7b7',
+          fontSize: '10.5px',
+          radius: 8,
+        }
+      );
+
       const gachaBtn = createButton(
         this,
-        GAME_WIDTH / 2,
+        326,
         610,
-        290,
+        172,
         40,
-        '✨ ДУУДЛАГААС (GACHA) СУГАЛЖ АВАХ',
+        '✨ ДУУДЛАГА (GACHA)',
         () => {
           SoundFX.click();
           this.scene.start('SummonScene');
@@ -490,11 +519,11 @@ export class CollectionScene extends Phaser.Scene {
           fillColor: 0x7c2d12,
           borderColor: COLORS.goldBright,
           textColor: '#fef08a',
-          fontSize: '11.5px',
+          fontSize: '10.5px',
           radius: 8,
         }
       );
-      this.detailOverlay.add(gachaBtn);
+      this.detailOverlay.add([shardUnlockBtn, gachaBtn]);
     }
 
     const voiceBtn = createButton(

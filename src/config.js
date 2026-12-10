@@ -7,6 +7,7 @@ import { InventoryScene } from './scenes/InventoryScene.js';
 import { LobbyScene } from './scenes/LobbyScene.js';
 import { PreloadScene } from './scenes/PreloadScene.js';
 import { ResultScene } from './scenes/ResultScene.js';
+import { SilkRoadEventScene } from './scenes/SilkRoadEventScene.js';
 import { SummonScene } from './scenes/SummonScene.js';
 import { TeamScene } from './scenes/TeamScene.js';
 import { GAME_HEIGHT, GAME_WIDTH } from './ui/Theme.js';
@@ -30,6 +31,7 @@ export const phaserConfig = {
     CollectionScene,
     CampaignScene,
     SummonScene,
+    SilkRoadEventScene,
     BattleScene,
     ResultScene,
   ],

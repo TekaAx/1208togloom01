@@ -1,5 +1,10 @@
 const inflightKeys = new Set();
 
+function isSceneReady(scene) {
+  const status = scene?.sys?.settings?.status;
+  return Boolean(scene?.scene && scene?.sys && (status === 4 || status === 5 || scene.scene.isActive()));
+}
+
 export function ensureHeroTextures(scene, cardIds, heroesData, onComplete) {
   if (!scene || !scene.load || !scene.textures) return;
 
@@ -25,7 +30,7 @@ export function ensureHeroTextures(scene, cardIds, heroesData, onComplete) {
   if (queuedKeys.length === 0) {
     if (waitingOnInflight && typeof onComplete === 'function' && scene.load.isLoading()) {
       scene.load.once('complete', () => {
-        if (scene.scene?.isActive() && scene.sys?.isActive()) {
+        if (isSceneReady(scene)) {
           onComplete();
         }
       });
@@ -46,7 +51,7 @@ export function ensureHeroTextures(scene, cardIds, heroesData, onComplete) {
     for (const k of queuedKeys) inflightKeys.delete(k);
     scene.load?.off('filecomplete', onFileDone);
     scene.load?.off('loaderror', onFileErr);
-    if (typeof onComplete === 'function' && scene.scene?.isActive() && scene.sys?.isActive()) {
+    if (typeof onComplete === 'function' && isSceneReady(scene)) {
       onComplete();
     }
   });

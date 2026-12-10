@@ -1,7 +1,15 @@
 import Phaser from 'phaser';
 import { HeroCard } from '../ui/HeroCard.js';
-import { CLASS_STYLE, COLORS, GAME_WIDTH, createButton, createPanel } from '../ui/Theme.js';
-import { SaveManager } from '../utils/SaveManager.js';
+import { openStaminaRefillModal } from '../ui/StaminaModal.js';
+import {
+  CLASS_STYLE,
+  COLORS,
+  GAME_WIDTH,
+  createButton,
+  createClassIcon,
+  createPanel,
+} from '../ui/Theme.js';
+import { DIFFICULTY_CONFIG, SaveManager } from '../utils/SaveManager.js';
 import { SoundFX } from '../utils/SoundFX.js';
 import { ensureHeroTextures } from '../utils/TextureLoader.js';
 
@@ -10,24 +18,33 @@ export class TeamScene extends Phaser.Scene {
     super({ key: 'TeamScene' });
     this.selectedSlotIndex = 0;
     this.rosterPage = 0;
+    this.deployConfig = null;
+  }
+
+  init(data) {
+    this.deployConfig = data?.deployConfig || null;
   }
 
   create() {
     this.cameras.main.setBackgroundColor('#090b10');
     this.heroes = this.registry.get('heroesData') || [];
+    this.stages = this.registry.get('enemiesData') || [];
     this.heroMap = new Map(this.heroes.map((h) => [h.card_id, h]));
 
+    const isDeploy = Boolean(this.deployConfig);
+    const save = SaveManager.load();
+
     // Header
-    createPanel(this, 0, 0, GAME_WIDTH, 54, {
+    createPanel(this, 0, 0, GAME_WIDTH, 48, {
       fillColor: 0x0e121b,
       borderColor: COLORS.goldDark,
       radius: 0,
     });
 
     this.add
-      .text(GAME_WIDTH / 2, 27, 'БАГ БҮРДҮҮЛЭХ (2×3 ЖАГСААЛ)', {
+      .text(GAME_WIDTH / 2, 24, isDeploy ? 'ТУЛААНЫ БЭЛТГЭЛ (6 БААТАР)' : 'БАГ БҮРДҮҮЛЭХ (2×3)', {
         fontFamily: '"Cinzel", serif',
-        fontSize: '15px',
+        fontSize: '12.5px',
         fontStyle: 'bold',
         color: COLORS.textGold,
       })
@@ -35,72 +52,181 @@ export class TeamScene extends Phaser.Scene {
 
     createButton(
       this,
-      44,
-      27,
-      68,
-      32,
+      42,
+      24,
+      66,
+      28,
       '← Буцах',
       () => {
         SoundFX.click();
-        this.scene.start('LobbyScene');
+        if (this.deployConfig?.returnScene === 'CampaignScene') {
+          this.scene.start('CampaignScene', { initialTab: this.deployConfig.returnTab || 'CAMPAIGN' });
+        } else {
+          this.scene.start('LobbyScene');
+        }
       },
-      { fontSize: '11px', borderColor: COLORS.ironBorder, textColor: '#e2e8f0' }
+      { fontSize: '10.5px', borderColor: COLORS.ironBorder, textColor: '#e2e8f0' }
     );
 
     createButton(
       this,
-      GAME_WIDTH - 52,
-      27,
-      82,
-      32,
-      'Авто Өрөх',
+      GAME_WIDTH - 46,
+      24,
+      74,
+      28,
+      '⚡ Авто Өрөх',
       () => {
         SoundFX.click();
         this.autoAssembleBestTeam();
       },
-      { fontSize: '11px', fillColor: 0x1e293b }
+      { fontSize: '9.5px', fillColor: 0x1e293b }
     );
 
-    this.slotContainers = [];
-    this.rosterContainer = this.add.container(0, 0);
+    // Resolve target stage info if deploying into battle
+    const targetStage =
+      this.deployConfig?.stageConfig ||
+      this.stages.find((s) => s.stage_id === (this.deployConfig?.stageId || save.selectedStage || 1)) ||
+      this.stages[0];
+    this.targetStage = targetStage;
+    this.activeDifficulty =
+      this.deployConfig?.difficulty || save.selectedDifficulty || 'NORMAL';
 
-    this.powerText = this.add
-      .text(GAME_WIDTH / 2, 70, '', {
+    if (isDeploy && targetStage) {
+      const diffCfg = DIFFICULTY_CONFIG[this.activeDifficulty] || DIFFICULTY_CONFIG.NORMAL;
+      const isCamp = (this.deployConfig?.mode || 'CAMPAIGN') === 'CAMPAIGN';
+      const stamCost = isCamp ? (targetStage.staminaCost || (targetStage.isBossStage ? 12 : 6)) : 0;
+
+      createPanel(this, 14, 52, GAME_WIDTH - 28, 46, {
+        fillColor: 0x121827,
+        borderColor: this.deployConfig.mode === 'WORLD_BOSS' ? COLORS.crimson : COLORS.goldDark,
+        borderWidth: 1.5,
+        radius: 8,
+      });
+
+      this.add
+        .text(24, 58, `⚔️ ${targetStage.name_mn}`.slice(0, 34), {
+          fontFamily: '"Plus Jakarta Sans", sans-serif',
+          fontSize: '10.5px',
+          fontStyle: 'bold',
+          color: '#fef08a',
+        })
+        .setOrigin(0, 0);
+
+      const subPrefix = isCamp ? `[${diffCfg.label_mn} · 3 Дав · ⚡${stamCost}] ` : '';
+      const terrainStr = targetStage.terrain
+        ? `${subPrefix}${targetStage.terrain.icon || '🌍'} ${targetStage.terrain.name_mn}`
+        : `${subPrefix}${targetStage.region_mn || ''}`;
+      this.add
+        .text(24, 75, terrainStr.slice(0, 38), {
+          fontFamily: '"Plus Jakarta Sans", sans-serif',
+          fontSize: '9px',
+          color: '#38bdf8',
+        })
+        .setOrigin(0, 0);
+
+      const enemySlots = (targetStage.enemy_slots || []).slice(0, 6);
+      this.add
+        .text(GAME_WIDTH - 22, 58, isCamp ? '3-Р ДАВАЛГАА' : 'ДАЙСНЫ БҮРЭЛДЭХҮҮН', {
+          fontFamily: '"JetBrains Mono", monospace',
+          fontSize: '7.5px',
+          color: '#fca5a5',
+        })
+        .setOrigin(1, 0);
+
+      enemySlots.forEach((slot, i) => {
+        const eh = this.heroMap.get(slot.card_id);
+        const ix = GAME_WIDTH - 30 - (enemySlots.length - 1 - i) * 19;
+        createClassIcon(this, eh?.combat_class || 'Swordsman', ix, 80, 16);
+      });
+    }
+
+    // 3 Saved Formation Presets Row
+    const presetY = isDeploy ? 114 : 66;
+    this.presetBtns = [];
+    const presetLabels = ['1. Тэнцвэр', '2. Морьт', '3. Хамгаалалт'];
+    presetLabels.forEach((lbl, idx) => {
+      const bx = 80 + idx * 145;
+      const btn = createButton(
+        this,
+        bx,
+        presetY,
+        136,
+        24,
+        lbl,
+        () => {
+          SoundFX.click();
+          SaveManager.selectFormationPreset(idx);
+          this.refreshAll();
+        },
+        { fontSize: '9.5px', fillColor: 0x1e293b, borderColor: COLORS.ironBorder }
+      );
+      this.presetBtns.push(btn);
+    });
+
+    // 4-Metric Team Stats Strip (POWER / HP / ATK / SPD)
+    const statsY = isDeploy ? 142 : 94;
+    createPanel(this, 14, statsY - 11, GAME_WIDTH - 28, 22, {
+      fillColor: 0x0d121d,
+      borderColor: COLORS.ironBorder,
+      radius: 6,
+    });
+    this.statsText = this.add
+      .text(GAME_WIDTH / 2, statsY, '', {
         fontFamily: '"JetBrains Mono", monospace',
-        fontSize: '12px',
+        fontSize: '9.5px',
         fontStyle: 'bold',
         color: '#34d399',
       })
       .setOrigin(0.5);
 
-    this.hintText = this.add
-      .text(GAME_WIDTH / 2, 88, 'Эхлээд дээрх 6 нүднээс нэгийг сонгоод доороос баатраа дарж тавь.', {
-        fontFamily: '"Plus Jakarta Sans", sans-serif',
-        fontSize: '11px',
-        color: COLORS.textMuted,
-      })
-      .setOrigin(0.5);
+    this.slotContainers = [];
+    this.rosterContainer = this.add.container(0, 0);
+
+    this.frontRowY = isDeploy ? 214 : 172;
+    this.backRowY = isDeploy ? 320 : 284;
+    this.rosterTopY = isDeploy ? 378 : 348;
+    this.rosterRow1Y = isDeploy ? 458 : 434;
+    this.rosterRow2Y = isDeploy ? 592 : 576;
 
     this.add
-      .text(18, 104, 'УРД ЭГНЭЭ (Танк · Илдчин · Морьт)', {
+      .text(16, this.frontRowY - 56, 'УРД ЭГНЭЭ (Танк · Илдчин · Морьт)', {
         fontFamily: '"JetBrains Mono", monospace',
-        fontSize: '10px',
+        fontSize: '9px',
         color: COLORS.textGold,
       })
       .setOrigin(0, 0);
 
-    this.add
-      .text(18, 240, 'АРЫН ЭГНЭЭ (Харваач · Стратегич · Эмч)', {
+    this.frontCountText = this.add
+      .text(GAME_WIDTH - 16, this.frontRowY - 56, '3 / 3', {
         fontFamily: '"JetBrains Mono", monospace',
-        fontSize: '10px',
+        fontSize: '9.5px',
+        fontStyle: 'bold',
+        color: '#fef08a',
+      })
+      .setOrigin(1, 0);
+
+    this.add
+      .text(16, this.backRowY - 56, 'АРЫН ЭГНЭЭ (Харваач · Стратегич · Эмч)', {
+        fontFamily: '"JetBrains Mono", monospace',
+        fontSize: '9px',
         color: '#38bdf8',
       })
       .setOrigin(0, 0);
 
-    this.pageText = this.add
-      .text(GAME_WIDTH / 2, 706, '', {
+    this.backCountText = this.add
+      .text(GAME_WIDTH - 16, this.backRowY - 56, '3 / 3', {
         fontFamily: '"JetBrains Mono", monospace',
-        fontSize: '11px',
+        fontSize: '9.5px',
+        fontStyle: 'bold',
+        color: '#7dd3fc',
+      })
+      .setOrigin(1, 0);
+
+    const pageY = 684;
+    this.pageText = this.add
+      .text(GAME_WIDTH / 2, pageY, '', {
+        fontFamily: '"JetBrains Mono", monospace',
+        fontSize: '10.5px',
         color: COLORS.textMuted,
       })
       .setOrigin(0.5);
@@ -108,9 +234,9 @@ export class TeamScene extends Phaser.Scene {
     createButton(
       this,
       78,
-      706,
+      pageY,
       90,
-      32,
+      28,
       '◀ Өмнөх',
       () => {
         SoundFX.click();
@@ -119,50 +245,161 @@ export class TeamScene extends Phaser.Scene {
           this.renderRoster();
         }
       },
-      { fontSize: '11px', borderColor: COLORS.ironBorder }
+      { fontSize: '10.5px', borderColor: COLORS.ironBorder }
     );
 
     createButton(
       this,
       GAME_WIDTH - 78,
-      706,
+      pageY,
       90,
-      32,
+      28,
       'Дараах ▶',
       () => {
         SoundFX.click();
-        const save = SaveManager.load();
-        const maxPage = Math.max(0, Math.ceil(save.ownedHeroes.length / 6) - 1);
+        const latest = SaveManager.load();
+        const maxPage = Math.max(0, Math.ceil(latest.ownedHeroes.length / 6) - 1);
         if (this.rosterPage < maxPage) {
           this.rosterPage += 1;
           this.renderRoster();
         }
       },
-      { fontSize: '11px', borderColor: COLORS.ironBorder }
+      { fontSize: '10.5px', borderColor: COLORS.ironBorder }
     );
 
-    createButton(
+    // Validation status prompt right above Start Battle
+    this.validationText = this.add
+      .text(GAME_WIDTH / 2, 712, '', {
+        fontFamily: '"Plus Jakarta Sans", sans-serif',
+        fontSize: '10px',
+        fontStyle: 'bold',
+        color: '#34d399',
+      })
+      .setOrigin(0.5);
+
+    // Bottom Row: Auto/Manual Switch + Validated START BATTLE Confirmation Button
+    const isAuto = save.autoBattle !== false;
+    this.autoToggleBtn = createButton(
       this,
-      GAME_WIDTH / 2,
-      760,
-      GAME_WIDTH - 36,
+      92,
+      756,
+      152,
       46,
-      '⚔️ ЭНЭ БАГААР ТУЛААНД ОРОХ',
+      isAuto ? '🤖 АВТО: АСААЛТ' : '🎮 ГАР УДИРДЛАГА',
       () => {
         SoundFX.click();
-        const save = SaveManager.load();
-        this.scene.start('BattleScene', { stageId: save.selectedStage || 1 });
+        const updated = SaveManager.update((d) => {
+          d.autoBattle = !(d.autoBattle !== false);
+          d.autoBattleExplicitlySet = true;
+          return d;
+        });
+        const on = updated.autoBattle !== false;
+        this.autoToggleBtn.setButtonState({
+          newLabel: on ? '🤖 АВТО: АСААЛТ' : '🎮 ГАР УДИРДЛАГА',
+        });
       },
+      {
+        fillColor: isAuto ? 0x064e3b : 0x1e293b,
+        borderColor: isAuto ? COLORS.emerald : COLORS.ironBorder,
+        textColor: isAuto ? '#6ee7b7' : '#e2e8f0',
+        fontSize: '10.5px',
+      }
+    );
+
+    this.startBattleBtn = createButton(
+      this,
+      298,
+      756,
+      236,
+      46,
+      '⚔️ START BATTLE (6/6)',
+      () => this.onConfirmStartBattle(targetStage),
       {
         fillColor: 0x7c2d12,
         hoverColor: 0x9a3412,
         borderColor: COLORS.goldBright,
         textColor: '#fef08a',
-        fontSize: '14px',
+        fontSize: '12.5px',
         fontFamily: '"Cinzel", serif',
       }
     );
 
+    this.refreshAll();
+  }
+
+  onConfirmStartBattle(targetStage) {
+    const latest = SaveManager.load();
+    const check = SaveManager.validateTeamFormation(latest);
+    if (!check.isValid) {
+      SoundFX.click();
+      this.validationText.setText(`⚠️ ${check.reason}`).setColor('#f87171');
+      return;
+    }
+
+    const mode = this.deployConfig?.mode || 'CAMPAIGN';
+    const diff = this.deployConfig?.difficulty || latest.selectedDifficulty || 'NORMAL';
+
+    if (mode === 'CAMPAIGN') {
+      if (targetStage?.isBossStage) {
+        const bStat = SaveManager.getDailyBossStatus(targetStage.stage_id, diff, latest);
+        if (bStat.remaining <= 0) {
+          SoundFX.click();
+          openStaminaRefillModal(
+            this,
+            () => this.renderFormation(),
+            {
+              bossReset: {
+                stageId: targetStage.stage_id,
+                difficulty: diff,
+                stageName: targetStage.name_mn,
+              },
+            }
+          );
+          return;
+        }
+      }
+
+      const stamCost = targetStage?.staminaCost || (targetStage?.isBossStage ? 12 : 6);
+      const stamRes = SaveManager.consumeStamina(stamCost);
+      if (!stamRes.ok) {
+        SoundFX.click();
+        this.validationText.setText(`⚠️ ${stamRes.error}`).setColor('#f87171');
+        openStaminaRefillModal(this, () => this.renderFormation());
+        return;
+      }
+    }
+
+    SoundFX.commanderOrder();
+    const lockedTeam = [...latest.teamSlots];
+    if (this.deployConfig) {
+      this.scene.start('BattleScene', {
+        mode,
+        difficulty: diff,
+        stageId: this.deployConfig.stageId || targetStage?.stage_id || 1,
+        stageConfig: this.deployConfig.stageConfig || null,
+        towerFloor: this.deployConfig.towerFloor || 1,
+        lockedFormation: lockedTeam,
+      });
+    } else {
+      this.scene.start('BattleScene', {
+        mode: 'CAMPAIGN',
+        difficulty: diff,
+        stageId: latest.selectedStage || 1,
+        lockedFormation: lockedTeam,
+      });
+    }
+  }
+
+  refreshAll() {
+    const save = SaveManager.load();
+    const presetLabels = ['1. Тэнцвэр', '2. Морьт', '3. Хамгаалалт'];
+    this.presetBtns?.forEach((btn, idx) => {
+      const isAct = save.activePresetIndex === idx;
+      btn.setButtonState({
+        newLabel: isAct ? `✓ ${presetLabels[idx]}` : presetLabels[idx],
+        isDisabled: false,
+      });
+    });
     this.renderFormation();
     this.renderRoster();
   }
@@ -205,10 +442,12 @@ export class TeamScene extends Phaser.Scene {
 
     SaveManager.update((d) => {
       d.teamSlots = chosen;
+      if (Array.isArray(d.teamPresets) && d.teamPresets[d.activePresetIndex]) {
+        d.teamPresets[d.activePresetIndex].slots = [...chosen];
+      }
       return d;
     });
-    this.renderFormation();
-    this.renderRoster();
+    this.refreshAll();
   }
 
   renderFormation() {
@@ -219,7 +458,9 @@ export class TeamScene extends Phaser.Scene {
 
     const save = SaveManager.load();
     const colXs = [84, 225, 366];
-    const rowYs = [174, 310];
+    const rowYs = [this.frontRowY, this.backRowY];
+    const cardW = 118;
+    const cardH = this.deployConfig ? 86 : 94;
 
     const slotCards = [];
     for (let idx = 0; idx < 6; idx += 1) {
@@ -227,14 +468,15 @@ export class TeamScene extends Phaser.Scene {
       const col = idx % 3;
       const x = colXs[col];
       const y = rowYs[row];
-      const hero = this.heroMap.get(save.teamSlots[idx]);
-
+      const cardId = save.teamSlots[idx];
+      const hero = cardId ? this.heroMap.get(cardId) : null;
       const isSelected = this.selectedSlotIndex === idx;
+
       if (hero) {
         const card = new HeroCard(this, x, y, hero, {
           mode: 'battle',
-          width: 120,
-          height: 112,
+          width: cardW,
+          height: cardH,
           selected: isSelected,
           onClick: () => {
             SoundFX.click();
@@ -245,26 +487,118 @@ export class TeamScene extends Phaser.Scene {
         card.healthBar.setVisible(false);
         const cls = CLASS_STYLE[hero.combat_class] || CLASS_STYLE.Swordsman;
         const posLabel = this.add
-          .text(0, 44, `${idx + 1}-р нүд · ${cls.mn}`, {
+          .text(0, cardH / 2 - 7, `#${idx + 1} · ${cls.mn}`, {
             fontFamily: '"JetBrains Mono", monospace',
-            fontSize: '9px',
+            fontSize: '8px',
             color: isSelected ? '#fef08a' : '#94a3b8',
           })
           .setOrigin(0.5);
-        card.add(posLabel);
+
+        // Quick remove (✕) button in top-left corner of occupied slot
+        const removeBtn = this.add
+          .text(-cardW / 2 + 12, -cardH / 2 + 10, '✕', {
+            fontFamily: '"JetBrains Mono", monospace',
+            fontSize: '10px',
+            fontStyle: 'bold',
+            backgroundColor: '#7f1d1d',
+            color: '#fecaca',
+            padding: { x: 4, y: 1 },
+          })
+          .setOrigin(0.5)
+          .setInteractive({ useHandCursor: true });
+        removeBtn.on('pointerup', (ptr, lx, ly, ev) => {
+          ev?.stopPropagation?.();
+          SoundFX.click();
+          SaveManager.clearTeamSlot(idx);
+          this.selectedSlotIndex = idx;
+          this.refreshAll();
+        });
+
+        card.add([posLabel, removeBtn]);
         this.slotContainers.push(card);
         slotCards.push(card);
+      } else {
+        // Empty Formation Slot
+        const emptyBox = this.add.container(x, y);
+        const g = this.add.graphics();
+        g.fillStyle(0x0b0f18, 0.9);
+        g.fillRoundedRect(-cardW / 2, -cardH / 2, cardW, cardH, 8);
+        g.lineStyle(isSelected ? 2.5 : 1.5, isSelected ? COLORS.goldBright : 0x475569, 0.9);
+        g.strokeRoundedRect(-cardW / 2, -cardH / 2, cardW, cardH, 8);
+
+        const plusTxt = this.add
+          .text(0, -6, '+', {
+            fontFamily: '"Cinzel", serif',
+            fontSize: '22px',
+            fontStyle: 'bold',
+            color: isSelected ? '#fef08a' : '#64748b',
+          })
+          .setOrigin(0.5);
+
+        const emptyLbl = this.add
+          .text(0, 18, `#${idx + 1} СОНГОХ`, {
+            fontFamily: '"JetBrains Mono", monospace',
+            fontSize: '8.5px',
+            color: isSelected ? '#fde68a' : '#64748b',
+          })
+          .setOrigin(0.5);
+
+        emptyBox.add([g, plusTxt, emptyLbl]);
+        emptyBox.setSize(cardW, cardH);
+        emptyBox.setInteractive({ useHandCursor: true });
+        emptyBox.on('pointerup', () => {
+          SoundFX.click();
+          this.selectedSlotIndex = idx;
+          this.renderFormation();
+        });
+        this.slotContainers.push(emptyBox);
       }
     }
 
-    const totalPower = SaveManager.computeTeamPower(this.heroes, save.teamSlots);
-    this.powerText.setText(`БАГИЙН НИЙТ ХҮЧ: ${totalPower.toLocaleString()} PWR`);
+    const stats = SaveManager.computeTeamStats(this.heroes, save.teamSlots);
+    const check = SaveManager.validateTeamFormation(save);
 
-    ensureHeroTextures(this, save.teamSlots, this.heroes, () => {
-      for (const card of slotCards) {
-        if (card.scene) card.refreshPortraitTexture();
-      }
+    this.frontCountText.setText(`${check.frontCount} / 3`).setColor(check.frontCount === 3 ? '#fef08a' : '#f87171');
+    this.backCountText.setText(`${check.backCount} / 3`).setColor(check.backCount === 3 ? '#7dd3fc' : '#f87171');
+    this.statsText.setText(
+      `⚔️ ${stats.power.toLocaleString()} PWR  ·  ❤️ ${stats.totalHp.toLocaleString()}  ·  🗡️ ${stats.totalAtk.toLocaleString()}  ·  ⚡ ${stats.avgSpd}`
+    );
+
+    const mode = this.deployConfig?.mode || 'CAMPAIGN';
+    const stamCost =
+      mode === 'CAMPAIGN'
+        ? this.targetStage?.staminaCost || (this.targetStage?.isBossStage ? 12 : 6)
+        : 0;
+    const stamNow = SaveManager.getStaminaState(save).stamina;
+
+    if (check.isValid) {
+      const stamNote = mode === 'CAMPAIGN' ? ` · Хүнс: ${stamNow}/${100} (⚡${stamCost})` : '';
+      this.validationText
+        .setText(`✓ 6/6 Баатар бүрэн${stamNote}`)
+        .setColor(mode === 'CAMPAIGN' && stamNow < stamCost ? '#fbbf24' : '#34d399');
+    } else {
+      this.validationText.setText(`⚠️ ${check.reason}`).setColor('#f87171');
+    }
+
+    const startLabel = !check.isValid
+      ? `⏳ БААТАР ДУТУУ (${check.totalCount}/6)`
+      : mode === 'CAMPAIGN'
+      ? `⚔️ START BATTLE (⚡${stamCost})`
+      : '⚔️ START BATTLE (6/6)';
+
+    this.startBattleBtn.setButtonState({
+      newLabel: startLabel,
+      isDisabled: !check.isValid,
     });
+
+    const validIds = save.teamSlots.filter(Boolean);
+    if (validIds.length > 0) {
+      ensureHeroTextures(this, validIds, this.heroes, () => {
+        for (const card of slotCards) {
+          if (card.scene) card.refreshPortraitTexture();
+        }
+      });
+    }
   }
 
   renderRoster() {
@@ -280,12 +614,13 @@ export class TeamScene extends Phaser.Scene {
 
     const slice = ownedHeroes.slice(this.rosterPage * pageSize, (this.rosterPage + 1) * pageSize);
     const colXs = [84, 225, 366];
-    const rowYs = [466, 616];
+    const rowYs = [this.rosterRow1Y, this.rosterRow2Y];
+    const cardH = this.deployConfig ? 116 : 124;
 
     const header = this.add
-      .text(18, 376, `МИНИЙ ЦУГЛУУЛГА (${ownedHeroes.length} / ${this.heroes.length})`, {
+      .text(16, this.rosterTopY, `МИНИЙ ЭЗЭМШДЭГ КАРТУУД (${ownedHeroes.length} / ${this.heroes.length})`, {
         fontFamily: '"JetBrains Mono", monospace',
-        fontSize: '11px',
+        fontSize: '10px',
         color: COLORS.textGold,
       })
       .setOrigin(0, 0);
@@ -298,22 +633,24 @@ export class TeamScene extends Phaser.Scene {
       const inTeamIdx = save.teamSlots.indexOf(hero.card_id);
       const card = new HeroCard(this, colXs[c], rowYs[r], hero, {
         mode: 'roster',
-        width: 122,
-        height: 140,
+        width: 118,
+        height: cardH,
         selected: inTeamIdx !== -1,
         onClick: () => {
           SoundFX.click();
           SaveManager.setTeamSlot(this.selectedSlotIndex, hero.card_id);
-          this.selectedSlotIndex = (this.selectedSlotIndex + 1) % 6;
-          this.renderFormation();
-          this.renderRoster();
+          // Advance cursor to next empty slot if any, otherwise sequential next slot
+          const updatedSlots = SaveManager.load().teamSlots;
+          const nextEmpty = updatedSlots.indexOf(null);
+          this.selectedSlotIndex = nextEmpty !== -1 ? nextEmpty : (this.selectedSlotIndex + 1) % 6;
+          this.refreshAll();
         },
       });
       if (inTeamIdx !== -1) {
         const badge = this.add
-          .text(0, -56, `БАГТ #${inTeamIdx + 1}`, {
+          .text(0, -cardH / 2 + 10, `БАГТ #${inTeamIdx + 1}`, {
             fontFamily: '"JetBrains Mono", monospace',
-            fontSize: '9px',
+            fontSize: '8px',
             fontStyle: 'bold',
             backgroundColor: '#d4a84b',
             color: '#090b10',

@@ -1,363 +1,4245 @@
 [
   {
     "stage_id": 1,
-    "name_mn": "1. Хэрлэнгийн Тал Нутгийн Мөргөлдөөн",
-    "name_en": "Kherlen Steppe Skirmish",
-    "region_mn": "Монголын Тал Нутаг",
-    "difficulty": "Хялбар",
+    "chapter": 1,
+    "chapter_stage": 1,
+    "name_mn": "1. Хэрлэнгийн Харуулын Отряд",
+    "name_en": "Chapter 1 Stage 1",
+    "region_mn": "Монголын Өргөн Тал",
+    "difficulty": "Аян",
+    "isMidBoss": false,
+    "isFinalBoss": false,
+    "isBossStage": false,
+    "staminaCost": 6,
     "recommended_power": 3200,
     "background": "/src/assets/images/battlefield_mongol_steppe_1794995829528.jpg",
-    "rewards": { "gold": 450, "gems": 150 },
+    "rewards": {
+      "gold": 450,
+      "gems": 120
+    },
+    "shard_drops": {
+      "NORMAL": {
+        "pool": [
+          "HC018",
+          "HC005"
+        ],
+        "min": 1,
+        "max": 2,
+        "stones": 0
+      },
+      "HARD": {
+        "pool": [
+          "HC007",
+          "HC003"
+        ],
+        "min": 2,
+        "max": 3,
+        "stones": 2
+      },
+      "HELL": {
+        "pool": [
+          "HC022",
+          "HC001"
+        ],
+        "min": 2,
+        "max": 4,
+        "stones": 4
+      }
+    },
     "terrain": {
       "id": "STEPPE_WIND",
       "name_mn": "Талын Салхи",
       "icon": "🐎",
-      "desc_mn": "Морьт ба Харваач анги +12% ATK, +8 Speed",
+      "desc_mn": "Морьт ба Харваач +12% ATK, +8 Speed",
       "modifiers": [
-        { "classes": ["Cavalry", "Archer"], "atkPct": 0.12, "spdDelta": 8 }
+        {
+          "classes": [
+            "Cavalry",
+            "Archer"
+          ],
+          "atkPct": 0.12,
+          "spdDelta": 8
+        }
       ]
     },
-    "boss_dialogue": [
-      { "side": "enemy", "card_id": "HC020", "name": "Галл Туршуул", "line": "Хэрлэнгийн талд хэн зөвшөөрөлгүй цэрэг татав?!" },
-      { "side": "player", "card_id": "HC001", "name": "Чингис Хаан", "line": "Тэнгэр газар нийлж, тал нутаг миний тугийн дор нэгдэнэ!" }
+    "waves": [
+      {
+        "waveIndex": 1,
+        "name_mn": "Давалгаа 1/3 · Харуулууд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC020",
+            "levelScale": 0.53
+          },
+          {
+            "slot": 1,
+            "card_id": "HC040",
+            "levelScale": 0.53
+          },
+          {
+            "slot": 2,
+            "card_id": "HC030",
+            "levelScale": 0.53
+          },
+          {
+            "slot": 3,
+            "card_id": "HC010",
+            "levelScale": 0.53
+          }
+        ]
+      },
+      {
+        "waveIndex": 2,
+        "name_mn": "Давалгаа 2/3 · Элит Цэргүүд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC040",
+            "levelScale": 0.64
+          },
+          {
+            "slot": 1,
+            "card_id": "HC030",
+            "levelScale": 0.64
+          },
+          {
+            "slot": 2,
+            "card_id": "HC018",
+            "levelScale": 0.64
+          },
+          {
+            "slot": 3,
+            "card_id": "HC055",
+            "levelScale": 0.64
+          },
+          {
+            "slot": 4,
+            "card_id": "HC039",
+            "levelScale": 0.64
+          },
+          {
+            "slot": 5,
+            "card_id": "HC010",
+            "levelScale": 0.64
+          }
+        ]
+      },
+      {
+        "waveIndex": 3,
+        "name_mn": "Давалгаа 3/3 · Удирдагч",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC010",
+            "levelScale": 0.7,
+            "isBoss": false
+          },
+          {
+            "slot": 1,
+            "card_id": "HC040",
+            "levelScale": 0.7,
+            "isBoss": false
+          },
+          {
+            "slot": 2,
+            "card_id": "HC020",
+            "levelScale": 0.76,
+            "isBoss": true
+          },
+          {
+            "slot": 3,
+            "card_id": "HC018",
+            "levelScale": 0.7,
+            "isBoss": false
+          },
+          {
+            "slot": 4,
+            "card_id": "HC055",
+            "levelScale": 0.7,
+            "isBoss": false
+          },
+          {
+            "slot": 5,
+            "card_id": "HC039",
+            "levelScale": 0.7,
+            "isBoss": false
+          }
+        ]
+      }
     ],
     "enemy_slots": [
-      { "slot": 0, "card_id": "HC020", "levelScale": 0.68 },
-      { "slot": 1, "card_id": "HC040", "levelScale": 0.68 },
-      { "slot": 2, "card_id": "HC030", "levelScale": 0.68 },
-      { "slot": 3, "card_id": "HC010", "levelScale": 0.68 },
-      { "slot": 4, "card_id": "HC039", "levelScale": 0.68 },
-      { "slot": 5, "card_id": "HC020", "levelScale": 0.68 }
+      {
+        "slot": 0,
+        "card_id": "HC010",
+        "levelScale": 0.7,
+        "isBoss": false
+      },
+      {
+        "slot": 1,
+        "card_id": "HC040",
+        "levelScale": 0.7,
+        "isBoss": false
+      },
+      {
+        "slot": 2,
+        "card_id": "HC020",
+        "levelScale": 0.76,
+        "isBoss": true
+      },
+      {
+        "slot": 3,
+        "card_id": "HC018",
+        "levelScale": 0.7,
+        "isBoss": false
+      },
+      {
+        "slot": 4,
+        "card_id": "HC055",
+        "levelScale": 0.7,
+        "isBoss": false
+      },
+      {
+        "slot": 5,
+        "card_id": "HC039",
+        "levelScale": 0.7,
+        "isBoss": false
+      }
     ]
   },
   {
     "stage_id": 2,
-    "name_mn": "2. Шөнийн Ойн Манантай Отолт",
-    "name_en": "Misty Night Forest Ambush",
-    "region_mn": "Умардын Харанхуй Ой",
-    "difficulty": "Хялбар+",
-    "recommended_power": 4300,
-    "background": "/src/assets/images/battlefield_night_forest_mist_1794996053967.jpg",
-    "rewards": { "gold": 580, "gems": 180 },
+    "chapter": 1,
+    "chapter_stage": 2,
+    "name_mn": "2. Онон Голын Тагнуулууд",
+    "name_en": "Chapter 1 Stage 2",
+    "region_mn": "Монголын Өргөн Тал",
+    "difficulty": "Аян",
+    "isMidBoss": false,
+    "isFinalBoss": false,
+    "isBossStage": false,
+    "staminaCost": 6,
+    "recommended_power": 3950,
+    "background": "/src/assets/images/battlefield_mongol_steppe_1794995829528.jpg",
+    "rewards": {
+      "gold": 590,
+      "gems": 145
+    },
+    "shard_drops": {
+      "NORMAL": {
+        "pool": [
+          "HC027",
+          "HC006"
+        ],
+        "min": 1,
+        "max": 2,
+        "stones": 0
+      },
+      "HARD": {
+        "pool": [
+          "HC008",
+          "HC004"
+        ],
+        "min": 2,
+        "max": 3,
+        "stones": 2
+      },
+      "HELL": {
+        "pool": [
+          "HC023",
+          "HC002"
+        ],
+        "min": 2,
+        "max": 4,
+        "stones": 4
+      }
+    },
     "terrain": {
-      "id": "NIGHT_MIST",
-      "name_mn": "Шөнийн Манан",
-      "icon": "🌫️",
-      "desc_mn": "Туршуул +15% ATK, Харваач -10% ATK",
+      "id": "STEPPE_WIND",
+      "name_mn": "Ононгийн Эрэг",
+      "icon": "🏹",
+      "desc_mn": "Харваач +14% ATK, Морьт +6 Speed",
       "modifiers": [
-        { "classes": ["Assassin"], "atkPct": 0.15, "spdDelta": 6 },
-        { "classes": ["Archer"], "atkPct": -0.1 }
+        {
+          "classes": [
+            "Archer"
+          ],
+          "atkPct": 0.14
+        },
+        {
+          "classes": [
+            "Cavalry"
+          ],
+          "spdDelta": 6
+        }
       ]
     },
+    "waves": [
+      {
+        "waveIndex": 1,
+        "name_mn": "Давалгаа 1/3 · Харуулууд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC010",
+            "levelScale": 0.55
+          },
+          {
+            "slot": 1,
+            "card_id": "HC039",
+            "levelScale": 0.55
+          },
+          {
+            "slot": 2,
+            "card_id": "HC019",
+            "levelScale": 0.55
+          },
+          {
+            "slot": 3,
+            "card_id": "HC029",
+            "levelScale": 0.55
+          }
+        ]
+      },
+      {
+        "waveIndex": 2,
+        "name_mn": "Давалгаа 2/3 · Элит Цэргүүд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC010",
+            "levelScale": 0.66
+          },
+          {
+            "slot": 1,
+            "card_id": "HC030",
+            "levelScale": 0.66
+          },
+          {
+            "slot": 2,
+            "card_id": "HC020",
+            "levelScale": 0.66
+          },
+          {
+            "slot": 3,
+            "card_id": "HC072",
+            "levelScale": 0.66
+          },
+          {
+            "slot": 4,
+            "card_id": "HC029",
+            "levelScale": 0.66
+          },
+          {
+            "slot": 5,
+            "card_id": "HC055",
+            "levelScale": 0.66
+          }
+        ]
+      },
+      {
+        "waveIndex": 3,
+        "name_mn": "Давалгаа 3/3 · Удирдагч",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC055",
+            "levelScale": 0.72,
+            "isBoss": false
+          },
+          {
+            "slot": 1,
+            "card_id": "HC010",
+            "levelScale": 0.72,
+            "isBoss": false
+          },
+          {
+            "slot": 2,
+            "card_id": "HC056",
+            "levelScale": 0.78,
+            "isBoss": true
+          },
+          {
+            "slot": 3,
+            "card_id": "HC020",
+            "levelScale": 0.72,
+            "isBoss": false
+          },
+          {
+            "slot": 4,
+            "card_id": "HC072",
+            "levelScale": 0.72,
+            "isBoss": false
+          },
+          {
+            "slot": 5,
+            "card_id": "HC029",
+            "levelScale": 0.72,
+            "isBoss": false
+          }
+        ]
+      }
+    ],
     "enemy_slots": [
-      { "slot": 0, "card_id": "HC071", "levelScale": 0.74 },
-      { "slot": 1, "card_id": "HC137", "levelScale": 0.76 },
-      { "slot": 2, "card_id": "HC138", "levelScale": 0.76 },
-      { "slot": 3, "card_id": "HC020", "levelScale": 0.74 },
-      { "slot": 4, "card_id": "HC149", "levelScale": 0.76 },
-      { "slot": 5, "card_id": "HC039", "levelScale": 0.74 }
+      {
+        "slot": 0,
+        "card_id": "HC055",
+        "levelScale": 0.72,
+        "isBoss": false
+      },
+      {
+        "slot": 1,
+        "card_id": "HC010",
+        "levelScale": 0.72,
+        "isBoss": false
+      },
+      {
+        "slot": 2,
+        "card_id": "HC056",
+        "levelScale": 0.78,
+        "isBoss": true
+      },
+      {
+        "slot": 3,
+        "card_id": "HC020",
+        "levelScale": 0.72,
+        "isBoss": false
+      },
+      {
+        "slot": 4,
+        "card_id": "HC072",
+        "levelScale": 0.72,
+        "isBoss": false
+      },
+      {
+        "slot": 5,
+        "card_id": "HC029",
+        "levelScale": 0.72,
+        "isBoss": false
+      }
     ]
   },
   {
     "stage_id": 3,
-    "name_mn": "3. Уулын Хавцлын Даваа",
-    "name_en": "Mountain Gorge Pass",
-    "region_mn": "Спарта ба Грекийн Уулс",
-    "difficulty": "Дунд",
-    "recommended_power": 5400,
-    "background": "/src/assets/images/battlefield_mountain_gorge_pass_1794996096733.jpg",
-    "rewards": { "gold": 700, "gems": 210, "dropItemId": "eq_arm_lamellar" },
+    "chapter": 1,
+    "chapter_stage": 3,
+    "name_mn": "3. Бурхан Халдуны Бэл",
+    "name_en": "Chapter 1 Stage 3",
+    "region_mn": "Монголын Өргөн Тал",
+    "difficulty": "Аян",
+    "isMidBoss": false,
+    "isFinalBoss": false,
+    "isBossStage": false,
+    "staminaCost": 6,
+    "recommended_power": 4700,
+    "background": "/src/assets/images/battlefield_mongol_steppe_1794995829528.jpg",
+    "rewards": {
+      "gold": 730,
+      "gems": 170,
+      "dropItemId": "eq_arm_lamellar"
+    },
+    "shard_drops": {
+      "NORMAL": {
+        "pool": [
+          "HC028",
+          "HC007"
+        ],
+        "min": 1,
+        "max": 2,
+        "stones": 0
+      },
+      "HARD": {
+        "pool": [
+          "HC009",
+          "HC013"
+        ],
+        "min": 2,
+        "max": 3,
+        "stones": 2
+      },
+      "HELL": {
+        "pool": [
+          "HC032",
+          "HC011"
+        ],
+        "min": 2,
+        "max": 4,
+        "stones": 4
+      }
+    },
     "terrain": {
       "id": "MOUNTAIN_GORGE",
-      "name_mn": "Нарийн Хавцал",
+      "name_mn": "Уулын Бэл",
       "icon": "⛰️",
-      "desc_mn": "Жадчин ба Хамгаалагч +15% DEF, Морьт -12% ATK",
+      "desc_mn": "Хамгаалагч ба Жадчин +12% DEF",
       "modifiers": [
-        { "classes": ["Spearman", "Tank"], "defPct": 0.15 },
-        { "classes": ["Cavalry"], "atkPct": -0.12, "spdDelta": -6 }
+        {
+          "classes": [
+            "Tank",
+            "Spearman"
+          ],
+          "defPct": 0.12
+        }
       ]
     },
-    "boss_dialogue": [
-      { "side": "enemy", "card_id": "HC014", "name": "Леонид Хаан", "line": "Энэ нарийн хавцалд танай мянган морьтон ч багтахгүй!" },
-      { "side": "player", "card_id": "HC003", "name": "Сүбээдэй Баатар", "line": "Хавцал бүрийг тойрох арга бий. Урагшаа, цэргүүд ээ!" }
+    "waves": [
+      {
+        "waveIndex": 1,
+        "name_mn": "Давалгаа 1/3 · Харуулууд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC029",
+            "levelScale": 0.57
+          },
+          {
+            "slot": 1,
+            "card_id": "HC055",
+            "levelScale": 0.57
+          },
+          {
+            "slot": 2,
+            "card_id": "HC056",
+            "levelScale": 0.57
+          },
+          {
+            "slot": 3,
+            "card_id": "HC072",
+            "levelScale": 0.57
+          }
+        ]
+      },
+      {
+        "waveIndex": 2,
+        "name_mn": "Давалгаа 2/3 · Элит Цэргүүд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC055",
+            "levelScale": 0.69
+          },
+          {
+            "slot": 1,
+            "card_id": "HC010",
+            "levelScale": 0.69
+          },
+          {
+            "slot": 2,
+            "card_id": "HC018",
+            "levelScale": 0.69
+          },
+          {
+            "slot": 3,
+            "card_id": "HC019",
+            "levelScale": 0.69
+          },
+          {
+            "slot": 4,
+            "card_id": "HC040",
+            "levelScale": 0.69
+          },
+          {
+            "slot": 5,
+            "card_id": "HC054",
+            "levelScale": 0.69
+          }
+        ]
+      },
+      {
+        "waveIndex": 3,
+        "name_mn": "Давалгаа 3/3 · Удирдагч",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC054",
+            "levelScale": 0.75,
+            "isBoss": false
+          },
+          {
+            "slot": 1,
+            "card_id": "HC055",
+            "levelScale": 0.75,
+            "isBoss": false
+          },
+          {
+            "slot": 2,
+            "card_id": "HC054",
+            "levelScale": 0.81,
+            "isBoss": true
+          },
+          {
+            "slot": 3,
+            "card_id": "HC018",
+            "levelScale": 0.75,
+            "isBoss": false
+          },
+          {
+            "slot": 4,
+            "card_id": "HC019",
+            "levelScale": 0.75,
+            "isBoss": false
+          },
+          {
+            "slot": 5,
+            "card_id": "HC040",
+            "levelScale": 0.75,
+            "isBoss": false
+          }
+        ]
+      }
     ],
     "enemy_slots": [
-      { "slot": 0, "card_id": "HC019", "levelScale": 0.8 },
-      { "slot": 1, "card_id": "HC014", "levelScale": 0.82 },
-      { "slot": 2, "card_id": "HC127", "levelScale": 0.82 },
-      { "slot": 3, "card_id": "HC126", "levelScale": 0.8 },
-      { "slot": 4, "card_id": "HC030", "levelScale": 0.8 },
-      { "slot": 5, "card_id": "HC039", "levelScale": 0.78 }
+      {
+        "slot": 0,
+        "card_id": "HC054",
+        "levelScale": 0.75,
+        "isBoss": false
+      },
+      {
+        "slot": 1,
+        "card_id": "HC055",
+        "levelScale": 0.75,
+        "isBoss": false
+      },
+      {
+        "slot": 2,
+        "card_id": "HC054",
+        "levelScale": 0.81,
+        "isBoss": true
+      },
+      {
+        "slot": 3,
+        "card_id": "HC018",
+        "levelScale": 0.75,
+        "isBoss": false
+      },
+      {
+        "slot": 4,
+        "card_id": "HC019",
+        "levelScale": 0.75,
+        "isBoss": false
+      },
+      {
+        "slot": 5,
+        "card_id": "HC040",
+        "levelScale": 0.75,
+        "isBoss": false
+      }
     ]
   },
   {
     "stage_id": 4,
-    "name_mn": "4. Хар Цайзын Хавцал",
-    "name_en": "Dark Castle Canyon",
-    "region_mn": "Дорнод Европын Хавцал",
-    "difficulty": "Дунд",
-    "recommended_power": 6500,
+    "chapter": 1,
+    "chapter_stage": 4,
+    "name_mn": "4. Туулын Хар Шугуйн Отолт",
+    "name_en": "Chapter 1 Stage 4",
+    "region_mn": "Монголын Өргөн Тал",
+    "difficulty": "Аян",
+    "isMidBoss": false,
+    "isFinalBoss": false,
+    "isBossStage": false,
+    "staminaCost": 6,
+    "recommended_power": 5450,
+    "background": "/src/assets/images/battlefield_mongol_steppe_1794995829528.jpg",
+    "rewards": {
+      "gold": 870,
+      "gems": 195
+    },
+    "shard_drops": {
+      "NORMAL": {
+        "pool": [
+          "HC038",
+          "HC008"
+        ],
+        "min": 1,
+        "max": 2,
+        "stones": 0
+      },
+      "HARD": {
+        "pool": [
+          "HC014",
+          "HC022"
+        ],
+        "min": 2,
+        "max": 3,
+        "stones": 2
+      },
+      "HELL": {
+        "pool": [
+          "HC041",
+          "HC012"
+        ],
+        "min": 2,
+        "max": 4,
+        "stones": 4
+      }
+    },
+    "terrain": {
+      "id": "NIGHT_MIST",
+      "name_mn": "Шугуйн Манан",
+      "icon": "🌫️",
+      "desc_mn": "Туршуул +15% ATK, Харваач -8% ATK",
+      "modifiers": [
+        {
+          "classes": [
+            "Assassin"
+          ],
+          "atkPct": 0.15
+        },
+        {
+          "classes": [
+            "Archer"
+          ],
+          "atkPct": -0.08
+        }
+      ]
+    },
+    "waves": [
+      {
+        "waveIndex": 1,
+        "name_mn": "Давалгаа 1/3 · Харуулууд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC072",
+            "levelScale": 0.58
+          },
+          {
+            "slot": 1,
+            "card_id": "HC075",
+            "levelScale": 0.58
+          },
+          {
+            "slot": 2,
+            "card_id": "HC089",
+            "levelScale": 0.58
+          },
+          {
+            "slot": 3,
+            "card_id": "HC020",
+            "levelScale": 0.58
+          }
+        ]
+      },
+      {
+        "waveIndex": 2,
+        "name_mn": "Давалгаа 2/3 · Элит Цэргүүд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC054",
+            "levelScale": 0.7
+          },
+          {
+            "slot": 1,
+            "card_id": "HC055",
+            "levelScale": 0.7
+          },
+          {
+            "slot": 2,
+            "card_id": "HC010",
+            "levelScale": 0.7
+          },
+          {
+            "slot": 3,
+            "card_id": "HC088",
+            "levelScale": 0.7
+          },
+          {
+            "slot": 4,
+            "card_id": "HC071",
+            "levelScale": 0.7
+          },
+          {
+            "slot": 5,
+            "card_id": "HC195",
+            "levelScale": 0.7
+          }
+        ]
+      },
+      {
+        "waveIndex": 3,
+        "name_mn": "Давалгаа 3/3 · Удирдагч",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC195",
+            "levelScale": 0.77,
+            "isBoss": false
+          },
+          {
+            "slot": 1,
+            "card_id": "HC054",
+            "levelScale": 0.77,
+            "isBoss": false
+          },
+          {
+            "slot": 2,
+            "card_id": "HC195",
+            "levelScale": 0.83,
+            "isBoss": true
+          },
+          {
+            "slot": 3,
+            "card_id": "HC010",
+            "levelScale": 0.77,
+            "isBoss": false
+          },
+          {
+            "slot": 4,
+            "card_id": "HC088",
+            "levelScale": 0.77,
+            "isBoss": false
+          },
+          {
+            "slot": 5,
+            "card_id": "HC071",
+            "levelScale": 0.77,
+            "isBoss": false
+          }
+        ]
+      }
+    ],
+    "enemy_slots": [
+      {
+        "slot": 0,
+        "card_id": "HC195",
+        "levelScale": 0.77,
+        "isBoss": false
+      },
+      {
+        "slot": 1,
+        "card_id": "HC054",
+        "levelScale": 0.77,
+        "isBoss": false
+      },
+      {
+        "slot": 2,
+        "card_id": "HC195",
+        "levelScale": 0.83,
+        "isBoss": true
+      },
+      {
+        "slot": 3,
+        "card_id": "HC010",
+        "levelScale": 0.77,
+        "isBoss": false
+      },
+      {
+        "slot": 4,
+        "card_id": "HC088",
+        "levelScale": 0.77,
+        "isBoss": false
+      },
+      {
+        "slot": 5,
+        "card_id": "HC071",
+        "levelScale": 0.77,
+        "isBoss": false
+      }
+    ]
+  },
+  {
+    "stage_id": 5,
+    "chapter": 1,
+    "chapter_stage": 5,
+    "name_mn": "5. ДУНД БОСС: Жамухын Их Цэрэг",
+    "name_en": "Chapter 1 Stage 5",
+    "region_mn": "Монголын Өргөн Тал",
+    "difficulty": "Дунд Босс",
+    "isMidBoss": true,
+    "isFinalBoss": false,
+    "isBossStage": true,
+    "staminaCost": 12,
+    "recommended_power": 6200,
+    "background": "/src/assets/images/battlefield_mongol_steppe_1794995829528.jpg",
+    "rewards": {
+      "gold": 1010,
+      "gems": 220,
+      "dropItemId": "eq_rel_art_war"
+    },
+    "shard_drops": {
+      "NORMAL": {
+        "pool": [
+          "HC054",
+          "HC009"
+        ],
+        "min": 1,
+        "max": 2,
+        "stones": 0
+      },
+      "HARD": {
+        "pool": [
+          "HC015",
+          "HC023"
+        ],
+        "min": 2,
+        "max": 3,
+        "stones": 2
+      },
+      "HELL": {
+        "pool": [
+          "HC047",
+          "HC021"
+        ],
+        "min": 2,
+        "max": 4,
+        "stones": 4
+      }
+    },
+    "terrain": {
+      "id": "STEPPE_WIND",
+      "name_mn": "Талын Тулаан",
+      "icon": "⚔️",
+      "desc_mn": "Морьт ба Илдчин +12% ATK",
+      "modifiers": [
+        {
+          "classes": [
+            "Cavalry",
+            "Swordsman"
+          ],
+          "atkPct": 0.12
+        }
+      ]
+    },
+    "boss_dialogue": [
+      {
+        "side": "enemy",
+        "card_id": "HC009",
+        "name": "Жамуха Гүр Хаан",
+        "line": "Тал нутгийн жинхэнэ эзэн хэн болохыг энд шийдье!"
+      },
+      {
+        "side": "player",
+        "card_id": "HC001",
+        "name": "Чингис Хаан",
+        "line": "Тэнгэр ивээсэн цэргүүд минь, урагш давш!"
+      }
+    ],
+    "waves": [
+      {
+        "waveIndex": 1,
+        "name_mn": "Давалгаа 1/3 · Харуулууд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC020",
+            "levelScale": 0.61
+          },
+          {
+            "slot": 1,
+            "card_id": "HC040",
+            "levelScale": 0.61
+          },
+          {
+            "slot": 2,
+            "card_id": "HC030",
+            "levelScale": 0.61
+          },
+          {
+            "slot": 3,
+            "card_id": "HC010",
+            "levelScale": 0.61
+          }
+        ]
+      },
+      {
+        "waveIndex": 2,
+        "name_mn": "Давалгаа 2/3 · Элит Цэргүүд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC054",
+            "levelScale": 0.73
+          },
+          {
+            "slot": 1,
+            "card_id": "HC055",
+            "levelScale": 0.73
+          },
+          {
+            "slot": 2,
+            "card_id": "HC009",
+            "levelScale": 0.73
+          },
+          {
+            "slot": 3,
+            "card_id": "HC087",
+            "levelScale": 0.73
+          },
+          {
+            "slot": 4,
+            "card_id": "HC027",
+            "levelScale": 0.73
+          },
+          {
+            "slot": 5,
+            "card_id": "HC195",
+            "levelScale": 0.73
+          }
+        ]
+      },
+      {
+        "waveIndex": 3,
+        "name_mn": "Давалгаа 3/3 · БОСС",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC195",
+            "levelScale": 0.86,
+            "isBoss": false
+          },
+          {
+            "slot": 1,
+            "card_id": "HC054",
+            "levelScale": 0.86,
+            "isBoss": false
+          },
+          {
+            "slot": 2,
+            "card_id": "HC009",
+            "levelScale": 0.92,
+            "isBoss": true
+          },
+          {
+            "slot": 3,
+            "card_id": "HC009",
+            "levelScale": 0.86,
+            "isBoss": false
+          },
+          {
+            "slot": 4,
+            "card_id": "HC087",
+            "levelScale": 0.86,
+            "isBoss": false
+          },
+          {
+            "slot": 5,
+            "card_id": "HC027",
+            "levelScale": 0.86,
+            "isBoss": false
+          }
+        ]
+      }
+    ],
+    "enemy_slots": [
+      {
+        "slot": 0,
+        "card_id": "HC195",
+        "levelScale": 0.86,
+        "isBoss": false
+      },
+      {
+        "slot": 1,
+        "card_id": "HC054",
+        "levelScale": 0.86,
+        "isBoss": false
+      },
+      {
+        "slot": 2,
+        "card_id": "HC009",
+        "levelScale": 0.92,
+        "isBoss": true
+      },
+      {
+        "slot": 3,
+        "card_id": "HC009",
+        "levelScale": 0.86,
+        "isBoss": false
+      },
+      {
+        "slot": 4,
+        "card_id": "HC087",
+        "levelScale": 0.86,
+        "isBoss": false
+      },
+      {
+        "slot": 5,
+        "card_id": "HC027",
+        "levelScale": 0.86,
+        "isBoss": false
+      }
+    ]
+  },
+  {
+    "stage_id": 6,
+    "chapter": 1,
+    "chapter_stage": 6,
+    "name_mn": "6. Алтайн Нурууны Даваа",
+    "name_en": "Chapter 1 Stage 6",
+    "region_mn": "Монголын Өргөн Тал",
+    "difficulty": "Хүндхэн",
+    "isMidBoss": false,
+    "isFinalBoss": false,
+    "isBossStage": false,
+    "staminaCost": 6,
+    "recommended_power": 6950,
+    "background": "/src/assets/images/battlefield_mongol_steppe_1794995829528.jpg",
+    "rewards": {
+      "gold": 1150,
+      "gems": 245
+    },
+    "shard_drops": {
+      "NORMAL": {
+        "pool": [
+          "HC071",
+          "HC014"
+        ],
+        "min": 1,
+        "max": 2,
+        "stones": 0
+      },
+      "HARD": {
+        "pool": [
+          "HC016",
+          "HC032"
+        ],
+        "min": 2,
+        "max": 3,
+        "stones": 2
+      },
+      "HELL": {
+        "pool": [
+          "HC048",
+          "HC031"
+        ],
+        "min": 2,
+        "max": 4,
+        "stones": 4
+      }
+    },
+    "terrain": {
+      "id": "MOUNTAIN_GORGE",
+      "name_mn": "Өндөр Даваа",
+      "icon": "🏔️",
+      "desc_mn": "Хамгаалагч +15% HP, Морьт -6 Speed",
+      "modifiers": [
+        {
+          "classes": [
+            "Tank"
+          ],
+          "hpPct": 0.15
+        },
+        {
+          "classes": [
+            "Cavalry"
+          ],
+          "spdDelta": -6
+        }
+      ]
+    },
+    "waves": [
+      {
+        "waveIndex": 1,
+        "name_mn": "Давалгаа 1/3 · Харуулууд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC010",
+            "levelScale": 0.62
+          },
+          {
+            "slot": 1,
+            "card_id": "HC039",
+            "levelScale": 0.62
+          },
+          {
+            "slot": 2,
+            "card_id": "HC019",
+            "levelScale": 0.62
+          },
+          {
+            "slot": 3,
+            "card_id": "HC029",
+            "levelScale": 0.62
+          }
+        ]
+      },
+      {
+        "waveIndex": 2,
+        "name_mn": "Давалгаа 2/3 · Элит Цэргүүд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC054",
+            "levelScale": 0.75
+          },
+          {
+            "slot": 1,
+            "card_id": "HC038",
+            "levelScale": 0.75
+          },
+          {
+            "slot": 2,
+            "card_id": "HC028",
+            "levelScale": 0.75
+          },
+          {
+            "slot": 3,
+            "card_id": "HC073",
+            "levelScale": 0.75
+          },
+          {
+            "slot": 4,
+            "card_id": "HC089",
+            "levelScale": 0.75
+          },
+          {
+            "slot": 5,
+            "card_id": "HC197",
+            "levelScale": 0.75
+          }
+        ]
+      },
+      {
+        "waveIndex": 3,
+        "name_mn": "Давалгаа 3/3 · Удирдагч",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC197",
+            "levelScale": 0.82,
+            "isBoss": false
+          },
+          {
+            "slot": 1,
+            "card_id": "HC054",
+            "levelScale": 0.82,
+            "isBoss": false
+          },
+          {
+            "slot": 2,
+            "card_id": "HC197",
+            "levelScale": 0.88,
+            "isBoss": true
+          },
+          {
+            "slot": 3,
+            "card_id": "HC028",
+            "levelScale": 0.82,
+            "isBoss": false
+          },
+          {
+            "slot": 4,
+            "card_id": "HC073",
+            "levelScale": 0.82,
+            "isBoss": false
+          },
+          {
+            "slot": 5,
+            "card_id": "HC089",
+            "levelScale": 0.82,
+            "isBoss": false
+          }
+        ]
+      }
+    ],
+    "enemy_slots": [
+      {
+        "slot": 0,
+        "card_id": "HC197",
+        "levelScale": 0.82,
+        "isBoss": false
+      },
+      {
+        "slot": 1,
+        "card_id": "HC054",
+        "levelScale": 0.82,
+        "isBoss": false
+      },
+      {
+        "slot": 2,
+        "card_id": "HC197",
+        "levelScale": 0.88,
+        "isBoss": true
+      },
+      {
+        "slot": 3,
+        "card_id": "HC028",
+        "levelScale": 0.82,
+        "isBoss": false
+      },
+      {
+        "slot": 4,
+        "card_id": "HC073",
+        "levelScale": 0.82,
+        "isBoss": false
+      },
+      {
+        "slot": 5,
+        "card_id": "HC089",
+        "levelScale": 0.82,
+        "isBoss": false
+      }
+    ]
+  },
+  {
+    "stage_id": 7,
+    "chapter": 1,
+    "chapter_stage": 7,
+    "name_mn": "7. Хэрэйд Аймгийн Тугчид",
+    "name_en": "Chapter 1 Stage 7",
+    "region_mn": "Монголын Өргөн Тал",
+    "difficulty": "Хүндхэн",
+    "isMidBoss": false,
+    "isFinalBoss": false,
+    "isBossStage": false,
+    "staminaCost": 6,
+    "recommended_power": 7700,
+    "background": "/src/assets/images/battlefield_mongol_steppe_1794995829528.jpg",
+    "rewards": {
+      "gold": 1290,
+      "gems": 270
+    },
+    "shard_drops": {
+      "NORMAL": {
+        "pool": [
+          "HC087",
+          "HC015"
+        ],
+        "min": 1,
+        "max": 2,
+        "stones": 0
+      },
+      "HARD": {
+        "pool": [
+          "HC017",
+          "HC041"
+        ],
+        "min": 2,
+        "max": 3,
+        "stones": 2
+      },
+      "HELL": {
+        "pool": [
+          "HC050",
+          "HC183"
+        ],
+        "min": 2,
+        "max": 4,
+        "stones": 4
+      }
+    },
+    "terrain": {
+      "id": "STEPPE_WIND",
+      "name_mn": "Хэрэйдийн Тал",
+      "icon": "🐎",
+      "desc_mn": "Харваач ба Морьт +12% ATK",
+      "modifiers": [
+        {
+          "classes": [
+            "Archer",
+            "Cavalry"
+          ],
+          "atkPct": 0.12
+        }
+      ]
+    },
+    "waves": [
+      {
+        "waveIndex": 1,
+        "name_mn": "Давалгаа 1/3 · Харуулууд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC029",
+            "levelScale": 0.64
+          },
+          {
+            "slot": 1,
+            "card_id": "HC055",
+            "levelScale": 0.64
+          },
+          {
+            "slot": 2,
+            "card_id": "HC056",
+            "levelScale": 0.64
+          },
+          {
+            "slot": 3,
+            "card_id": "HC072",
+            "levelScale": 0.64
+          }
+        ]
+      },
+      {
+        "waveIndex": 2,
+        "name_mn": "Давалгаа 2/3 · Элит Цэргүүд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC054",
+            "levelScale": 0.77
+          },
+          {
+            "slot": 1,
+            "card_id": "HC027",
+            "levelScale": 0.77
+          },
+          {
+            "slot": 2,
+            "card_id": "HC087",
+            "levelScale": 0.77
+          },
+          {
+            "slot": 3,
+            "card_id": "HC055",
+            "levelScale": 0.77
+          },
+          {
+            "slot": 4,
+            "card_id": "HC038",
+            "levelScale": 0.77
+          },
+          {
+            "slot": 5,
+            "card_id": "HC041",
+            "levelScale": 0.77
+          }
+        ]
+      },
+      {
+        "waveIndex": 3,
+        "name_mn": "Давалгаа 3/3 · Удирдагч",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC041",
+            "levelScale": 0.84,
+            "isBoss": false
+          },
+          {
+            "slot": 1,
+            "card_id": "HC054",
+            "levelScale": 0.84,
+            "isBoss": false
+          },
+          {
+            "slot": 2,
+            "card_id": "HC041",
+            "levelScale": 0.9,
+            "isBoss": true
+          },
+          {
+            "slot": 3,
+            "card_id": "HC087",
+            "levelScale": 0.84,
+            "isBoss": false
+          },
+          {
+            "slot": 4,
+            "card_id": "HC055",
+            "levelScale": 0.84,
+            "isBoss": false
+          },
+          {
+            "slot": 5,
+            "card_id": "HC038",
+            "levelScale": 0.84,
+            "isBoss": false
+          }
+        ]
+      }
+    ],
+    "enemy_slots": [
+      {
+        "slot": 0,
+        "card_id": "HC041",
+        "levelScale": 0.84,
+        "isBoss": false
+      },
+      {
+        "slot": 1,
+        "card_id": "HC054",
+        "levelScale": 0.84,
+        "isBoss": false
+      },
+      {
+        "slot": 2,
+        "card_id": "HC041",
+        "levelScale": 0.9,
+        "isBoss": true
+      },
+      {
+        "slot": 3,
+        "card_id": "HC087",
+        "levelScale": 0.84,
+        "isBoss": false
+      },
+      {
+        "slot": 4,
+        "card_id": "HC055",
+        "levelScale": 0.84,
+        "isBoss": false
+      },
+      {
+        "slot": 5,
+        "card_id": "HC038",
+        "levelScale": 0.84,
+        "isBoss": false
+      }
+    ]
+  },
+  {
+    "stage_id": 8,
+    "chapter": 1,
+    "chapter_stage": 8,
+    "name_mn": "8. Найманы Мөнгөн Хуягтнууд",
+    "name_en": "Chapter 1 Stage 8",
+    "region_mn": "Монголын Өргөн Тал",
+    "difficulty": "Хүндхэн",
+    "isMidBoss": false,
+    "isFinalBoss": false,
+    "isBossStage": false,
+    "staminaCost": 6,
+    "recommended_power": 8450,
+    "background": "/src/assets/images/battlefield_mongol_steppe_1794995829528.jpg",
+    "rewards": {
+      "gold": 1430,
+      "gems": 295
+    },
+    "shard_drops": {
+      "NORMAL": {
+        "pool": [
+          "HC088",
+          "HC016"
+        ],
+        "min": 1,
+        "max": 2,
+        "stones": 0
+      },
+      "HARD": {
+        "pool": [
+          "HC024",
+          "HC047"
+        ],
+        "min": 2,
+        "max": 3,
+        "stones": 2
+      },
+      "HELL": {
+        "pool": [
+          "HC003",
+          "HC185"
+        ],
+        "min": 2,
+        "max": 4,
+        "stones": 4
+      }
+    },
+    "terrain": {
+      "id": "STEPPE_WIND",
+      "name_mn": "Хүйтэн Тал",
+      "icon": "❄️",
+      "desc_mn": "Харваач +10% ATK, Жадчин +10% DEF",
+      "modifiers": [
+        {
+          "classes": [
+            "Archer"
+          ],
+          "atkPct": 0.1
+        },
+        {
+          "classes": [
+            "Spearman"
+          ],
+          "defPct": 0.1
+        }
+      ]
+    },
+    "waves": [
+      {
+        "waveIndex": 1,
+        "name_mn": "Давалгаа 1/3 · Харуулууд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC072",
+            "levelScale": 0.66
+          },
+          {
+            "slot": 1,
+            "card_id": "HC075",
+            "levelScale": 0.66
+          },
+          {
+            "slot": 2,
+            "card_id": "HC089",
+            "levelScale": 0.66
+          },
+          {
+            "slot": 3,
+            "card_id": "HC020",
+            "levelScale": 0.66
+          }
+        ]
+      },
+      {
+        "waveIndex": 2,
+        "name_mn": "Давалгаа 2/3 · Элит Цэргүүд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC198",
+            "levelScale": 0.8
+          },
+          {
+            "slot": 1,
+            "card_id": "HC054",
+            "levelScale": 0.8
+          },
+          {
+            "slot": 2,
+            "card_id": "HC027",
+            "levelScale": 0.8
+          },
+          {
+            "slot": 3,
+            "card_id": "HC028",
+            "levelScale": 0.8
+          },
+          {
+            "slot": 4,
+            "card_id": "HC088",
+            "levelScale": 0.8
+          },
+          {
+            "slot": 5,
+            "card_id": "HC199",
+            "levelScale": 0.8
+          }
+        ]
+      },
+      {
+        "waveIndex": 3,
+        "name_mn": "Давалгаа 3/3 · Удирдагч",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC199",
+            "levelScale": 0.88,
+            "isBoss": false
+          },
+          {
+            "slot": 1,
+            "card_id": "HC198",
+            "levelScale": 0.88,
+            "isBoss": false
+          },
+          {
+            "slot": 2,
+            "card_id": "HC199",
+            "levelScale": 0.94,
+            "isBoss": true
+          },
+          {
+            "slot": 3,
+            "card_id": "HC027",
+            "levelScale": 0.88,
+            "isBoss": false
+          },
+          {
+            "slot": 4,
+            "card_id": "HC028",
+            "levelScale": 0.88,
+            "isBoss": false
+          },
+          {
+            "slot": 5,
+            "card_id": "HC088",
+            "levelScale": 0.88,
+            "isBoss": false
+          }
+        ]
+      }
+    ],
+    "enemy_slots": [
+      {
+        "slot": 0,
+        "card_id": "HC199",
+        "levelScale": 0.88,
+        "isBoss": false
+      },
+      {
+        "slot": 1,
+        "card_id": "HC198",
+        "levelScale": 0.88,
+        "isBoss": false
+      },
+      {
+        "slot": 2,
+        "card_id": "HC199",
+        "levelScale": 0.94,
+        "isBoss": true
+      },
+      {
+        "slot": 3,
+        "card_id": "HC027",
+        "levelScale": 0.88,
+        "isBoss": false
+      },
+      {
+        "slot": 4,
+        "card_id": "HC028",
+        "levelScale": 0.88,
+        "isBoss": false
+      },
+      {
+        "slot": 5,
+        "card_id": "HC088",
+        "levelScale": 0.88,
+        "isBoss": false
+      }
+    ]
+  },
+  {
+    "stage_id": 9,
+    "chapter": 1,
+    "chapter_stage": 9,
+    "name_mn": "9. Хархорумын Хаалганы Хамгаалалт",
+    "name_en": "Chapter 1 Stage 9",
+    "region_mn": "Монголын Өргөн Тал",
+    "difficulty": "Хүндхэн",
+    "isMidBoss": false,
+    "isFinalBoss": false,
+    "isBossStage": false,
+    "staminaCost": 6,
+    "recommended_power": 9200,
+    "background": "/src/assets/images/battlefield_mongol_steppe_1794995829528.jpg",
+    "rewards": {
+      "gold": 1570,
+      "gems": 320
+    },
+    "shard_drops": {
+      "NORMAL": {
+        "pool": [
+          "HC018",
+          "HC017"
+        ],
+        "min": 1,
+        "max": 2,
+        "stones": 0
+      },
+      "HARD": {
+        "pool": [
+          "HC025",
+          "HC048"
+        ],
+        "min": 2,
+        "max": 3,
+        "stones": 2
+      },
+      "HELL": {
+        "pool": [
+          "HC004",
+          "HC001"
+        ],
+        "min": 2,
+        "max": 4,
+        "stones": 4
+      }
+    },
+    "terrain": {
+      "id": "GREAT_WALL",
+      "name_mn": "Хархорумын Хэрэм",
+      "icon": "🏰",
+      "desc_mn": "Бүх анги +10% DEF, Дэмжигч +12% ATK",
+      "modifiers": [
+        {
+          "classes": [
+            "Tank",
+            "Spearman",
+            "Support"
+          ],
+          "defPct": 0.1,
+          "atkPct": 0.08
+        }
+      ]
+    },
+    "waves": [
+      {
+        "waveIndex": 1,
+        "name_mn": "Давалгаа 1/3 · Харуулууд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC020",
+            "levelScale": 0.68
+          },
+          {
+            "slot": 1,
+            "card_id": "HC040",
+            "levelScale": 0.68
+          },
+          {
+            "slot": 2,
+            "card_id": "HC030",
+            "levelScale": 0.68
+          },
+          {
+            "slot": 3,
+            "card_id": "HC010",
+            "levelScale": 0.68
+          }
+        ]
+      },
+      {
+        "waveIndex": 2,
+        "name_mn": "Давалгаа 2/3 · Элит Цэргүүд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC006",
+            "levelScale": 0.82
+          },
+          {
+            "slot": 1,
+            "card_id": "HC005",
+            "levelScale": 0.82
+          },
+          {
+            "slot": 2,
+            "card_id": "HC007",
+            "levelScale": 0.82
+          },
+          {
+            "slot": 3,
+            "card_id": "HC054",
+            "levelScale": 0.82
+          },
+          {
+            "slot": 4,
+            "card_id": "HC038",
+            "levelScale": 0.82
+          },
+          {
+            "slot": 5,
+            "card_id": "HC047",
+            "levelScale": 0.82
+          }
+        ]
+      },
+      {
+        "waveIndex": 3,
+        "name_mn": "Давалгаа 3/3 · Удирдагч",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC047",
+            "levelScale": 0.9,
+            "isBoss": false
+          },
+          {
+            "slot": 1,
+            "card_id": "HC006",
+            "levelScale": 0.9,
+            "isBoss": false
+          },
+          {
+            "slot": 2,
+            "card_id": "HC047",
+            "levelScale": 0.96,
+            "isBoss": true
+          },
+          {
+            "slot": 3,
+            "card_id": "HC007",
+            "levelScale": 0.9,
+            "isBoss": false
+          },
+          {
+            "slot": 4,
+            "card_id": "HC054",
+            "levelScale": 0.9,
+            "isBoss": false
+          },
+          {
+            "slot": 5,
+            "card_id": "HC038",
+            "levelScale": 0.9,
+            "isBoss": false
+          }
+        ]
+      }
+    ],
+    "enemy_slots": [
+      {
+        "slot": 0,
+        "card_id": "HC047",
+        "levelScale": 0.9,
+        "isBoss": false
+      },
+      {
+        "slot": 1,
+        "card_id": "HC006",
+        "levelScale": 0.9,
+        "isBoss": false
+      },
+      {
+        "slot": 2,
+        "card_id": "HC047",
+        "levelScale": 0.96,
+        "isBoss": true
+      },
+      {
+        "slot": 3,
+        "card_id": "HC007",
+        "levelScale": 0.9,
+        "isBoss": false
+      },
+      {
+        "slot": 4,
+        "card_id": "HC054",
+        "levelScale": 0.9,
+        "isBoss": false
+      },
+      {
+        "slot": 5,
+        "card_id": "HC038",
+        "levelScale": 0.9,
+        "isBoss": false
+      }
+    ]
+  },
+  {
+    "stage_id": 10,
+    "chapter": 1,
+    "chapter_stage": 10,
+    "name_mn": "10. ЭЦСИЙН БОСС: Их Тэнгэрийн Хаан",
+    "name_en": "Chapter 1 Stage 10",
+    "region_mn": "Монголын Өргөн Тал",
+    "difficulty": "Эцсийн Босс",
+    "isMidBoss": false,
+    "isFinalBoss": true,
+    "isBossStage": true,
+    "staminaCost": 12,
+    "recommended_power": 9950,
+    "background": "/src/assets/images/battlefield_mongol_steppe_1794995829528.jpg",
+    "rewards": {
+      "gold": 1710,
+      "gems": 345,
+      "dropItemId": "eq_rel_sulde"
+    },
+    "shard_drops": {
+      "NORMAL": {
+        "pool": [
+          "HC027",
+          "HC024"
+        ],
+        "min": 1,
+        "max": 2,
+        "stones": 0
+      },
+      "HARD": {
+        "pool": [
+          "HC005",
+          "HC050"
+        ],
+        "min": 2,
+        "max": 3,
+        "stones": 2
+      },
+      "HELL": {
+        "pool": [
+          "HC013",
+          "HC002"
+        ],
+        "min": 2,
+        "max": 4,
+        "stones": 4
+      }
+    },
+    "terrain": {
+      "id": "STEPPE_WIND",
+      "name_mn": "Мөнх Тэнгэрийн Тал",
+      "icon": "👑",
+      "desc_mn": "Бүх Ойрын тулаанч +12% ATK, +15 Эхлэх Rage",
+      "modifiers": [
+        {
+          "classes": [
+            "Cavalry",
+            "Swordsman",
+            "Archer"
+          ],
+          "atkPct": 0.12,
+          "startRage": 15
+        }
+      ]
+    },
+    "boss_dialogue": [
+      {
+        "side": "enemy",
+        "card_id": "HC001",
+        "name": "Их Хааны Сүүдэр",
+        "line": "Талын эзэн болохын тулд миний сүлд хүчийг давж гар!"
+      },
+      {
+        "side": "player",
+        "card_id": "HC003",
+        "name": "Сүбээдэй Баатар",
+        "line": "Бүх давалгааг даван гарлаа. Одоо сүүлийн довтолгоо!"
+      }
+    ],
+    "waves": [
+      {
+        "waveIndex": 1,
+        "name_mn": "Давалгаа 1/3 · Харуулууд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC010",
+            "levelScale": 0.7
+          },
+          {
+            "slot": 1,
+            "card_id": "HC039",
+            "levelScale": 0.7
+          },
+          {
+            "slot": 2,
+            "card_id": "HC019",
+            "levelScale": 0.7
+          },
+          {
+            "slot": 3,
+            "card_id": "HC029",
+            "levelScale": 0.7
+          }
+        ]
+      },
+      {
+        "waveIndex": 2,
+        "name_mn": "Давалгаа 2/3 · Элит Цэргүүд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC001",
+            "levelScale": 0.85
+          },
+          {
+            "slot": 1,
+            "card_id": "HC003",
+            "levelScale": 0.85
+          },
+          {
+            "slot": 2,
+            "card_id": "HC005",
+            "levelScale": 0.85
+          },
+          {
+            "slot": 3,
+            "card_id": "HC007",
+            "levelScale": 0.85
+          },
+          {
+            "slot": 4,
+            "card_id": "HC008",
+            "levelScale": 0.85
+          },
+          {
+            "slot": 5,
+            "card_id": "HC006",
+            "levelScale": 0.85
+          }
+        ]
+      },
+      {
+        "waveIndex": 3,
+        "name_mn": "Давалгаа 3/3 · БОСС",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC006",
+            "levelScale": 1.03,
+            "isBoss": false
+          },
+          {
+            "slot": 1,
+            "card_id": "HC001",
+            "levelScale": 1.03,
+            "isBoss": false
+          },
+          {
+            "slot": 2,
+            "card_id": "HC001",
+            "levelScale": 1.09,
+            "isBoss": true
+          },
+          {
+            "slot": 3,
+            "card_id": "HC005",
+            "levelScale": 1.03,
+            "isBoss": false
+          },
+          {
+            "slot": 4,
+            "card_id": "HC007",
+            "levelScale": 1.03,
+            "isBoss": false
+          },
+          {
+            "slot": 5,
+            "card_id": "HC008",
+            "levelScale": 1.03,
+            "isBoss": false
+          }
+        ]
+      }
+    ],
+    "enemy_slots": [
+      {
+        "slot": 0,
+        "card_id": "HC006",
+        "levelScale": 1.03,
+        "isBoss": false
+      },
+      {
+        "slot": 1,
+        "card_id": "HC001",
+        "levelScale": 1.03,
+        "isBoss": false
+      },
+      {
+        "slot": 2,
+        "card_id": "HC001",
+        "levelScale": 1.09,
+        "isBoss": true
+      },
+      {
+        "slot": 3,
+        "card_id": "HC005",
+        "levelScale": 1.03,
+        "isBoss": false
+      },
+      {
+        "slot": 4,
+        "card_id": "HC007",
+        "levelScale": 1.03,
+        "isBoss": false
+      },
+      {
+        "slot": 5,
+        "card_id": "HC008",
+        "levelScale": 1.03,
+        "isBoss": false
+      }
+    ]
+  },
+  {
+    "stage_id": 11,
+    "chapter": 2,
+    "chapter_stage": 1,
+    "name_mn": "11. Цагаан Хэрмийн Түрүүч",
+    "name_en": "Chapter 2 Stage 1",
+    "region_mn": "Дэлхийн Их Аян",
+    "difficulty": "Аян",
+    "isMidBoss": false,
+    "isFinalBoss": false,
+    "isBossStage": false,
+    "staminaCost": 6,
+    "recommended_power": 10700,
+    "background": "/src/assets/images/battlefield_great_wall_fortress_1794995832678.jpg",
+    "rewards": {
+      "gold": 1850,
+      "gems": 370
+    },
+    "shard_drops": {
+      "NORMAL": {
+        "pool": [
+          "HC028",
+          "HC025"
+        ],
+        "min": 1,
+        "max": 2,
+        "stones": 0
+      },
+      "HARD": {
+        "pool": [
+          "HC006",
+          "HC003"
+        ],
+        "min": 2,
+        "max": 3,
+        "stones": 2
+      },
+      "HELL": {
+        "pool": [
+          "HC022",
+          "HC011"
+        ],
+        "min": 2,
+        "max": 4,
+        "stones": 4
+      }
+    },
+    "terrain": {
+      "id": "GREAT_WALL",
+      "name_mn": "Өндөр Хэрэм",
+      "icon": "🏯",
+      "desc_mn": "Харваач ба Дэмжигч +15% ATK",
+      "modifiers": [
+        {
+          "classes": [
+            "Archer",
+            "Support"
+          ],
+          "atkPct": 0.15
+        }
+      ]
+    },
+    "waves": [
+      {
+        "waveIndex": 1,
+        "name_mn": "Давалгаа 1/3 · Харуулууд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC029",
+            "levelScale": 0.72
+          },
+          {
+            "slot": 1,
+            "card_id": "HC055",
+            "levelScale": 0.72
+          },
+          {
+            "slot": 2,
+            "card_id": "HC056",
+            "levelScale": 0.72
+          },
+          {
+            "slot": 3,
+            "card_id": "HC072",
+            "levelScale": 0.72
+          }
+        ]
+      },
+      {
+        "waveIndex": 2,
+        "name_mn": "Давалгаа 2/3 · Элит Цэргүүд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC039",
+            "levelScale": 0.86
+          },
+          {
+            "slot": 1,
+            "card_id": "HC107",
+            "levelScale": 0.86
+          },
+          {
+            "slot": 2,
+            "card_id": "HC040",
+            "levelScale": 0.86
+          },
+          {
+            "slot": 3,
+            "card_id": "HC029",
+            "levelScale": 0.86
+          },
+          {
+            "slot": 4,
+            "card_id": "HC074",
+            "levelScale": 0.86
+          },
+          {
+            "slot": 5,
+            "card_id": "HC038",
+            "levelScale": 0.86
+          }
+        ]
+      },
+      {
+        "waveIndex": 3,
+        "name_mn": "Давалгаа 3/3 · Удирдагч",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC038",
+            "levelScale": 0.95,
+            "isBoss": false
+          },
+          {
+            "slot": 1,
+            "card_id": "HC039",
+            "levelScale": 0.95,
+            "isBoss": false
+          },
+          {
+            "slot": 2,
+            "card_id": "HC038",
+            "levelScale": 1.01,
+            "isBoss": true
+          },
+          {
+            "slot": 3,
+            "card_id": "HC040",
+            "levelScale": 0.95,
+            "isBoss": false
+          },
+          {
+            "slot": 4,
+            "card_id": "HC029",
+            "levelScale": 0.95,
+            "isBoss": false
+          },
+          {
+            "slot": 5,
+            "card_id": "HC074",
+            "levelScale": 0.95,
+            "isBoss": false
+          }
+        ]
+      }
+    ],
+    "enemy_slots": [
+      {
+        "slot": 0,
+        "card_id": "HC038",
+        "levelScale": 0.95,
+        "isBoss": false
+      },
+      {
+        "slot": 1,
+        "card_id": "HC039",
+        "levelScale": 0.95,
+        "isBoss": false
+      },
+      {
+        "slot": 2,
+        "card_id": "HC038",
+        "levelScale": 1.01,
+        "isBoss": true
+      },
+      {
+        "slot": 3,
+        "card_id": "HC040",
+        "levelScale": 0.95,
+        "isBoss": false
+      },
+      {
+        "slot": 4,
+        "card_id": "HC029",
+        "levelScale": 0.95,
+        "isBoss": false
+      },
+      {
+        "slot": 5,
+        "card_id": "HC074",
+        "levelScale": 0.95,
+        "isBoss": false
+      }
+    ]
+  },
+  {
+    "stage_id": 12,
+    "chapter": 2,
+    "chapter_stage": 2,
+    "name_mn": "12. Фермопилийн Нарийн Хавцал",
+    "name_en": "Chapter 2 Stage 2",
+    "region_mn": "Дэлхийн Их Аян",
+    "difficulty": "Аян",
+    "isMidBoss": false,
+    "isFinalBoss": false,
+    "isBossStage": false,
+    "staminaCost": 6,
+    "recommended_power": 11450,
+    "background": "/src/assets/images/battlefield_mountain_gorge_pass_1794996096733.jpg",
+    "rewards": {
+      "gold": 1990,
+      "gems": 395
+    },
+    "shard_drops": {
+      "NORMAL": {
+        "pool": [
+          "HC038",
+          "HC005"
+        ],
+        "min": 1,
+        "max": 2,
+        "stones": 0
+      },
+      "HARD": {
+        "pool": [
+          "HC007",
+          "HC004"
+        ],
+        "min": 2,
+        "max": 3,
+        "stones": 2
+      },
+      "HELL": {
+        "pool": [
+          "HC023",
+          "HC012"
+        ],
+        "min": 2,
+        "max": 4,
+        "stones": 4
+      }
+    },
+    "terrain": {
+      "id": "MOUNTAIN_GORGE",
+      "name_mn": "Нарийн Хавцал",
+      "icon": "⛰️",
+      "desc_mn": "Жадчин ба Хамгаалагч +15% DEF",
+      "modifiers": [
+        {
+          "classes": [
+            "Spearman",
+            "Tank"
+          ],
+          "defPct": 0.15
+        }
+      ]
+    },
+    "waves": [
+      {
+        "waveIndex": 1,
+        "name_mn": "Давалгаа 1/3 · Харуулууд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC072",
+            "levelScale": 0.73
+          },
+          {
+            "slot": 1,
+            "card_id": "HC075",
+            "levelScale": 0.73
+          },
+          {
+            "slot": 2,
+            "card_id": "HC089",
+            "levelScale": 0.73
+          },
+          {
+            "slot": 3,
+            "card_id": "HC020",
+            "levelScale": 0.73
+          }
+        ]
+      },
+      {
+        "waveIndex": 2,
+        "name_mn": "Давалгаа 2/3 · Элит Цэргүүд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC019",
+            "levelScale": 0.88
+          },
+          {
+            "slot": 1,
+            "card_id": "HC075",
+            "levelScale": 0.88
+          },
+          {
+            "slot": 2,
+            "card_id": "HC072",
+            "levelScale": 0.88
+          },
+          {
+            "slot": 3,
+            "card_id": "HC018",
+            "levelScale": 0.88
+          },
+          {
+            "slot": 4,
+            "card_id": "HC029",
+            "levelScale": 0.88
+          },
+          {
+            "slot": 5,
+            "card_id": "HC014",
+            "levelScale": 0.88
+          }
+        ]
+      },
+      {
+        "waveIndex": 3,
+        "name_mn": "Давалгаа 3/3 · Удирдагч",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC014",
+            "levelScale": 0.97,
+            "isBoss": false
+          },
+          {
+            "slot": 1,
+            "card_id": "HC019",
+            "levelScale": 0.97,
+            "isBoss": false
+          },
+          {
+            "slot": 2,
+            "card_id": "HC014",
+            "levelScale": 1.03,
+            "isBoss": true
+          },
+          {
+            "slot": 3,
+            "card_id": "HC072",
+            "levelScale": 0.97,
+            "isBoss": false
+          },
+          {
+            "slot": 4,
+            "card_id": "HC018",
+            "levelScale": 0.97,
+            "isBoss": false
+          },
+          {
+            "slot": 5,
+            "card_id": "HC029",
+            "levelScale": 0.97,
+            "isBoss": false
+          }
+        ]
+      }
+    ],
+    "enemy_slots": [
+      {
+        "slot": 0,
+        "card_id": "HC014",
+        "levelScale": 0.97,
+        "isBoss": false
+      },
+      {
+        "slot": 1,
+        "card_id": "HC019",
+        "levelScale": 0.97,
+        "isBoss": false
+      },
+      {
+        "slot": 2,
+        "card_id": "HC014",
+        "levelScale": 1.03,
+        "isBoss": true
+      },
+      {
+        "slot": 3,
+        "card_id": "HC072",
+        "levelScale": 0.97,
+        "isBoss": false
+      },
+      {
+        "slot": 4,
+        "card_id": "HC018",
+        "levelScale": 0.97,
+        "isBoss": false
+      },
+      {
+        "slot": 5,
+        "card_id": "HC029",
+        "levelScale": 0.97,
+        "isBoss": false
+      }
+    ]
+  },
+  {
+    "stage_id": 13,
+    "chapter": 2,
+    "chapter_stage": 3,
+    "name_mn": "13. Хар Цайзын Хамгаалагчид",
+    "name_en": "Chapter 2 Stage 3",
+    "region_mn": "Дэлхийн Их Аян",
+    "difficulty": "Аян",
+    "isMidBoss": false,
+    "isFinalBoss": false,
+    "isBossStage": false,
+    "staminaCost": 6,
+    "recommended_power": 12200,
     "background": "/src/assets/images/battlefield_dark_castle_canyon_1794996058205.jpg",
-    "rewards": { "gold": 840, "gems": 240 },
+    "rewards": {
+      "gold": 2130,
+      "gems": 420
+    },
+    "shard_drops": {
+      "NORMAL": {
+        "pool": [
+          "HC054",
+          "HC006"
+        ],
+        "min": 1,
+        "max": 2,
+        "stones": 0
+      },
+      "HARD": {
+        "pool": [
+          "HC008",
+          "HC013"
+        ],
+        "min": 2,
+        "max": 3,
+        "stones": 2
+      },
+      "HELL": {
+        "pool": [
+          "HC032",
+          "HC021"
+        ],
+        "min": 2,
+        "max": 4,
+        "stones": 4
+      }
+    },
     "terrain": {
       "id": "DARK_FORTRESS",
       "name_mn": "Цайзын Сүүдэр",
       "icon": "🏰",
       "desc_mn": "Хамгаалагч +15% HP, Стратегич +10% ATK",
       "modifiers": [
-        { "classes": ["Tank"], "hpPct": 0.15 },
-        { "classes": ["Strategist"], "atkPct": 0.1 }
+        {
+          "classes": [
+            "Tank"
+          ],
+          "hpPct": 0.15
+        },
+        {
+          "classes": [
+            "Strategist"
+          ],
+          "atkPct": 0.1
+        }
       ]
     },
-    "enemy_slots": [
-      { "slot": 0, "card_id": "HC132", "levelScale": 0.85 },
-      { "slot": 1, "card_id": "HC131", "levelScale": 0.86 },
-      { "slot": 2, "card_id": "HC173", "levelScale": 0.85 },
-      { "slot": 3, "card_id": "HC172", "levelScale": 0.86 },
-      { "slot": 4, "card_id": "HC136", "levelScale": 0.84 },
-      { "slot": 5, "card_id": "HC135", "levelScale": 0.84 }
-    ]
-  },
-  {
-    "stage_id": 5,
-    "name_mn": "5. Цагаан Хэрмийн Бүслэлт",
-    "name_en": "Siege of the Great Wall",
-    "region_mn": "Умард Их Хэрэм",
-    "difficulty": "Дунд+",
-    "recommended_power": 7600,
-    "background": "/src/assets/images/battlefield_great_wall_fortress_1794995832678.jpg",
-    "rewards": { "gold": 980, "gems": 270, "dropItemId": "eq_rel_art_war" },
-    "terrain": {
-      "id": "GREAT_WALL",
-      "name_mn": "Өндөр Хэрэм",
-      "icon": "🏯",
-      "desc_mn": "Харваач ба Дэмжигч +15% ATK, Илдчин +8% DEF",
-      "modifiers": [
-        { "classes": ["Archer", "Support"], "atkPct": 0.15 },
-        { "classes": ["Swordsman"], "defPct": 0.08 }
-      ]
-    },
-    "boss_dialogue": [
-      { "side": "enemy", "card_id": "HC175", "name": "Чжу Юаньчжан", "line": "Түмэн газрын Цагаан хэрмийг давах цэрэг төрөөгүй!" },
-      { "side": "player", "card_id": "HC001", "name": "Чингис Хаан", "line": "Хэрэм бүр тэнгэрийн хил биш, морьдын туурайн өмнө нурна!" }
+    "waves": [
+      {
+        "waveIndex": 1,
+        "name_mn": "Давалгаа 1/3 · Харуулууд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC020",
+            "levelScale": 0.76
+          },
+          {
+            "slot": 1,
+            "card_id": "HC040",
+            "levelScale": 0.76
+          },
+          {
+            "slot": 2,
+            "card_id": "HC030",
+            "levelScale": 0.76
+          },
+          {
+            "slot": 3,
+            "card_id": "HC010",
+            "levelScale": 0.76
+          }
+        ]
+      },
+      {
+        "waveIndex": 2,
+        "name_mn": "Давалгаа 2/3 · Элит Цэргүүд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC073",
+            "levelScale": 0.91
+          },
+          {
+            "slot": 1,
+            "card_id": "HC074",
+            "levelScale": 0.91
+          },
+          {
+            "slot": 2,
+            "card_id": "HC071",
+            "levelScale": 0.91
+          },
+          {
+            "slot": 3,
+            "card_id": "HC018",
+            "levelScale": 0.91
+          },
+          {
+            "slot": 4,
+            "card_id": "HC108",
+            "levelScale": 0.91
+          },
+          {
+            "slot": 5,
+            "card_id": "HC017",
+            "levelScale": 0.91
+          }
+        ]
+      },
+      {
+        "waveIndex": 3,
+        "name_mn": "Давалгаа 3/3 · Удирдагч",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC017",
+            "levelScale": 1,
+            "isBoss": false
+          },
+          {
+            "slot": 1,
+            "card_id": "HC073",
+            "levelScale": 1,
+            "isBoss": false
+          },
+          {
+            "slot": 2,
+            "card_id": "HC017",
+            "levelScale": 1.06,
+            "isBoss": true
+          },
+          {
+            "slot": 3,
+            "card_id": "HC071",
+            "levelScale": 1,
+            "isBoss": false
+          },
+          {
+            "slot": 4,
+            "card_id": "HC018",
+            "levelScale": 1,
+            "isBoss": false
+          },
+          {
+            "slot": 5,
+            "card_id": "HC108",
+            "levelScale": 1,
+            "isBoss": false
+          }
+        ]
+      }
     ],
     "enemy_slots": [
-      { "slot": 0, "card_id": "HC040", "levelScale": 0.9 },
-      { "slot": 1, "card_id": "HC038", "levelScale": 0.91 },
-      { "slot": 2, "card_id": "HC175", "levelScale": 0.92 },
-      { "slot": 3, "card_id": "HC121", "levelScale": 0.9 },
-      { "slot": 4, "card_id": "HC033", "levelScale": 0.92 },
-      { "slot": 5, "card_id": "HC037", "levelScale": 0.9 }
+      {
+        "slot": 0,
+        "card_id": "HC017",
+        "levelScale": 1,
+        "isBoss": false
+      },
+      {
+        "slot": 1,
+        "card_id": "HC073",
+        "levelScale": 1,
+        "isBoss": false
+      },
+      {
+        "slot": 2,
+        "card_id": "HC017",
+        "levelScale": 1.06,
+        "isBoss": true
+      },
+      {
+        "slot": 3,
+        "card_id": "HC071",
+        "levelScale": 1,
+        "isBoss": false
+      },
+      {
+        "slot": 4,
+        "card_id": "HC018",
+        "levelScale": 1,
+        "isBoss": false
+      },
+      {
+        "slot": 5,
+        "card_id": "HC108",
+        "levelScale": 1,
+        "isBoss": false
+      }
     ]
   },
   {
-    "stage_id": 6,
-    "name_mn": "6. Тэнгисийн Их Флотын Тулаан",
-    "name_en": "Grand Naval Armada",
-    "region_mn": "Газрын Дундад Тэнгис",
-    "difficulty": "Дунд+",
-    "recommended_power": 8600,
+    "stage_id": 14,
+    "chapter": 2,
+    "chapter_stage": 4,
+    "name_mn": "14. Газрын Дундад Тэнгисийн Флот",
+    "name_en": "Chapter 2 Stage 4",
+    "region_mn": "Дэлхийн Их Аян",
+    "difficulty": "Аян",
+    "isMidBoss": false,
+    "isFinalBoss": false,
+    "isBossStage": false,
+    "staminaCost": 6,
+    "recommended_power": 12950,
     "background": "/src/assets/images/battlefield_naval_deck_1794996056253.jpg",
-    "rewards": { "gold": 1150, "gems": 300, "dropItemId": "eq_wpn_damascus_blade" },
+    "rewards": {
+      "gold": 2270,
+      "gems": 445
+    },
+    "shard_drops": {
+      "NORMAL": {
+        "pool": [
+          "HC071",
+          "HC007"
+        ],
+        "min": 1,
+        "max": 2,
+        "stones": 0
+      },
+      "HARD": {
+        "pool": [
+          "HC009",
+          "HC022"
+        ],
+        "min": 2,
+        "max": 3,
+        "stones": 2
+      },
+      "HELL": {
+        "pool": [
+          "HC041",
+          "HC031"
+        ],
+        "min": 2,
+        "max": 4,
+        "stones": 4
+      }
+    },
     "terrain": {
       "id": "NAVAL_DECK",
       "name_mn": "Далайн Давалгаа",
       "icon": "⚓",
-      "desc_mn": "Харваач ба Дэмжигч +15% ATK, Морьт -10 Speed",
+      "desc_mn": "Харваач +15% ATK, Морьт -10 Speed",
       "modifiers": [
-        { "classes": ["Archer", "Support"], "atkPct": 0.15 },
-        { "classes": ["Cavalry"], "spdDelta": -10 }
+        {
+          "classes": [
+            "Archer"
+          ],
+          "atkPct": 0.15
+        },
+        {
+          "classes": [
+            "Cavalry"
+          ],
+          "spdDelta": -10
+        }
       ]
     },
-    "boss_dialogue": [
-      { "side": "enemy", "card_id": "HC153", "name": "Хайреддин Барбаросса", "line": "Тэнгисийн тавцан дээр танай морьт цэрэг хүчгүй!" },
-      { "side": "player", "card_id": "HC002", "name": "Хубилай Хаан", "line": "Миний их флот ба их бууны сумыг хүлээж ав!" }
+    "waves": [
+      {
+        "waveIndex": 1,
+        "name_mn": "Давалгаа 1/3 · Харуулууд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC010",
+            "levelScale": 0.77
+          },
+          {
+            "slot": 1,
+            "card_id": "HC039",
+            "levelScale": 0.77
+          },
+          {
+            "slot": 2,
+            "card_id": "HC019",
+            "levelScale": 0.77
+          },
+          {
+            "slot": 3,
+            "card_id": "HC029",
+            "levelScale": 0.77
+          }
+        ]
+      },
+      {
+        "waveIndex": 2,
+        "name_mn": "Давалгаа 2/3 · Элит Цэргүүд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC028",
+            "levelScale": 0.93
+          },
+          {
+            "slot": 1,
+            "card_id": "HC038",
+            "levelScale": 0.93
+          },
+          {
+            "slot": 2,
+            "card_id": "HC108",
+            "levelScale": 0.93
+          },
+          {
+            "slot": 3,
+            "card_id": "HC074",
+            "levelScale": 0.93
+          },
+          {
+            "slot": 4,
+            "card_id": "HC036",
+            "levelScale": 0.93
+          },
+          {
+            "slot": 5,
+            "card_id": "HC031",
+            "levelScale": 0.93
+          }
+        ]
+      },
+      {
+        "waveIndex": 3,
+        "name_mn": "Давалгаа 3/3 · Удирдагч",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC031",
+            "levelScale": 1.02,
+            "isBoss": false
+          },
+          {
+            "slot": 1,
+            "card_id": "HC028",
+            "levelScale": 1.02,
+            "isBoss": false
+          },
+          {
+            "slot": 2,
+            "card_id": "HC031",
+            "levelScale": 1.08,
+            "isBoss": true
+          },
+          {
+            "slot": 3,
+            "card_id": "HC108",
+            "levelScale": 1.02,
+            "isBoss": false
+          },
+          {
+            "slot": 4,
+            "card_id": "HC074",
+            "levelScale": 1.02,
+            "isBoss": false
+          },
+          {
+            "slot": 5,
+            "card_id": "HC036",
+            "levelScale": 1.02,
+            "isBoss": false
+          }
+        ]
+      }
     ],
     "enemy_slots": [
-      { "slot": 0, "card_id": "HC154", "levelScale": 0.93 },
-      { "slot": 1, "card_id": "HC157", "levelScale": 0.93 },
-      { "slot": 2, "card_id": "HC036", "levelScale": 0.94 },
-      { "slot": 3, "card_id": "HC153", "levelScale": 0.94 },
-      { "slot": 4, "card_id": "HC159", "levelScale": 0.93 },
-      { "slot": 5, "card_id": "HC156", "levelScale": 0.92 }
+      {
+        "slot": 0,
+        "card_id": "HC031",
+        "levelScale": 1.02,
+        "isBoss": false
+      },
+      {
+        "slot": 1,
+        "card_id": "HC028",
+        "levelScale": 1.02,
+        "isBoss": false
+      },
+      {
+        "slot": 2,
+        "card_id": "HC031",
+        "levelScale": 1.08,
+        "isBoss": true
+      },
+      {
+        "slot": 3,
+        "card_id": "HC108",
+        "levelScale": 1.02,
+        "isBoss": false
+      },
+      {
+        "slot": 4,
+        "card_id": "HC074",
+        "levelScale": 1.02,
+        "isBoss": false
+      },
+      {
+        "slot": 5,
+        "card_id": "HC036",
+        "levelScale": 1.02,
+        "isBoss": false
+      }
     ]
   },
   {
-    "stage_id": 7,
-    "name_mn": "7. Ромын Колизейн Сорилт",
-    "name_en": "Roman Colosseum Clash",
-    "region_mn": "Ромын Эзэнт Гүрэн",
-    "difficulty": "Хүнд",
-    "recommended_power": 9400,
+    "stage_id": 15,
+    "chapter": 2,
+    "chapter_stage": 5,
+    "name_mn": "15. ДУНД БОСС: Ромын Легион",
+    "name_en": "Chapter 2 Stage 5",
+    "region_mn": "Дэлхийн Их Аян",
+    "difficulty": "Дунд Босс",
+    "isMidBoss": true,
+    "isFinalBoss": false,
+    "isBossStage": true,
+    "staminaCost": 12,
+    "recommended_power": 13700,
     "background": "/src/assets/images/battlefield_desert_colosseum_1794995831561.jpg",
-    "rewards": { "gold": 1320, "gems": 340, "dropItemId": "eq_mnt_warhorse" },
+    "rewards": {
+      "gold": 2410,
+      "gems": 470,
+      "dropItemId": "eq_wpn_damascus_blade"
+    },
+    "shard_drops": {
+      "NORMAL": {
+        "pool": [
+          "HC087",
+          "HC008"
+        ],
+        "min": 1,
+        "max": 2,
+        "stones": 0
+      },
+      "HARD": {
+        "pool": [
+          "HC014",
+          "HC023"
+        ],
+        "min": 2,
+        "max": 3,
+        "stones": 2
+      },
+      "HELL": {
+        "pool": [
+          "HC047",
+          "HC183"
+        ],
+        "min": 2,
+        "max": 4,
+        "stones": 4
+      }
+    },
     "terrain": {
       "id": "COLOSSEUM",
       "name_mn": "Гладиаторын Дэвжээ",
       "icon": "🏟️",
-      "desc_mn": "Илдчин ба Жадчин +12% ATK ба Эхлэх Rage +15",
+      "desc_mn": "Илдчин ба Жадчин +12% ATK",
       "modifiers": [
-        { "classes": ["Swordsman", "Spearman"], "atkPct": 0.12, "startRage": 15 }
+        {
+          "classes": [
+            "Swordsman",
+            "Spearman"
+          ],
+          "atkPct": 0.12
+        }
       ]
     },
     "boss_dialogue": [
-      { "side": "enemy", "card_id": "HC012", "name": "Юлий Цезарь", "line": "Би ирсэн, би харсан, одоо би ялна!" },
-      { "side": "player", "card_id": "HC001", "name": "Чингис Хаан", "line": "Ромын легионыг Монгол илдээр шалгая!" }
+      {
+        "side": "enemy",
+        "card_id": "HC012",
+        "name": "Юлий Цезарь",
+        "line": "Би ирсэн, би харсан, би ялах болно!"
+      },
+      {
+        "side": "player",
+        "card_id": "HC001",
+        "name": "Чингис Хаан",
+        "line": "Ромын бамбай ч манай нумын сумыг зогсоохгүй!"
+      }
+    ],
+    "waves": [
+      {
+        "waveIndex": 1,
+        "name_mn": "Давалгаа 1/3 · Харуулууд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC029",
+            "levelScale": 0.8
+          },
+          {
+            "slot": 1,
+            "card_id": "HC055",
+            "levelScale": 0.8
+          },
+          {
+            "slot": 2,
+            "card_id": "HC056",
+            "levelScale": 0.8
+          },
+          {
+            "slot": 3,
+            "card_id": "HC072",
+            "levelScale": 0.8
+          }
+        ]
+      },
+      {
+        "waveIndex": 2,
+        "name_mn": "Давалгаа 2/3 · Элит Цэргүүд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC012",
+            "levelScale": 0.96
+          },
+          {
+            "slot": 1,
+            "card_id": "HC057",
+            "levelScale": 0.96
+          },
+          {
+            "slot": 2,
+            "card_id": "HC072",
+            "levelScale": 0.96
+          },
+          {
+            "slot": 3,
+            "card_id": "HC015",
+            "levelScale": 0.96
+          },
+          {
+            "slot": 4,
+            "card_id": "HC016",
+            "levelScale": 0.96
+          },
+          {
+            "slot": 5,
+            "card_id": "HC018",
+            "levelScale": 0.96
+          }
+        ]
+      },
+      {
+        "waveIndex": 3,
+        "name_mn": "Давалгаа 3/3 · БОСС",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC018",
+            "levelScale": 1.12,
+            "isBoss": false
+          },
+          {
+            "slot": 1,
+            "card_id": "HC012",
+            "levelScale": 1.12,
+            "isBoss": false
+          },
+          {
+            "slot": 2,
+            "card_id": "HC012",
+            "levelScale": 1.18,
+            "isBoss": true
+          },
+          {
+            "slot": 3,
+            "card_id": "HC072",
+            "levelScale": 1.12,
+            "isBoss": false
+          },
+          {
+            "slot": 4,
+            "card_id": "HC015",
+            "levelScale": 1.12,
+            "isBoss": false
+          },
+          {
+            "slot": 5,
+            "card_id": "HC016",
+            "levelScale": 1.12,
+            "isBoss": false
+          }
+        ]
+      }
     ],
     "enemy_slots": [
-      { "slot": 0, "card_id": "HC128", "levelScale": 0.96 },
-      { "slot": 1, "card_id": "HC062", "levelScale": 0.96 },
-      { "slot": 2, "card_id": "HC012", "levelScale": 0.98 },
-      { "slot": 3, "card_id": "HC129", "levelScale": 0.96 },
-      { "slot": 4, "card_id": "HC130", "levelScale": 0.97 },
-      { "slot": 5, "card_id": "HC168", "levelScale": 0.95 }
+      {
+        "slot": 0,
+        "card_id": "HC018",
+        "levelScale": 1.12,
+        "isBoss": false
+      },
+      {
+        "slot": 1,
+        "card_id": "HC012",
+        "levelScale": 1.12,
+        "isBoss": false
+      },
+      {
+        "slot": 2,
+        "card_id": "HC012",
+        "levelScale": 1.18,
+        "isBoss": true
+      },
+      {
+        "slot": 3,
+        "card_id": "HC072",
+        "levelScale": 1.12,
+        "isBoss": false
+      },
+      {
+        "slot": 4,
+        "card_id": "HC015",
+        "levelScale": 1.12,
+        "isBoss": false
+      },
+      {
+        "slot": 5,
+        "card_id": "HC016",
+        "levelScale": 1.12,
+        "isBoss": false
+      }
     ]
   },
   {
-    "stage_id": 8,
-    "name_mn": "8. Ширэнгэн Ойн Эртний Сүм",
-    "name_en": "Ancient Jungle Temple",
-    "region_mn": "Өмнөд Азийн Ширэнгэ",
-    "difficulty": "Хүнд",
-    "recommended_power": 10200,
+    "stage_id": 16,
+    "chapter": 2,
+    "chapter_stage": 6,
+    "name_mn": "16. Ширэнгэн Ойн Сүмийн Харуул",
+    "name_en": "Chapter 2 Stage 6",
+    "region_mn": "Дэлхийн Их Аян",
+    "difficulty": "Хүндхэн",
+    "isMidBoss": false,
+    "isFinalBoss": false,
+    "isBossStage": false,
+    "staminaCost": 6,
+    "recommended_power": 14450,
     "background": "/src/assets/images/battlefield_jungle_temple_savanna_1794996055986.jpg",
-    "rewards": { "gold": 1500, "gems": 380 },
+    "rewards": {
+      "gold": 2550,
+      "gems": 495
+    },
+    "shard_drops": {
+      "NORMAL": {
+        "pool": [
+          "HC088",
+          "HC009"
+        ],
+        "min": 1,
+        "max": 2,
+        "stones": 0
+      },
+      "HARD": {
+        "pool": [
+          "HC015",
+          "HC032"
+        ],
+        "min": 2,
+        "max": 3,
+        "stones": 2
+      },
+      "HELL": {
+        "pool": [
+          "HC048",
+          "HC185"
+        ],
+        "min": 2,
+        "max": 4,
+        "stones": 4
+      }
+    },
     "terrain": {
       "id": "JUNGLE_TEMPLE",
       "name_mn": "Өтгөн Ширэнгэ",
       "icon": "🌿",
-      "desc_mn": "Эмч ба Туршуул +12% ATK/Эмчилгээ, Морьт -8 Speed",
+      "desc_mn": "Эмч ба Туршуул +12% ATK",
       "modifiers": [
-        { "classes": ["Healer", "Assassin"], "atkPct": 0.12 },
-        { "classes": ["Cavalry"], "spdDelta": -8 }
+        {
+          "classes": [
+            "Healer",
+            "Assassin"
+          ],
+          "atkPct": 0.12
+        }
       ]
     },
+    "waves": [
+      {
+        "waveIndex": 1,
+        "name_mn": "Давалгаа 1/3 · Харуулууд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC072",
+            "levelScale": 0.81
+          },
+          {
+            "slot": 1,
+            "card_id": "HC075",
+            "levelScale": 0.81
+          },
+          {
+            "slot": 2,
+            "card_id": "HC089",
+            "levelScale": 0.81
+          },
+          {
+            "slot": 3,
+            "card_id": "HC020",
+            "levelScale": 0.81
+          }
+        ]
+      },
+      {
+        "waveIndex": 2,
+        "name_mn": "Давалгаа 2/3 · Элит Цэргүүд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC088",
+            "levelScale": 0.98
+          },
+          {
+            "slot": 1,
+            "card_id": "HC107",
+            "levelScale": 0.98
+          },
+          {
+            "slot": 2,
+            "card_id": "HC030",
+            "levelScale": 0.98
+          },
+          {
+            "slot": 3,
+            "card_id": "HC087",
+            "levelScale": 0.98
+          },
+          {
+            "slot": 4,
+            "card_id": "HC024",
+            "levelScale": 0.98
+          },
+          {
+            "slot": 5,
+            "card_id": "HC025",
+            "levelScale": 0.98
+          }
+        ]
+      },
+      {
+        "waveIndex": 3,
+        "name_mn": "Давалгаа 3/3 · Удирдагч",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC025",
+            "levelScale": 1.07,
+            "isBoss": false
+          },
+          {
+            "slot": 1,
+            "card_id": "HC088",
+            "levelScale": 1.07,
+            "isBoss": false
+          },
+          {
+            "slot": 2,
+            "card_id": "HC025",
+            "levelScale": 1.13,
+            "isBoss": true
+          },
+          {
+            "slot": 3,
+            "card_id": "HC030",
+            "levelScale": 1.07,
+            "isBoss": false
+          },
+          {
+            "slot": 4,
+            "card_id": "HC087",
+            "levelScale": 1.07,
+            "isBoss": false
+          },
+          {
+            "slot": 5,
+            "card_id": "HC024",
+            "levelScale": 1.07,
+            "isBoss": false
+          }
+        ]
+      }
+    ],
     "enemy_slots": [
-      { "slot": 0, "card_id": "HC145", "levelScale": 0.99 },
-      { "slot": 1, "card_id": "HC142", "levelScale": 1.0 },
-      { "slot": 2, "card_id": "HC144", "levelScale": 1.0 },
-      { "slot": 3, "card_id": "HC158", "levelScale": 0.98 },
-      { "slot": 4, "card_id": "HC174", "levelScale": 1.0 },
-      { "slot": 5, "card_id": "HC143", "levelScale": 0.98 }
+      {
+        "slot": 0,
+        "card_id": "HC025",
+        "levelScale": 1.07,
+        "isBoss": false
+      },
+      {
+        "slot": 1,
+        "card_id": "HC088",
+        "levelScale": 1.07,
+        "isBoss": false
+      },
+      {
+        "slot": 2,
+        "card_id": "HC025",
+        "levelScale": 1.13,
+        "isBoss": true
+      },
+      {
+        "slot": 3,
+        "card_id": "HC030",
+        "levelScale": 1.07,
+        "isBoss": false
+      },
+      {
+        "slot": 4,
+        "card_id": "HC087",
+        "levelScale": 1.07,
+        "isBoss": false
+      },
+      {
+        "slot": 5,
+        "card_id": "HC024",
+        "levelScale": 1.07,
+        "isBoss": false
+      }
     ]
   },
   {
-    "stage_id": 9,
-    "name_mn": "9. Саваннагийн Их Тулаан",
-    "name_en": "African Savanna Showdown",
-    "region_mn": "Африкийн Саванна",
-    "difficulty": "Хүнд+",
-    "recommended_power": 11000,
+    "stage_id": 17,
+    "chapter": 2,
+    "chapter_stage": 7,
+    "name_mn": "17. Саваннагийн Зэрлэг Дайчид",
+    "name_en": "Chapter 2 Stage 7",
+    "region_mn": "Дэлхийн Их Аян",
+    "difficulty": "Хүндхэн",
+    "isMidBoss": false,
+    "isFinalBoss": false,
+    "isBossStage": false,
+    "staminaCost": 6,
+    "recommended_power": 15200,
     "background": "/src/assets/images/battlefield_african_savanna_baobab_1794996097409.jpg",
-    "rewards": { "gold": 1680, "gems": 420, "dropItemId": "eq_arm_spartan" },
+    "rewards": {
+      "gold": 2690,
+      "gems": 520
+    },
+    "shard_drops": {
+      "NORMAL": {
+        "pool": [
+          "HC018",
+          "HC014"
+        ],
+        "min": 1,
+        "max": 2,
+        "stones": 0
+      },
+      "HARD": {
+        "pool": [
+          "HC016",
+          "HC041"
+        ],
+        "min": 2,
+        "max": 3,
+        "stones": 2
+      },
+      "HELL": {
+        "pool": [
+          "HC050",
+          "HC001"
+        ],
+        "min": 2,
+        "max": 4,
+        "stones": 4
+      }
+    },
     "terrain": {
       "id": "SAVANNA_HEAT",
       "name_mn": "Халуун Саванна",
       "icon": "☀️",
-      "desc_mn": "Бүх Ойрын тулаанч +10% ATK, Эхлэх Rage +10",
+      "desc_mn": "Ойрын тулаанч +10% ATK",
       "modifiers": [
-        { "classes": ["Swordsman", "Spearman", "Cavalry"], "atkPct": 0.1, "startRage": 10 }
+        {
+          "classes": [
+            "Swordsman",
+            "Spearman",
+            "Cavalry"
+          ],
+          "atkPct": 0.1
+        }
       ]
     },
+    "waves": [
+      {
+        "waveIndex": 1,
+        "name_mn": "Давалгаа 1/3 · Харуулууд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC020",
+            "levelScale": 0.83
+          },
+          {
+            "slot": 1,
+            "card_id": "HC040",
+            "levelScale": 0.83
+          },
+          {
+            "slot": 2,
+            "card_id": "HC030",
+            "levelScale": 0.83
+          },
+          {
+            "slot": 3,
+            "card_id": "HC010",
+            "levelScale": 0.83
+          }
+        ]
+      },
+      {
+        "waveIndex": 2,
+        "name_mn": "Давалгаа 2/3 · Элит Цэргүүд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC027",
+            "levelScale": 1
+          },
+          {
+            "slot": 1,
+            "card_id": "HC089",
+            "levelScale": 1
+          },
+          {
+            "slot": 2,
+            "card_id": "HC018",
+            "levelScale": 1
+          },
+          {
+            "slot": 3,
+            "card_id": "HC072",
+            "levelScale": 1
+          },
+          {
+            "slot": 4,
+            "card_id": "HC024",
+            "levelScale": 1
+          },
+          {
+            "slot": 5,
+            "card_id": "HC016",
+            "levelScale": 1
+          }
+        ]
+      },
+      {
+        "waveIndex": 3,
+        "name_mn": "Давалгаа 3/3 · Удирдагч",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC016",
+            "levelScale": 1.09,
+            "isBoss": false
+          },
+          {
+            "slot": 1,
+            "card_id": "HC027",
+            "levelScale": 1.09,
+            "isBoss": false
+          },
+          {
+            "slot": 2,
+            "card_id": "HC016",
+            "levelScale": 1.15,
+            "isBoss": true
+          },
+          {
+            "slot": 3,
+            "card_id": "HC018",
+            "levelScale": 1.09,
+            "isBoss": false
+          },
+          {
+            "slot": 4,
+            "card_id": "HC072",
+            "levelScale": 1.09,
+            "isBoss": false
+          },
+          {
+            "slot": 5,
+            "card_id": "HC024",
+            "levelScale": 1.09,
+            "isBoss": false
+          }
+        ]
+      }
+    ],
     "enemy_slots": [
-      { "slot": 0, "card_id": "HC147", "levelScale": 1.02 },
-      { "slot": 1, "card_id": "HC148", "levelScale": 1.02 },
-      { "slot": 2, "card_id": "HC122", "levelScale": 1.03 },
-      { "slot": 3, "card_id": "HC149", "levelScale": 1.02 },
-      { "slot": 4, "card_id": "HC124", "levelScale": 1.01 },
-      { "slot": 5, "card_id": "HC146", "levelScale": 1.02 }
+      {
+        "slot": 0,
+        "card_id": "HC016",
+        "levelScale": 1.09,
+        "isBoss": false
+      },
+      {
+        "slot": 1,
+        "card_id": "HC027",
+        "levelScale": 1.09,
+        "isBoss": false
+      },
+      {
+        "slot": 2,
+        "card_id": "HC016",
+        "levelScale": 1.15,
+        "isBoss": true
+      },
+      {
+        "slot": 3,
+        "card_id": "HC018",
+        "levelScale": 1.09,
+        "isBoss": false
+      },
+      {
+        "slot": 4,
+        "card_id": "HC072",
+        "levelScale": 1.09,
+        "isBoss": false
+      },
+      {
+        "slot": 5,
+        "card_id": "HC024",
+        "levelScale": 1.09,
+        "isBoss": false
+      }
     ]
   },
   {
-    "stage_id": 10,
-    "name_mn": "10. Самаркандын Элсэн Шуурга",
-    "name_en": "Gobi & Samarkand Dunes",
-    "region_mn": "Төв Азийн Их Цөл",
-    "difficulty": "Маш Хүнд",
-    "recommended_power": 11800,
+    "stage_id": 18,
+    "chapter": 2,
+    "chapter_stage": 8,
+    "name_mn": "18. Самаркандын Элсэн Шуурга",
+    "name_en": "Chapter 2 Stage 8",
+    "region_mn": "Дэлхийн Их Аян",
+    "difficulty": "Хүндхэн",
+    "isMidBoss": false,
+    "isFinalBoss": false,
+    "isBossStage": false,
+    "staminaCost": 6,
+    "recommended_power": 15950,
     "background": "/src/assets/images/battlefield_desert_gobi_dunes_1794996094278.jpg",
-    "rewards": { "gold": 1850, "gems": 460, "dropItemId": "eq_rel_paiza" },
+    "rewards": {
+      "gold": 2830,
+      "gems": 545
+    },
+    "shard_drops": {
+      "NORMAL": {
+        "pool": [
+          "HC027",
+          "HC015"
+        ],
+        "min": 1,
+        "max": 2,
+        "stones": 0
+      },
+      "HARD": {
+        "pool": [
+          "HC017",
+          "HC047"
+        ],
+        "min": 2,
+        "max": 3,
+        "stones": 2
+      },
+      "HELL": {
+        "pool": [
+          "HC003",
+          "HC002"
+        ],
+        "min": 2,
+        "max": 4,
+        "stones": 4
+      }
+    },
     "terrain": {
       "id": "SANDSTORM",
       "name_mn": "Элсэн Шуурга",
       "icon": "🌪️",
-      "desc_mn": "Стратегич ба Харваач +12% ATK, Явган анги -6 Speed",
+      "desc_mn": "Стратегич ба Харваач +12% ATK",
       "modifiers": [
-        { "classes": ["Strategist", "Archer"], "atkPct": 0.12 },
-        { "classes": ["Tank", "Swordsman", "Spearman"], "spdDelta": -6 }
+        {
+          "classes": [
+            "Strategist",
+            "Archer"
+          ],
+          "atkPct": 0.12
+        }
       ]
     },
-    "boss_dialogue": [
-      { "side": "enemy", "card_id": "HC024", "name": "Халид ибн Валид", "line": "Цөлийн шуургыг гатлан хүрч ирсэнд хүндэтгэе!" },
-      { "side": "player", "card_id": "HC005", "name": "Зэв Ноён", "line": "Манай сум салхинаас ч хурдан, чиглэлээ алдахгүй!" }
+    "waves": [
+      {
+        "waveIndex": 1,
+        "name_mn": "Давалгаа 1/3 · Харуулууд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC010",
+            "levelScale": 0.85
+          },
+          {
+            "slot": 1,
+            "card_id": "HC039",
+            "levelScale": 0.85
+          },
+          {
+            "slot": 2,
+            "card_id": "HC019",
+            "levelScale": 0.85
+          },
+          {
+            "slot": 3,
+            "card_id": "HC029",
+            "levelScale": 0.85
+          }
+        ]
+      },
+      {
+        "waveIndex": 2,
+        "name_mn": "Давалгаа 2/3 · Элит Цэргүүд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC024",
+            "levelScale": 1.02
+          },
+          {
+            "slot": 1,
+            "card_id": "HC025",
+            "levelScale": 1.02
+          },
+          {
+            "slot": 2,
+            "card_id": "HC027",
+            "levelScale": 1.02
+          },
+          {
+            "slot": 3,
+            "card_id": "HC028",
+            "levelScale": 1.02
+          },
+          {
+            "slot": 4,
+            "card_id": "HC088",
+            "levelScale": 1.02
+          },
+          {
+            "slot": 5,
+            "card_id": "HC021",
+            "levelScale": 1.02
+          }
+        ]
+      },
+      {
+        "waveIndex": 3,
+        "name_mn": "Давалгаа 3/3 · Удирдагч",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC021",
+            "levelScale": 1.12,
+            "isBoss": false
+          },
+          {
+            "slot": 1,
+            "card_id": "HC024",
+            "levelScale": 1.12,
+            "isBoss": false
+          },
+          {
+            "slot": 2,
+            "card_id": "HC021",
+            "levelScale": 1.18,
+            "isBoss": true
+          },
+          {
+            "slot": 3,
+            "card_id": "HC027",
+            "levelScale": 1.12,
+            "isBoss": false
+          },
+          {
+            "slot": 4,
+            "card_id": "HC028",
+            "levelScale": 1.12,
+            "isBoss": false
+          },
+          {
+            "slot": 5,
+            "card_id": "HC088",
+            "levelScale": 1.12,
+            "isBoss": false
+          }
+        ]
+      }
     ],
     "enemy_slots": [
-      { "slot": 0, "card_id": "HC024", "levelScale": 1.05 },
-      { "slot": 1, "card_id": "HC152", "levelScale": 1.05 },
-      { "slot": 2, "card_id": "HC021", "levelScale": 1.06 },
-      { "slot": 3, "card_id": "HC150", "levelScale": 1.04 },
-      { "slot": 4, "card_id": "HC025", "levelScale": 1.04 },
-      { "slot": 5, "card_id": "HC151", "levelScale": 1.05 }
+      {
+        "slot": 0,
+        "card_id": "HC021",
+        "levelScale": 1.12,
+        "isBoss": false
+      },
+      {
+        "slot": 1,
+        "card_id": "HC024",
+        "levelScale": 1.12,
+        "isBoss": false
+      },
+      {
+        "slot": 2,
+        "card_id": "HC021",
+        "levelScale": 1.18,
+        "isBoss": true
+      },
+      {
+        "slot": 3,
+        "card_id": "HC027",
+        "levelScale": 1.12,
+        "isBoss": false
+      },
+      {
+        "slot": 4,
+        "card_id": "HC028",
+        "levelScale": 1.12,
+        "isBoss": false
+      },
+      {
+        "slot": 5,
+        "card_id": "HC088",
+        "levelScale": 1.12,
+        "isBoss": false
+      }
     ]
   },
   {
-    "stage_id": 11,
-    "name_mn": "11. Шинэ Тивийн Утаат Хавцал",
-    "name_en": "New World Canyon Smoke",
-    "region_mn": "Америк Тивийн Хавцал",
-    "difficulty": "Маш Хүнд",
-    "recommended_power": 12700,
+    "stage_id": 19,
+    "chapter": 2,
+    "chapter_stage": 9,
+    "name_mn": "19. Шинэ Тивийн Буучид",
+    "name_en": "Chapter 2 Stage 9",
+    "region_mn": "Дэлхийн Их Аян",
+    "difficulty": "Хүндхэн",
+    "isMidBoss": false,
+    "isFinalBoss": false,
+    "isBossStage": false,
+    "staminaCost": 6,
+    "recommended_power": 16700,
     "background": "/src/assets/images/battlefield_new_world_canyon_smoke_1794996098337.jpg",
-    "rewards": { "gold": 2100, "gems": 520, "dropItemId": "eq_wpn_honjo_masamune" },
+    "rewards": {
+      "gold": 2970,
+      "gems": 570
+    },
+    "shard_drops": {
+      "NORMAL": {
+        "pool": [
+          "HC028",
+          "HC016"
+        ],
+        "min": 1,
+        "max": 2,
+        "stones": 0
+      },
+      "HARD": {
+        "pool": [
+          "HC024",
+          "HC048"
+        ],
+        "min": 2,
+        "max": 3,
+        "stones": 2
+      },
+      "HELL": {
+        "pool": [
+          "HC004",
+          "HC011"
+        ],
+        "min": 2,
+        "max": 4,
+        "stones": 4
+      }
+    },
     "terrain": {
       "id": "CANYON_SMOKE",
       "name_mn": "Утаат Хавцал",
       "icon": "💨",
-      "desc_mn": "Туршуул ба Харваач +14% ATK, Хамгаалагч +8% DEF",
+      "desc_mn": "Харваач +14% ATK, Хамгаалагч +8% DEF",
       "modifiers": [
-        { "classes": ["Assassin", "Archer"], "atkPct": 0.14 },
-        { "classes": ["Tank"], "defPct": 0.08 }
+        {
+          "classes": [
+            "Archer"
+          ],
+          "atkPct": 0.14
+        },
+        {
+          "classes": [
+            "Tank"
+          ],
+          "defPct": 0.08
+        }
       ]
     },
+    "waves": [
+      {
+        "waveIndex": 1,
+        "name_mn": "Давалгаа 1/3 · Харуулууд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC029",
+            "levelScale": 0.87
+          },
+          {
+            "slot": 1,
+            "card_id": "HC055",
+            "levelScale": 0.87
+          },
+          {
+            "slot": 2,
+            "card_id": "HC056",
+            "levelScale": 0.87
+          },
+          {
+            "slot": 3,
+            "card_id": "HC072",
+            "levelScale": 0.87
+          }
+        ]
+      },
+      {
+        "waveIndex": 2,
+        "name_mn": "Давалгаа 2/3 · Элит Цэргүүд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC074",
+            "levelScale": 1.04
+          },
+          {
+            "slot": 1,
+            "card_id": "HC028",
+            "levelScale": 1.04
+          },
+          {
+            "slot": 2,
+            "card_id": "HC022",
+            "levelScale": 1.04
+          },
+          {
+            "slot": 3,
+            "card_id": "HC017",
+            "levelScale": 1.04
+          },
+          {
+            "slot": 4,
+            "card_id": "HC059",
+            "levelScale": 1.04
+          },
+          {
+            "slot": 5,
+            "card_id": "HC013",
+            "levelScale": 1.04
+          }
+        ]
+      },
+      {
+        "waveIndex": 3,
+        "name_mn": "Давалгаа 3/3 · Удирдагч",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC013",
+            "levelScale": 1.14,
+            "isBoss": false
+          },
+          {
+            "slot": 1,
+            "card_id": "HC074",
+            "levelScale": 1.14,
+            "isBoss": false
+          },
+          {
+            "slot": 2,
+            "card_id": "HC013",
+            "levelScale": 1.2,
+            "isBoss": true
+          },
+          {
+            "slot": 3,
+            "card_id": "HC022",
+            "levelScale": 1.14,
+            "isBoss": false
+          },
+          {
+            "slot": 4,
+            "card_id": "HC017",
+            "levelScale": 1.14,
+            "isBoss": false
+          },
+          {
+            "slot": 5,
+            "card_id": "HC059",
+            "levelScale": 1.14,
+            "isBoss": false
+          }
+        ]
+      }
+    ],
     "enemy_slots": [
-      { "slot": 0, "card_id": "HC164", "levelScale": 1.07 },
-      { "slot": 1, "card_id": "HC162", "levelScale": 1.08 },
-      { "slot": 2, "card_id": "HC185", "levelScale": 1.08 },
-      { "slot": 3, "card_id": "HC163", "levelScale": 1.07 },
-      { "slot": 4, "card_id": "HC161", "levelScale": 1.08 },
-      { "slot": 5, "card_id": "HC169", "levelScale": 1.06 }
+      {
+        "slot": 0,
+        "card_id": "HC013",
+        "levelScale": 1.14,
+        "isBoss": false
+      },
+      {
+        "slot": 1,
+        "card_id": "HC074",
+        "levelScale": 1.14,
+        "isBoss": false
+      },
+      {
+        "slot": 2,
+        "card_id": "HC013",
+        "levelScale": 1.2,
+        "isBoss": true
+      },
+      {
+        "slot": 3,
+        "card_id": "HC022",
+        "levelScale": 1.14,
+        "isBoss": false
+      },
+      {
+        "slot": 4,
+        "card_id": "HC017",
+        "levelScale": 1.14,
+        "isBoss": false
+      },
+      {
+        "slot": 5,
+        "card_id": "HC059",
+        "levelScale": 1.14,
+        "isBoss": false
+      }
     ]
   },
   {
-    "stage_id": 12,
-    "name_mn": "12. Мөнх Тэнгэрийн Мөсөн Оргил",
-    "name_en": "Eternal Sky Glacier Summit",
-    "region_mn": "Хархорумын Мөсөн Талбар",
-    "difficulty": "Босс Үе",
-    "recommended_power": 14000,
+    "stage_id": 20,
+    "chapter": 2,
+    "chapter_stage": 10,
+    "name_mn": "20. ЭЦСИЙН БОСС: Дэлхийн Эзэн Хаад",
+    "name_en": "Chapter 2 Stage 10",
+    "region_mn": "Дэлхийн Их Аян",
+    "difficulty": "Эцсийн Босс",
+    "isMidBoss": false,
+    "isFinalBoss": true,
+    "isBossStage": true,
+    "staminaCost": 12,
+    "recommended_power": 17450,
     "background": "/src/assets/images/battlefield_frozen_lake_glacier_1794995835963.jpg",
-    "rewards": { "gold": 2800, "gems": 750, "dropItemId": "eq_rel_sulde" },
+    "rewards": {
+      "gold": 3110,
+      "gems": 595,
+      "dropItemId": "eq_wpn_honjo_masamune"
+    },
+    "shard_drops": {
+      "NORMAL": {
+        "pool": [
+          "HC038",
+          "HC017"
+        ],
+        "min": 1,
+        "max": 2,
+        "stones": 0
+      },
+      "HARD": {
+        "pool": [
+          "HC025",
+          "HC050"
+        ],
+        "min": 2,
+        "max": 3,
+        "stones": 2
+      },
+      "HELL": {
+        "pool": [
+          "HC013",
+          "HC012"
+        ],
+        "min": 2,
+        "max": 4,
+        "stones": 4
+      }
+    },
     "terrain": {
       "id": "GLACIER_PEAK",
-      "name_mn": "Хүйтэн Мөсөн Оргил",
+      "name_mn": "Мөнх Цэвдгийн Оргил",
       "icon": "❄️",
-      "desc_mn": "Морьт цэрэг -12 Speed, Хамгаалагч ба Эмч +14% DEF/HP",
+      "desc_mn": "Хамгаалагч ба Эмч +14% DEF/HP",
       "modifiers": [
-        { "classes": ["Cavalry"], "spdDelta": -12 },
-        { "classes": ["Tank", "Healer"], "defPct": 0.14, "hpPct": 0.12 }
+        {
+          "classes": [
+            "Tank",
+            "Healer"
+          ],
+          "defPct": 0.14,
+          "hpPct": 0.12
+        }
       ]
     },
     "boss_dialogue": [
-      { "side": "enemy", "card_id": "HC001", "name": "Мөнх Тэнгэрийн Сүүдэр", "line": "Оргилд хүрэх хамгийн сүүлийн сорилт — өөрийн түүхэн сүртэй тулгар!" },
-      { "side": "player", "card_id": "HC008", "name": "Мандухай Хатан", "line": "Хааны үр хойчийн сүлд хэзээ ч бөхийхгүй. Тулаан эхэл!" }
+      {
+        "side": "enemy",
+        "card_id": "HC011",
+        "name": "Александр Македонский",
+        "line": "Дэлхийн хязгаар хүртэл миний сүр хүчийг мэдэр!"
+      },
+      {
+        "side": "player",
+        "card_id": "HC001",
+        "name": "Чингис Хаан",
+        "line": "Эзэнт гүрнүүдийн төгсгөлийн тулаан эхэллээ!"
+      }
+    ],
+    "waves": [
+      {
+        "waveIndex": 1,
+        "name_mn": "Давалгаа 1/3 · Харуулууд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC072",
+            "levelScale": 0.89
+          },
+          {
+            "slot": 1,
+            "card_id": "HC075",
+            "levelScale": 0.89
+          },
+          {
+            "slot": 2,
+            "card_id": "HC089",
+            "levelScale": 0.89
+          },
+          {
+            "slot": 3,
+            "card_id": "HC020",
+            "levelScale": 0.89
+          }
+        ]
+      },
+      {
+        "waveIndex": 2,
+        "name_mn": "Давалгаа 2/3 · Элит Цэргүүд",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC012",
+            "levelScale": 1.07
+          },
+          {
+            "slot": 1,
+            "card_id": "HC021",
+            "levelScale": 1.07
+          },
+          {
+            "slot": 2,
+            "card_id": "HC002",
+            "levelScale": 1.07
+          },
+          {
+            "slot": 3,
+            "card_id": "HC032",
+            "levelScale": 1.07
+          },
+          {
+            "slot": 4,
+            "card_id": "HC185",
+            "levelScale": 1.07
+          },
+          {
+            "slot": 5,
+            "card_id": "HC011",
+            "levelScale": 1.07
+          }
+        ]
+      },
+      {
+        "waveIndex": 3,
+        "name_mn": "Давалгаа 3/3 · БОСС",
+        "enemy_slots": [
+          {
+            "slot": 0,
+            "card_id": "HC011",
+            "levelScale": 1.31,
+            "isBoss": false
+          },
+          {
+            "slot": 1,
+            "card_id": "HC012",
+            "levelScale": 1.31,
+            "isBoss": false
+          },
+          {
+            "slot": 2,
+            "card_id": "HC011",
+            "levelScale": 1.37,
+            "isBoss": true
+          },
+          {
+            "slot": 3,
+            "card_id": "HC002",
+            "levelScale": 1.31,
+            "isBoss": false
+          },
+          {
+            "slot": 4,
+            "card_id": "HC032",
+            "levelScale": 1.31,
+            "isBoss": false
+          },
+          {
+            "slot": 5,
+            "card_id": "HC185",
+            "levelScale": 1.31,
+            "isBoss": false
+          }
+        ]
+      }
     ],
     "enemy_slots": [
-      { "slot": 0, "card_id": "HC139", "levelScale": 1.1 },
-      { "slot": 1, "card_id": "HC006", "levelScale": 1.12 },
-      { "slot": 2, "card_id": "HC001", "levelScale": 1.12 },
-      { "slot": 3, "card_id": "HC005", "levelScale": 1.1 },
-      { "slot": 4, "card_id": "HC003", "levelScale": 1.12 },
-      { "slot": 5, "card_id": "HC002", "levelScale": 1.1 }
+      {
+        "slot": 0,
+        "card_id": "HC011",
+        "levelScale": 1.31,
+        "isBoss": false
+      },
+      {
+        "slot": 1,
+        "card_id": "HC012",
+        "levelScale": 1.31,
+        "isBoss": false
+      },
+      {
+        "slot": 2,
+        "card_id": "HC011",
+        "levelScale": 1.37,
+        "isBoss": true
+      },
+      {
+        "slot": 3,
+        "card_id": "HC002",
+        "levelScale": 1.31,
+        "isBoss": false
+      },
+      {
+        "slot": 4,
+        "card_id": "HC032",
+        "levelScale": 1.31,
+        "isBoss": false
+      },
+      {
+        "slot": 5,
+        "card_id": "HC185",
+        "levelScale": 1.31,
+        "isBoss": false
+      }
     ]
   }
 ]

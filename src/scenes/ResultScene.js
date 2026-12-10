@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { COLORS, GAME_WIDTH, createButton, createCroppedPortrait, createPanel } from '../ui/Theme.js';
-import { SaveManager } from '../utils/SaveManager.js';
+import { DIFFICULTY_CONFIG, SaveManager } from '../utils/SaveManager.js';
 import { SoundFX } from '../utils/SoundFX.js';
 
 export class ResultScene extends Phaser.Scene {
@@ -50,25 +50,31 @@ export class ResultScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
 
+    const diffCfg = DIFFICULTY_CONFIG[this.result.difficulty || 'NORMAL'] || DIFFICULTY_CONFIG.NORMAL;
+    const waveStr =
+      mode === 'CAMPAIGN' && (this.result.maxWaves || 1) > 1
+        ? ` · ${diffCfg.label_mn} (${this.result.wavesCleared || 1}/${this.result.maxWaves} Давалгаа)`
+        : '';
+
     this.add
-      .text(GAME_WIDTH / 2, 166, this.result.stage?.name_mn || '', {
+      .text(GAME_WIDTH / 2, 166, `${this.result.stage?.name_mn || ''}${waveStr}`, {
         fontFamily: '"Plus Jakarta Sans", sans-serif',
-        fontSize: '12.5px',
+        fontSize: '12px',
         color: COLORS.textMuted,
-        wordWrap: { width: 370 },
+        wordWrap: { width: 380 },
         align: 'center',
       })
       .setOrigin(0.5);
 
     // Rewards Box
-    createPanel(this, 44, 198, GAME_WIDTH - 88, 108, {
+    createPanel(this, 44, 198, GAME_WIDTH - 88, 114, {
       fillColor: 0x0b0e15,
       borderColor: COLORS.ironBorder,
       radius: 10,
     });
 
     this.add
-      .text(GAME_WIDTH / 2, 216, 'ОЛЗ БА ШАГНАЛ', {
+      .text(GAME_WIDTH / 2, 214, 'ОЛЗ БА ШАГНАЛ', {
         fontFamily: '"JetBrains Mono", monospace',
         fontSize: '10.5px',
         color: COLORS.textGold,
@@ -78,35 +84,47 @@ export class ResultScene extends Phaser.Scene {
     this.add
       .text(
         GAME_WIDTH / 2,
-        244,
+        242,
         `🪙 +${this.result.rewards?.gold || 0} Алт     |     💎 +${this.result.rewards?.gems || 0} Эрдэнэс`,
         {
           fontFamily: '"JetBrains Mono", monospace',
-          fontSize: '14px',
+          fontSize: '13.5px',
           fontStyle: 'bold',
           color: '#f8fafc',
         }
       )
       .setOrigin(0.5);
 
-    let extraRewardText = '';
+    const extraParts = [];
     if (mode === 'WORLD_BOSS') {
-      extraRewardText = `⚔️ Нийт Хохирол: ${(this.result.totalDamage || 0).toLocaleString()}   ·   🏆 Дээд амжилт: ${(save.worldBossBestDamage || 0).toLocaleString()}`;
-    } else if (this.result.droppedItem) {
-      extraRewardText = `🎁 Шинэ Эд Зүйл: [${this.result.droppedItem.rarity}] ${this.result.droppedItem.name_mn}`;
-    } else if (mode === 'TOWER' && isVictory && this.result.shardHeroName) {
-      extraRewardText = `★ +15 Хэлтэрхий (${this.result.shardHeroName})`;
+      extraParts.push(
+        `⚔️ Нийт Хохирол: ${(this.result.totalDamage || 0).toLocaleString()} · 🏆 Дээд: ${(save.worldBossBestDamage || 0).toLocaleString()}`
+      );
     }
+    if (this.result.shardDropInfo) {
+      const sd = this.result.shardDropInfo;
+      extraParts.push(`★ +${sd.amount} Хэлтэрхий: [${sd.rarity}] ${sd.heroName}`);
+    }
+    if (this.result.stonesReward > 0) {
+      extraParts.push(`🪨 +${this.result.stonesReward} Ховор Чулуу`);
+    }
+    if (this.result.droppedItem) {
+      extraParts.push(`🎁 Шинэ Эд Зүйл: [${this.result.droppedItem.rarity}] ${this.result.droppedItem.name_mn}`);
+    } else if (mode === 'TOWER' && isVictory && this.result.shardHeroName) {
+      extraParts.push(`★ +15 Хэлтэрхий (${this.result.shardHeroName})`);
+    }
+    const extraRewardText = extraParts.join('\n');
 
     if (extraRewardText) {
       this.add
-        .text(GAME_WIDTH / 2, 276, extraRewardText, {
+        .text(GAME_WIDTH / 2, 282, extraRewardText, {
           fontFamily: '"Plus Jakarta Sans", sans-serif',
-          fontSize: '11.5px',
+          fontSize: '11px',
           fontStyle: 'bold',
           color: '#34d399',
           wordWrap: { width: 344 },
           align: 'center',
+          lineSpacing: 3,
         })
         .setOrigin(0.5);
     }
@@ -150,8 +168,10 @@ export class ResultScene extends Phaser.Scene {
     }
 
     if (mode === 'CAMPAIGN') {
-      const totalStages = (this.registry.get('enemiesData') || []).length || 12;
+      const stagesList = this.registry.get('enemiesData') || [];
+      const totalStages = stagesList.length || 20;
       const nextStageId = Math.min(totalStages, (this.result.stage?.stage_id || 1) + 1);
+      const nextStageConfig = stagesList.find((s) => s.stage_id === nextStageId) || null;
       if (isVictory && (this.result.stage?.stage_id || 1) < totalStages) {
         createButton(
           this,
@@ -162,7 +182,16 @@ export class ResultScene extends Phaser.Scene {
           `⚔️ ДАРААГИЙН ҮЕ (${nextStageId}-р Үе)`,
           () => {
             SoundFX.click();
-            this.scene.start('BattleScene', { stageId: nextStageId, mode: 'CAMPAIGN' });
+            this.scene.start('TeamScene', {
+              deployConfig: {
+                mode: 'CAMPAIGN',
+                difficulty: this.result.difficulty || 'NORMAL',
+                stageId: nextStageId,
+                stageConfig: nextStageConfig,
+                returnScene: 'CampaignScene',
+                returnTab: 'CAMPAIGN',
+              },
+            });
           },
           { fillColor: 0x7c2d12, borderColor: COLORS.goldBright, textColor: '#fef08a', fontSize: '14px' }
         );
@@ -206,11 +235,16 @@ export class ResultScene extends Phaser.Scene {
       '↺ Дахин Тоглох',
       () => {
         SoundFX.click();
-        this.scene.start('BattleScene', {
-          stageId: this.result.stage?.stage_id || 1,
-          mode,
-          towerFloor: this.result.towerFloor,
-          stageConfig: mode === 'CAMPAIGN' ? null : this.result.stage,
+        this.scene.start('TeamScene', {
+          deployConfig: {
+            mode,
+            difficulty: this.result.difficulty || 'NORMAL',
+            stageId: this.result.stage?.stage_id || 1,
+            towerFloor: this.result.towerFloor,
+            stageConfig: this.result.stage || null,
+            returnScene: 'CampaignScene',
+            returnTab: mode === 'WORLD_BOSS' ? 'BOSS' : mode === 'TOWER' ? 'TOWER' : 'CAMPAIGN',
+          },
         });
       },
       { fontSize: '13px' }

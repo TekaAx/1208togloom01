@@ -23,9 +23,7 @@ export class Hero {
     this.voice_victory = heroData.voice_victory || null;
 
     this.team = team; // 'player' | 'enemy'
-    this.slotIndex = slotIndex; // 0..5
-    this.row = slotIndex < 3 ? 0 : 1; // 0 = front, 1 = back
-    this.col = slotIndex % 3; // 0 = left, 1 = center, 2 = right
+    this.setSlotPosition(slotIndex);
     this.isBoss = Boolean(isBoss);
 
     this.heroLevel = progressionBonuses?.level || 1;
@@ -102,8 +100,18 @@ export class Hero {
     return Math.max(0.4, Math.min(1.85, mod));
   }
 
+  setSlotPosition(slotIndex) {
+    this.slotIndex = Math.max(0, Math.min(5, Number(slotIndex) || 0));
+    this.row = this.slotIndex < 3 ? 0 : 1;
+    this.col = this.slotIndex % 3;
+  }
+
   isStunned() {
     return this.statusEffects.some((fx) => fx.type === 'STUN' && fx.duration > 0);
+  }
+
+  isCounterStance() {
+    return this.isAlive && this.statusEffects.some((fx) => fx.type === 'COUNTER_STANCE' && fx.duration > 0);
   }
 
   isStealthed() {

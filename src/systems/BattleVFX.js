@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { getHeroIntroQuote } from '../data/heroQuotes.js';
 import { COLORS, GAME_WIDTH, createCroppedPortrait } from '../ui/Theme.js';
 
 export class BattleVFX {
@@ -258,6 +259,164 @@ export class BattleVFX {
     }
   }
 
+  playComboChainVFX(attacker, partner, target, partnerCard, comboName) {
+    if (!this.scene || !attacker || !partner || !target) return;
+
+    // Glowing golden synergy link between attacker and partner
+    const link = this.scene.add.graphics().setDepth(67);
+    link.lineStyle(3.5, 0xfef08a, 0.95);
+    link.lineBetween(attacker.homeX, attacker.homeY, partner.homeX, partner.homeY);
+    link.lineStyle(1.5, 0xffffff, 1);
+    link.lineBetween(attacker.homeX, attacker.homeY, partner.homeX, partner.homeY);
+
+    const midX = (attacker.homeX + partner.homeX) / 2;
+    const midY = (attacker.homeY + partner.homeY) / 2 - 18;
+    const badge = this.scene.add
+      .text(midX, midY, comboName || '⚡ ХАМТАРСАН КОМБО!', {
+        fontFamily: '"Plus Jakarta Sans", sans-serif',
+        fontSize: '11px',
+        fontStyle: 'bold',
+        color: '#fef08a',
+        backgroundColor: '#7c2d12',
+        padding: { x: 6, y: 2 },
+        stroke: '#000000',
+        strokeThickness: 2,
+      })
+      .setOrigin(0.5)
+      .setDepth(85);
+
+    this.scene.tweens.add({
+      targets: [link, badge],
+      alpha: 0,
+      delay: 320,
+      duration: 280,
+      onComplete: () => {
+        if (link.scene) link.destroy();
+        if (badge.scene) badge.destroy();
+      },
+    });
+
+    if (partnerCard && partnerCard.scene) {
+      const fx = partner.homeX;
+      const fy = partner.homeY;
+      const mx = fx + (target.homeX - fx) * 0.52;
+      const my = fy + (target.homeY - fy) * 0.52;
+      this.scene.tweens.add({
+        targets: partnerCard,
+        x: mx,
+        y: my,
+        scale: 1.12,
+        duration: 105,
+        ease: 'Quad.easeOut',
+        onComplete: () => {
+          this.playSlashArc(target.homeX, target.homeY, 0xfef08a, -25, 1.15);
+          this.spawnImpactBurst(target.homeX, target.homeY, 0xfbbf24, 12, 46);
+          if (partnerCard.scene) {
+            this.scene.tweens.add({
+              targets: partnerCard,
+              x: fx,
+              y: fy,
+              scale: 1,
+              duration: 130,
+              ease: 'Quad.easeIn',
+            });
+          }
+        },
+      });
+    } else {
+      this.playSlashArc(target.homeX, target.homeY, 0xfef08a, -25, 1.15);
+      this.spawnImpactBurst(target.homeX, target.homeY, 0xfbbf24, 10, 42);
+    }
+  }
+
+  playCounterAttackVFX(defender, attacker, defenderCard) {
+    if (!this.scene || !defender || !attacker) return;
+    this.spawnImpactBurst(defender.homeX, defender.homeY, 0x38bdf8, 8, 32);
+    if (defenderCard && defenderCard.scene) {
+      const fx = defender.homeX;
+      const fy = defender.homeY;
+      const mx = fx + (attacker.homeX - fx) * 0.42;
+      const my = fy + (attacker.homeY - fy) * 0.42;
+      this.scene.tweens.add({
+        targets: defenderCard,
+        x: mx,
+        y: my,
+        scale: 1.1,
+        duration: 95,
+        ease: 'Quad.easeOut',
+        onComplete: () => {
+          this.playSlashArc(attacker.homeX, attacker.homeY, 0x38bdf8, 40, 1.05);
+          this.spawnImpactBurst(attacker.homeX, attacker.homeY, 0x38bdf8, 10, 38);
+          if (defenderCard.scene) {
+            this.scene.tweens.add({
+              targets: defenderCard,
+              x: fx,
+              y: fy,
+              scale: 1,
+              duration: 120,
+              ease: 'Quad.easeIn',
+            });
+          }
+        },
+      });
+    }
+  }
+
+  playBannerSweepVFX(title, subtitle = '', accentHex = 0xfbbf24) {
+    if (!this.scene) return;
+    const container = this.scene.add.container(0, 320).setDepth(88);
+    const bar = this.scene.add.graphics();
+    bar.fillStyle(0x070a12, 0.9);
+    bar.fillRect(0, -34, GAME_WIDTH, 68);
+    bar.lineStyle(2.5, accentHex, 1);
+    bar.lineBetween(0, -34, GAME_WIDTH, -34);
+    bar.lineBetween(0, 34, GAME_WIDTH, 34);
+
+    const t1 = this.scene.add
+      .text(GAME_WIDTH / 2, subtitle ? -9 : 0, title, {
+        fontFamily: '"Cinzel", serif',
+        fontSize: '19px',
+        fontStyle: 'bold',
+        color: '#fef08a',
+        stroke: '#000000',
+        strokeThickness: 4,
+      })
+      .setOrigin(0.5);
+
+    container.add([bar, t1]);
+    if (subtitle) {
+      const t2 = this.scene.add
+        .text(GAME_WIDTH / 2, 15, subtitle, {
+          fontFamily: '"Plus Jakarta Sans", sans-serif',
+          fontSize: '11px',
+          fontStyle: 'bold',
+          color: '#e2e8f0',
+        })
+        .setOrigin(0.5);
+      container.add(t2);
+    }
+
+    container.setScale(0.82, 0.2);
+    this.scene.tweens.add({
+      targets: container,
+      scaleX: 1,
+      scaleY: 1,
+      duration: 160,
+      ease: 'Back.easeOut',
+      onComplete: () => {
+        this.scene.tweens.add({
+          targets: container,
+          alpha: 0,
+          delay: 520,
+          duration: 200,
+          onComplete: () => {
+            if (container.scene) container.destroy();
+          },
+        });
+      },
+    });
+  }
+
   getUltimateThemeColor(attacker, skill) {
     const cls = attacker.combat_class;
     if (skill?.target_type === 'ALL_ALLIES' || skill?.target_type === 'LOWEST_HP_ALLY') {
@@ -280,20 +439,29 @@ export class BattleVFX {
   playUltimateCutIn(attacker, skill, themeHex, onDone) {
     const cutin = this.scene.add.container(0, 0).setDepth(75);
     const dim = this.scene.add.graphics();
-    dim.fillStyle(0x04060c, 0.68);
+    dim.fillStyle(0x03040a, 0.78);
     dim.fillRect(0, 0, GAME_WIDTH, 800);
+    // Class-colored battlefield stage aura
+    dim.fillStyle(themeHex, 0.14);
+    dim.fillCircle(GAME_WIDTH / 2, 330, 230);
 
     const bandY = 330;
     const band = this.scene.add.graphics();
-    band.fillStyle(0x0b0f18, 0.96);
-    band.fillRect(0, bandY - 52, GAME_WIDTH, 104);
+    band.fillStyle(0x090d16, 0.97);
+    band.fillRect(0, bandY - 62, GAME_WIDTH, 124);
     band.lineStyle(3, themeHex, 1);
-    band.lineBetween(0, bandY - 52, GAME_WIDTH, bandY - 52);
-    band.lineBetween(0, bandY + 52, GAME_WIDTH, bandY + 52);
+    band.lineBetween(0, bandY - 62, GAME_WIDTH, bandY - 62);
+    band.lineBetween(0, bandY + 62, GAME_WIDTH, bandY + 62);
 
-    const portrait = createCroppedPortrait(this.scene, attacker.card_id, -60, bandY, 86, 98);
+    // Diagonal speed lines
+    for (let i = 0; i < 6; i += 1) {
+      band.lineStyle(1.5, themeHex, 0.35);
+      band.lineBetween(80 + i * 70, bandY - 58, 125 + i * 70, bandY + 58);
+    }
+
+    const portrait = createCroppedPortrait(this.scene, attacker.card_id, -60, bandY, 92, 110);
     const title = this.scene.add
-      .text(GAME_WIDTH + 120, bandY - 14, `${attacker.name_mn.toUpperCase()}`, {
+      .text(GAME_WIDTH + 120, bandY - 30, `${attacker.name_mn.toUpperCase()}`, {
         fontFamily: '"Cinzel", serif',
         fontSize: '18px',
         fontStyle: 'bold',
@@ -304,15 +472,26 @@ export class BattleVFX {
       .setOrigin(0, 0.5);
 
     const sub = this.scene.add
-      .text(GAME_WIDTH + 120, bandY + 14, `🔥 ${skill?.name_mn || attacker.ultimate_skill_id}`, {
+      .text(GAME_WIDTH + 120, bandY - 3, `🔥 ${skill?.name_mn || attacker.ultimate_skill_id}`, {
         fontFamily: '"Plus Jakarta Sans", sans-serif',
-        fontSize: '14px',
+        fontSize: '13.5px',
         fontStyle: 'bold',
         color: '#ffffff',
       })
       .setOrigin(0, 0.5);
 
-    cutin.add([dim, band, portrait, title, sub]);
+    const quote = getHeroIntroQuote(attacker);
+    const voiceLine = this.scene.add
+      .text(GAME_WIDTH + 120, bandY + 26, `“${quote}”`, {
+        fontFamily: '"Plus Jakarta Sans", sans-serif',
+        fontSize: '11px',
+        fontStyle: 'italic',
+        color: '#fde68a',
+        wordWrap: { width: GAME_WIDTH - 142 },
+      })
+      .setOrigin(0, 0.5);
+
+    cutin.add([dim, band, portrait, title, sub, voiceLine]);
 
     this.scene.tweens.add({
       targets: portrait,
@@ -321,19 +500,19 @@ export class BattleVFX {
       ease: 'Back.easeOut',
     });
     this.scene.tweens.add({
-      targets: [title, sub],
+      targets: [title, sub, voiceLine],
       x: 126,
       duration: 150,
       ease: 'Cubic.easeOut',
     });
 
-    this.scene.time.delayedCall(340, () => {
+    this.scene.time.delayedCall(500, () => {
       this.scene.tweens.add({
         targets: cutin,
         alpha: 0,
-        duration: 150,
+        duration: 170,
         onComplete: () => {
-          cutin.destroy();
+          if (cutin.scene) cutin.destroy();
           if (typeof onDone === 'function') onDone();
         },
       });

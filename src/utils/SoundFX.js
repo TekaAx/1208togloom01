@@ -1,3 +1,4 @@
+import { BattleAudio } from './BattleAudioEngine.js';
 import { SaveManager } from './SaveManager.js';
 
 class SoundFXController {
@@ -50,45 +51,31 @@ class SoundFXController {
   }
 
   click() {
-    this.playTone({ freq: 580, endFreq: 720, duration: 0.06, type: 'sine', volume: 0.05 });
+    BattleAudio.playTone({ freq: 540, endFreq: 720, duration: 0.055, type: 'sine', volume: 0.045, cutoff: 1800 });
   }
 
   hit() {
-    this.playTone({ freq: 210, endFreq: 65, duration: 0.14, type: 'sawtooth', volume: 0.09 });
+    BattleAudio.playClassImpactSFX('Swordsman', 'Swordsman', false);
   }
 
   crit() {
-    this.playTone({ freq: 340, endFreq: 90, duration: 0.2, type: 'square', volume: 0.1 });
+    BattleAudio.playClassImpactSFX('Swordsman', 'Swordsman', true);
   }
 
   heal() {
-    this.playTone({ freq: 520, endFreq: 780, duration: 0.18, type: 'sine', volume: 0.07 });
+    BattleAudio.playTone({ freq: 587.33, endFreq: 880, duration: 0.24, type: 'sine', volume: 0.065, cutoff: 2600 });
   }
 
   ultimate() {
-    if (!this.isEnabled()) return;
-    this.playTone({ freq: 160, endFreq: 80, duration: 0.35, type: 'sawtooth', volume: 0.11 });
-    setTimeout(() => {
-      this.playTone({ freq: 440, endFreq: 660, duration: 0.28, type: 'triangle', volume: 0.09 });
-    }, 90);
+    BattleAudio.playUltimateSurge();
   }
 
   victory() {
-    if (!this.isEnabled()) return;
-    [392, 493.88, 587.33, 783.99].forEach((f, idx) => {
-      setTimeout(() => {
-        this.playTone({ freq: f, endFreq: f, duration: 0.22, type: 'triangle', volume: 0.08 });
-      }, idx * 110);
-    });
+    BattleAudio.playVictoryFanfare();
   }
 
   defeat() {
-    if (!this.isEnabled()) return;
-    [330, 293.66, 246.94, 196].forEach((f, idx) => {
-      setTimeout(() => {
-        this.playTone({ freq: f, endFreq: f * 0.9, duration: 0.25, type: 'sawtooth', volume: 0.06 });
-      }, idx * 130);
-    });
+    BattleAudio.playDefeatTheme();
   }
 
   playVoiceUrl(url) {
@@ -122,20 +109,92 @@ class SoundFXController {
     };
     const chord = baseFreqs[combatClass] || baseFreqs.Swordsman;
     chord.forEach((f, idx) => {
-      setTimeout(() => {
-        this.playTone({ freq: f, endFreq: f * 1.03, duration: 0.22, type: 'triangle', volume: 0.065 });
-      }, idx * 55);
+      BattleAudio.playTone({
+        freq: f,
+        endFreq: f * 1.02,
+        duration: 0.28,
+        type: 'triangle',
+        volume: 0.06,
+        delay: idx * 0.055,
+        cutoff: 1600,
+      });
     });
   }
 
+  startLobbyMusic() {
+    BattleAudio.startLobbyMusic();
+  }
+
+  startBattleAmbience(stageConfig = null, mode = 'CAMPAIGN') {
+    BattleAudio.startBattleAmbience(stageConfig, mode);
+  }
+
+  stopBattleAmbience() {
+    BattleAudio.stopBattleAmbience();
+  }
+
+  countdownTick(step = 3) {
+    if (!this.isEnabled()) return;
+    BattleAudio.playTone({ freq: 110 + (4 - step) * 28, endFreq: 40, duration: 0.24, type: 'sine', volume: 0.2, cutoff: 380 });
+    BattleAudio.playTone({ freq: 220 + (4 - step) * 55, endFreq: 200, duration: 0.18, type: 'triangle', volume: 0.08, cutoff: 1400 });
+  }
+
+  countdownGo() {
+    if (!this.isEnabled()) return;
+    BattleAudio.playTone({ freq: 120, endFreq: 34, duration: 0.45, type: 'sine', volume: 0.24, cutoff: 340 });
+    [146.83, 220, 293.66].forEach((f, idx) => {
+      BattleAudio.playTone({ freq: f, endFreq: f * 1.02, duration: 0.48, type: 'triangle', volume: 0.09, delay: idx * 0.04, cutoff: 1700 });
+    });
+  }
+
+  classAttack(combatClass) {
+    BattleAudio.playClassAttackSFX(combatClass);
+  }
+
+  classImpact(attackerClass, defenderClass, isCrit = false) {
+    BattleAudio.playClassImpactSFX(attackerClass, defenderClass, isCrit);
+  }
+
+  tankGuard() {
+    BattleAudio.playTankGuardSFX();
+  }
+
+  grunt(hero, type = 'ATTACK') {
+    BattleAudio.playCombatGrunt(hero, type);
+  }
+
   playHeroUltimateVoice(hero) {
-    if (!hero || !this.isEnabled()) return;
-    const clip = hero.voice_ultimate || hero.voice_summon;
-    if (clip) {
-      this.playVoiceUrl(clip);
-    } else {
-      this.playClassFanfare(hero.combat_class);
-    }
+    BattleAudio.playPeakVoice(hero, 'ULTIMATE');
+  }
+
+  playHeroVictoryVoice(hero) {
+    BattleAudio.playPeakVoice(hero, 'VICTORY');
+  }
+
+  comboChain() {
+    if (!this.isEnabled()) return;
+    [329.63, 440, 659.25].forEach((f, idx) => {
+      BattleAudio.playTone({ freq: f, endFreq: f * 1.06, duration: 0.14, type: 'triangle', volume: 0.08, delay: idx * 0.045, cutoff: 2400 });
+    });
+  }
+
+  counterRiposte() {
+    if (!this.isEnabled()) return;
+    BattleAudio.playTankGuardSFX();
+    BattleAudio.playTone({ freq: 520, endFreq: 240, duration: 0.14, type: 'sawtooth', volume: 0.075, delay: 0.04, cutoff: 1800 });
+  }
+
+  positionShift() {
+    if (!this.isEnabled()) return;
+    BattleAudio.playTone({ freq: 240, endFreq: 540, duration: 0.16, type: 'sine', volume: 0.07, cutoff: 1600 });
+  }
+
+  commanderOrder() {
+    if (!this.isEnabled()) return;
+    BattleAudio.playTone({ freq: 110, endFreq: 42, duration: 0.35, type: 'sine', volume: 0.22, cutoff: 360 });
+    [196, 293.66, 392, 587.33].forEach((f, idx) => {
+      BattleAudio.playTone({ freq: f, endFreq: f * 1.03, duration: 0.32, type: 'triangle', volume: 0.075, delay: idx * 0.05, cutoff: 2200 });
+    });
   }
 
   playRouletteTick(step = 0) {
@@ -185,6 +244,29 @@ class SoundFXController {
     } else {
       this.playClassFanfare(hero.combat_class);
     }
+  }
+
+  playDiceRoll() {
+    if (!this.isEnabled()) return;
+    [340, 480, 390, 560].forEach((f, idx) => {
+      setTimeout(() => {
+        this.playTone({ freq: f, endFreq: f * 0.85, duration: 0.055, type: 'triangle', volume: 0.065 });
+      }, idx * 55);
+    });
+  }
+
+  playBoardHop(step = 0) {
+    if (!this.isEnabled()) return;
+    const freq = 420 + (step % 6) * 42;
+    this.playTone({ freq, endFreq: freq * 1.25, duration: 0.075, type: 'sine', volume: 0.055 });
+  }
+
+  playTrapAlarm() {
+    if (!this.isEnabled()) return;
+    this.playTone({ freq: 190, endFreq: 95, duration: 0.28, type: 'sawtooth', volume: 0.11 });
+    setTimeout(() => {
+      this.playTone({ freq: 150, endFreq: 72, duration: 0.32, type: 'sawtooth', volume: 0.1 });
+    }, 120);
   }
 }
 

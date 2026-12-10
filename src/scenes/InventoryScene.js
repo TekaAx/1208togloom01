@@ -132,7 +132,7 @@ export class InventoryScene extends Phaser.Scene {
   refreshAll() {
     const save = SaveManager.load();
     this.currencyTxt.setText(
-      `🪙 Алт: ${save.gold.toLocaleString()}   |   💎 Эрдэнэс: ${save.gems.toLocaleString()}   |   📦 Эд зүйлс: ${save.inventory.length}/${equipmentData.length}`
+      `🪙 ${save.gold.toLocaleString()}  |  💎 ${save.gems.toLocaleString()}  |  🪨 Чулуу: ${save.forgeStones || 0}  |  📦 ${save.inventory.length}/${equipmentData.length}`
     );
     this.renderHeroSelector(save);
     this.renderSelectedHeroAndSlots(save);

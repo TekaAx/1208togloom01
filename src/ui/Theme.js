@@ -146,6 +146,7 @@ export function createButton(scene, x, y, width, height, label, onClick, opts = 
     disabled = false,
   } = opts;
 
+  let currentDisabled = Boolean(disabled);
   const container = scene.add.container(x, y);
   const bg = scene.add.graphics();
 
@@ -153,18 +154,18 @@ export function createButton(scene, x, y, width, height, label, onClick, opts = 
     bg.clear();
     bg.fillStyle(color, alpha);
     bg.fillRoundedRect(-width / 2, -height / 2, width, height, radius);
-    bg.lineStyle(1.5, disabled ? 0x334155 : borderColor, disabled ? 0.45 : 0.95);
+    bg.lineStyle(1.5, currentDisabled ? 0x334155 : borderColor, currentDisabled ? 0.45 : 0.95);
     bg.strokeRoundedRect(-width / 2, -height / 2, width, height, radius);
   };
 
-  drawBg(disabled ? 0x111520 : fillColor, disabled ? 0.65 : 1);
+  drawBg(currentDisabled ? 0x111520 : fillColor, currentDisabled ? 0.65 : 1);
 
   const txt = scene.add
     .text(0, 0, label, {
       fontFamily,
       fontSize,
       fontStyle: 'bold',
-      color: disabled ? '#64748b' : textColor,
+      color: currentDisabled ? '#64748b' : textColor,
       align: 'center',
     })
     .setOrigin(0.5);
@@ -172,23 +173,28 @@ export function createButton(scene, x, y, width, height, label, onClick, opts = 
   container.add([bg, txt]);
   container.setSize(width, height);
 
-  if (!disabled) {
+  container.on('pointerover', () => {
+    if (currentDisabled) return;
+    drawBg(hoverColor, 1);
+    container.setScale(1.02);
+  });
+  container.on('pointerout', () => {
+    if (currentDisabled) return;
+    drawBg(fillColor, 1);
+    container.setScale(1);
+  });
+  container.on('pointerdown', () => {
+    if (currentDisabled) return;
+    container.setScale(0.97);
+  });
+  container.on('pointerup', () => {
+    if (currentDisabled) return;
+    container.setScale(1.02);
+    if (typeof onClick === 'function') onClick();
+  });
+
+  if (!currentDisabled) {
     container.setInteractive({ useHandCursor: true });
-    container.on('pointerover', () => {
-      drawBg(hoverColor, 1);
-      container.setScale(1.02);
-    });
-    container.on('pointerout', () => {
-      drawBg(fillColor, 1);
-      container.setScale(1);
-    });
-    container.on('pointerdown', () => {
-      container.setScale(0.97);
-    });
-    container.on('pointerup', () => {
-      container.setScale(1.02);
-      if (typeof onClick === 'function') onClick();
-    });
   }
 
   container.setButtonState = ({ newLabel, isDisabled } = {}) => {
@@ -196,8 +202,10 @@ export function createButton(scene, x, y, width, height, label, onClick, opts = 
       txt.setText(newLabel);
     }
     if (typeof isDisabled === 'boolean') {
+      currentDisabled = isDisabled;
       if (isDisabled) {
         container.disableInteractive();
+        container.setScale(1);
         drawBg(0x111520, 0.65);
         txt.setColor('#64748b');
       } else {

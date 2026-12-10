@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import equipmentData from '../data/equipment.json';
+import { formatMsToMmSs, openStaminaRefillModal } from '../ui/StaminaModal.js';
 import {
   COLORS,
   GAME_HEIGHT,
@@ -10,7 +11,7 @@ import {
   createCroppedPortrait,
   createPanel,
 } from '../ui/Theme.js';
-import { SaveManager } from '../utils/SaveManager.js';
+import { DIFFICULTY_CONFIG, SaveManager } from '../utils/SaveManager.js';
 import { SoundFX } from '../utils/SoundFX.js';
 import { ensureHeroTextures } from '../utils/TextureLoader.js';
 
@@ -18,11 +19,14 @@ export class CampaignScene extends Phaser.Scene {
   constructor() {
     super({ key: 'CampaignScene' });
     this.activeTab = 'CAMPAIGN'; // 'CAMPAIGN' | 'BOSS' | 'TOWER'
-    this.chapterPage = 0; // 0: Stages 1-6, 1: Stages 7-12
+    this.stagePage = 0; // 0: 1-5, 1: 6-10, 2: 11-15, 3: 16-20
+    this.activeDifficulty = 'NORMAL';
   }
 
   init(data) {
     this.activeTab = data?.initialTab || 'CAMPAIGN';
+    const save = SaveManager.load();
+    this.activeDifficulty = data?.difficulty || save.selectedDifficulty || 'NORMAL';
   }
 
   create() {
@@ -33,18 +37,19 @@ export class CampaignScene extends Phaser.Scene {
     this.equipMap = new Map(equipmentData.map((e) => [e.id, e]));
     const save = SaveManager.load();
 
-    this.chapterPage = (save.selectedStage || save.unlockedStage || 1) > 6 ? 1 : 0;
+    const unlocked = SaveManager.getDifficultyUnlockedStage(this.activeDifficulty, save);
+    this.stagePage = Math.min(3, Math.floor((Math.max(1, unlocked) - 1) / 5));
 
-    createPanel(this, 0, 0, GAME_WIDTH, 54, {
+    createPanel(this, 0, 0, GAME_WIDTH, 50, {
       fillColor: 0x0e121b,
       borderColor: COLORS.goldDark,
       radius: 0,
     });
 
     this.headerTitle = this.add
-      .text(GAME_WIDTH / 2 + 12, 27, 'ТУЛААНЫ ГОРИМУУД', {
+      .text(GAME_WIDTH / 2 + 12, 25, 'ТУЛААНЫ ГОРИМУУД', {
         fontFamily: '"Cinzel", serif',
-        fontSize: '14px',
+        fontSize: '13.5px',
         fontStyle: 'bold',
         color: COLORS.textGold,
       })
@@ -53,9 +58,9 @@ export class CampaignScene extends Phaser.Scene {
     createButton(
       this,
       44,
-      27,
+      25,
       68,
-      32,
+      30,
       '← Буцах',
       () => {
         SoundFX.click();
@@ -64,69 +69,95 @@ export class CampaignScene extends Phaser.Scene {
       { fontSize: '11px', borderColor: COLORS.ironBorder, textColor: '#e2e8f0' }
     );
 
+    this.gemHeaderTxt = this.add
+      .text(GAME_WIDTH - 12, 25, `💎 ${save.gems.toLocaleString()}`, {
+        fontFamily: '"JetBrains Mono", monospace',
+        fontSize: '10.5px',
+        fontStyle: 'bold',
+        color: '#38bdf8',
+      })
+      .setOrigin(1, 0.5);
+
     // Top 3 Mode Tabs: CAMPAIGN | WORLD BOSS | CONQUEST TOWER
     this.modeBtns = {
       CAMPAIGN: createButton(
         this,
         80,
-        76,
+        72,
         130,
-        30,
-        '🗺️ АЯН (12)',
+        28,
+        `🗺️ АЯН (${this.stages.length})`,
         () => {
           SoundFX.click();
           this.activeTab = 'CAMPAIGN';
           this.renderActiveMode();
         },
-        { fontSize: '11px', radius: 7 }
+        { fontSize: '10.5px', radius: 7 }
       ),
       BOSS: createButton(
         this,
         225,
-        76,
+        72,
         130,
-        30,
+        28,
         '👑 ДЭЛХИЙН БОСС',
         () => {
           SoundFX.click();
           this.activeTab = 'BOSS';
           this.renderActiveMode();
         },
-        { fontSize: '11px', radius: 7 }
+        { fontSize: '10.5px', radius: 7 }
       ),
       TOWER: createButton(
         this,
         370,
-        76,
+        72,
         130,
-        30,
+        28,
         '🗼 ЦАМХАГ',
         () => {
           SoundFX.click();
           this.activeTab = 'TOWER';
           this.renderActiveMode();
         },
-        { fontSize: '11px', radius: 7 }
+        { fontSize: '10.5px', radius: 7 }
       ),
     };
 
     this.contentContainer = this.add.container(0, 0);
+    this.staminaLabelRef = null;
     this.renderActiveMode();
+
+    this.time.addEvent({
+      delay: 1000,
+      loop: true,
+      callback: () => {
+        if (this.scene.isActive() && this.activeTab === 'CAMPAIGN' && this.staminaLabelRef?.scene) {
+          this.refreshStaminaStripText();
+        }
+      },
+    });
+  }
+
+  refreshStaminaStripText() {
+    if (!this.staminaLabelRef?.scene) return;
+    const save = SaveManager.load();
+    const st = SaveManager.getStaminaState(save);
+    const regenStr =
+      st.stamina >= st.maxStamina ? 'Дүүрэн' : `+1 (${formatMsToMmSs(st.msToNext)})`;
+    this.staminaLabelRef.setText(`🐎 Хүнс: ${st.stamina}/${st.maxStamina} ⚡ · ${regenStr}`);
+    this.gemHeaderTxt?.setText(`💎 ${save.gems.toLocaleString()}`);
   }
 
   drawCornerFiligree(x, y, w, h, colorHex, len = 10) {
     const g = this.add.graphics();
     g.lineStyle(2, colorHex, 0.9);
-    // Top-left
     g.lineBetween(x, y + len, x, y);
     g.lineBetween(x, y, x + len, y);
-    // Top-right
     g.lineBetween(x + w - len, y, x + w, y);
     g.lineBetween(x + w, y, x + w, y + len);
-    // Bottom-left
     g.lineBetween(x, y + h - len, x, y + h);
     g.lineBetween(x, y + h, x + len, y + h);
-    // Bottom-right
     g.lineBetween(x + w - len, y + h, x + w, y + h);
     g.lineBetween(x + w, y + h - len, x + w, y + h);
     return g;
@@ -134,6 +165,7 @@ export class CampaignScene extends Phaser.Scene {
 
   renderActiveMode() {
     this.contentContainer.removeAll(true);
+    this.staminaLabelRef = null;
 
     Object.entries(this.modeBtns).forEach(([key, btn]) => {
       const isSelected = key === this.activeTab;
@@ -142,7 +174,7 @@ export class CampaignScene extends Phaser.Scene {
     });
 
     if (this.activeTab === 'CAMPAIGN') {
-      this.headerTitle.setText(`АЯН ДАЙНЫ ГАЗРЫН ЗУРАГ (${this.stages.length} ҮЕ)`);
+      this.headerTitle.setText(`АЯН ДАЙН · 3 ДАВАЛГАА (${this.stages.length} ҮЕ)`);
       this.renderCampaignMode();
     } else if (this.activeTab === 'BOSS') {
       this.headerTitle.setText('ДЭЛХИЙН БОССЫН ДАЙРАЛТ');
@@ -155,172 +187,286 @@ export class CampaignScene extends Phaser.Scene {
 
   renderCampaignMode() {
     const save = SaveManager.load();
+    const diffCfg = DIFFICULTY_CONFIG[this.activeDifficulty] || DIFFICULTY_CONFIG.NORMAL;
 
-    const subInfo = this.add
+    // 1. Stamina / Provisions Bar (y = 92..118)
+    const stamBg = createPanel(this, 14, 92, GAME_WIDTH - 28, 26, {
+      fillColor: 0x0e1624,
+      borderColor: COLORS.goldDark,
+      radius: 7,
+    });
+    const stamTxt = this.add
+      .text(24, 105, '', {
+        fontFamily: '"JetBrains Mono", monospace',
+        fontSize: '10px',
+        fontStyle: 'bold',
+        color: '#fde68a',
+      })
+      .setOrigin(0, 0.5);
+    this.staminaLabelRef = stamTxt;
+    this.refreshStaminaStripText();
+
+    const refillBtn = createButton(
+      this,
+      GAME_WIDTH - 76,
+      105,
+      112,
+      21,
+      '+ Хүнс (Зар/💎)',
+      () => {
+        SoundFX.click();
+        openStaminaRefillModal(this, () => {
+          this.renderActiveMode();
+        });
+      },
+      { fillColor: 0x064e3b, borderColor: COLORS.emerald, textColor: '#6ee7b7', fontSize: '9.5px', radius: 5 }
+    );
+    this.contentContainer.add([stamBg, stamTxt, refillBtn]);
+
+    // 2. 3 Difficulty Tiers Selector (NORMAL | HARD | HELL) at y = 135
+    const diffKeys = ['NORMAL', 'HARD', 'HELL'];
+    diffKeys.forEach((dk, idx) => {
+      const cfg = DIFFICULTY_CONFIG[dk];
+      const isSel = dk === this.activeDifficulty;
+      const bx = 80 + idx * 145;
+      const dBtn = createButton(
+        this,
+        bx,
+        135,
+        136,
+        25,
+        `${idx + 1}. ${cfg.label_mn}`,
+        () => {
+          SoundFX.click();
+          this.activeDifficulty = dk;
+          SaveManager.update((d) => {
+            d.selectedDifficulty = dk;
+            return d;
+          });
+          const unl = SaveManager.getDifficultyUnlockedStage(dk);
+          this.stagePage = Math.min(3, Math.floor((Math.max(1, unl) - 1) / 5));
+          this.renderActiveMode();
+        },
+        {
+          fillColor: isSel ? 0x1e293b : 0x0b0f18,
+          borderColor: isSel ? cfg.badgeHex : 0x334155,
+          textColor: isSel ? cfg.textColor : '#94a3b8',
+          fontSize: '10.5px',
+          radius: 6,
+        }
+      );
+      dBtn.setScale(isSel ? 1.03 : 0.96);
+      this.contentContainer.add(dBtn);
+    });
+
+    const unlocked = SaveManager.getDifficultyUnlockedStage(this.activeDifficulty, save);
+    const completed = SaveManager.getDifficultyCompletedStages(this.activeDifficulty, save);
+    const diffDesc = this.add
       .text(
         GAME_WIDTH / 2,
-        104,
-        `Нээгдсэн: ${save.unlockedStage} / ${this.stages.length} · Ялсан: ${save.completedStages.length}`,
+        158,
+        `${diffCfg.desc_mn} · (${completed.length}/${this.stages.length})`,
         {
-          fontFamily: '"JetBrains Mono", monospace',
-          fontSize: '10px',
-          color: COLORS.textMuted,
+          fontFamily: '"Plus Jakarta Sans", sans-serif',
+          fontSize: '9.5px',
+          color: diffCfg.textColor,
         }
       )
       .setOrigin(0.5);
-    this.contentContainer.add(subInfo);
+    this.contentContainer.add(diffDesc);
 
-    const tab1Btn = createButton(
-      this,
-      118,
-      130,
-      196,
-      28,
-      'I БҮЛЭГ · ТАЛ НУТАГ (1–6)',
-      () => {
-        SoundFX.click();
-        this.chapterPage = 0;
-        this.renderActiveMode();
-      },
-      { fontSize: '10.5px', radius: 6 }
-    );
-    tab1Btn.setScale(this.chapterPage === 0 ? 1.03 : 0.97).setAlpha(this.chapterPage === 0 ? 1 : 0.58);
+    // 3. Chapter & 5-Stage Page Tabs (I: 1-5, I: 6-10, II: 11-15, II: 16-20) at y = 183
+    const pageLabels = ['I · 1–5', 'I · 6–10', 'II · 11–15', 'II · 16–20'];
+    pageLabels.forEach((lbl, pIdx) => {
+      const px = 64 + pIdx * 107;
+      const isAct = this.stagePage === pIdx;
+      const pBtn = createButton(
+        this,
+        px,
+        183,
+        100,
+        24,
+        lbl,
+        () => {
+          SoundFX.click();
+          this.stagePage = pIdx;
+          this.renderActiveMode();
+        },
+        {
+          fillColor: isAct ? 0x1e3a8a : 0x0f172a,
+          borderColor: isAct ? COLORS.goldBright : COLORS.ironBorder,
+          textColor: isAct ? '#fef08a' : '#94a3b8',
+          fontSize: '10px',
+          radius: 5,
+        }
+      );
+      this.contentContainer.add(pBtn);
+    });
 
-    const tab2Btn = createButton(
-      this,
-      332,
-      130,
-      196,
-      28,
-      'II БҮЛЭГ · ДЭЛХИЙН АЯН (7–12)',
-      () => {
-        SoundFX.click();
-        this.chapterPage = 1;
-        this.renderActiveMode();
-      },
-      { fontSize: '10.5px', radius: 6 }
-    );
-    tab2Btn.setScale(this.chapterPage === 1 ? 1.03 : 0.97).setAlpha(this.chapterPage === 1 ? 1 : 0.58);
-
-    this.contentContainer.add([tab1Btn, tab2Btn]);
-
-    const startIdx = this.chapterPage * 6;
-    const slice = this.stages.slice(startIdx, startIdx + 6);
+    const startIdx = this.stagePage * 5;
+    const slice = this.stages.slice(startIdx, startIdx + 5);
+    const currentStam = SaveManager.getStaminaState(save).stamina;
 
     slice.forEach((stage, i) => {
-      const y = 154 + i * 104;
-      const isUnlocked = stage.stage_id <= save.unlockedStage;
-      const isCompleted = save.completedStages.includes(stage.stage_id);
-      const isSelected = save.selectedStage === stage.stage_id;
-      const isStageOne = stage.stage_id === 1;
-      const isBossStage = stage.difficulty?.includes('Босс') || stage.stage_id === 12;
+      const y = 204 + i * 116;
+      const isUnlocked = stage.stage_id <= unlocked;
+      const isCompleted = completed.includes(stage.stage_id);
+      const isBossStage = Boolean(stage.isBossStage);
+      const stamCost = stage.staminaCost || (isBossStage ? 12 : 6);
+      const bossStatus = isBossStage
+        ? SaveManager.getDailyBossStatus(stage.stage_id, this.activeDifficulty, save)
+        : null;
+      const bossDepleted = isBossStage && bossStatus.remaining <= 0;
 
       const borderCol = isBossStage
         ? 0xdc2626
-        : isSelected || isStageOne
-        ? COLORS.goldBright
         : isUnlocked
         ? COLORS.goldDark
         : 0x1e293b;
 
-      const cardPanel = createPanel(this, 16, y, GAME_WIDTH - 32, 94, {
-        fillColor: isBossStage ? 0x1c1018 : isStageOne ? 0x171b28 : isUnlocked ? 0x131824 : 0x0d1018,
+      const cardPanel = createPanel(this, 14, y, GAME_WIDTH - 28, 108, {
+        fillColor: isBossStage ? 0x1c1018 : isUnlocked ? 0x131824 : 0x0d1018,
         borderColor: borderCol,
-        borderWidth: isSelected || isStageOne || isBossStage ? 2 : 1.5,
+        borderWidth: isBossStage ? 2 : 1.5,
         radius: 10,
       });
 
-      const filigree = this.drawCornerFiligree(19, y + 3, GAME_WIDTH - 38, 88, borderCol, 8);
+      const filigree = this.drawCornerFiligree(17, y + 3, GAME_WIDTH - 34, 102, borderCol, 8);
 
-      const thumb = createCroppedPortrait(this, `stage_bg_${stage.stage_id}`, 62, y + 47, 74, 74);
+      const thumb = createCroppedPortrait(this, `stage_bg_${stage.stage_id}`, 56, y + 54, 68, 84);
       if (!isUnlocked) thumb.setTint(0x334155);
 
       const thumbBorder = this.add.graphics();
       thumbBorder.lineStyle(1.8, isUnlocked ? borderCol : 0x1e293b, 0.95);
-      thumbBorder.strokeRoundedRect(25, y + 10, 74, 74, 6);
+      thumbBorder.strokeRoundedRect(22, y + 12, 68, 84, 6);
 
-      // Ornate Stage # Ribbon Badge on Thumb
+      // Ornate Stage Badge on Thumb
       const stageBadge = this.add.graphics();
-      stageBadge.fillStyle(isBossStage ? 0x991b1b : isStageOne ? 0x854d0e : 0x0f172a, 0.94);
-      stageBadge.fillRoundedRect(27, y + 12, 42, 15, 4);
+      stageBadge.fillStyle(stage.isFinalBoss ? 0x991b1b : stage.isMidBoss ? 0x9a3412 : 0x0f172a, 0.94);
+      stageBadge.fillRoundedRect(24, y + 14, 56, 15, 4);
+      const badgeLabel = stage.isFinalBoss
+        ? '💀 БОСС'
+        : stage.isMidBoss
+        ? '👑 ДУНД БОСС'
+        : `ҮЕ ${stage.chapter_stage || stage.stage_id}`;
       const stageBadgeTxt = this.add
-        .text(48, y + 19.5, isBossStage ? '👑 БОСС' : isStageOne ? '★ 1-Р ҮЕ' : `${stage.stage_id}-Р ҮЕ`, {
+        .text(52, y + 21.5, badgeLabel, {
           fontFamily: '"JetBrains Mono", monospace',
-          fontSize: '8px',
+          fontSize: '7.5px',
           fontStyle: 'bold',
           color: '#fef08a',
         })
         .setOrigin(0.5);
 
       const titleTxt = this.add
-        .text(108, y + 9, stage.name_mn, {
+        .text(98, y + 9, stage.name_mn, {
           fontFamily: '"Plus Jakarta Sans", sans-serif',
-          fontSize: '12.5px',
+          fontSize: '12px',
           fontStyle: 'bold',
           color: isUnlocked ? COLORS.textPrimary : '#64748b',
-          wordWrap: { width: 230 },
+          wordWrap: { width: 242 },
         })
         .setOrigin(0, 0);
 
       const terrainLabel = stage.terrain
-        ? `${stage.terrain.icon} ${stage.terrain.name_mn} · ${stage.difficulty}`
-        : `${stage.region_mn} · ${stage.difficulty}`;
+        ? `${stage.terrain.icon} ${stage.terrain.name_mn} · 3 Давалгаа`
+        : `${stage.region_mn} · 3 Давалгаа`;
 
       const metaTxt = this.add
-        .text(108, y + 38, terrainLabel, {
+        .text(98, y + 35, terrainLabel, {
           fontFamily: '"Plus Jakarta Sans", sans-serif',
-          fontSize: '10px',
+          fontSize: '9.5px',
           color: isUnlocked ? '#38bdf8' : '#475569',
         })
         .setOrigin(0, 0);
 
-      const terrainDescTxt = this.add
-        .text(108, y + 54, stage.terrain?.desc_mn || `${stage.recommended_power} CP`, {
+      const dropTable = stage.shard_drops?.[this.activeDifficulty];
+      const shardHint = isBossStage && dropTable
+        ? `★ Хэлтэрхий (${dropTable.min}–${dropTable.max}) · Өдрийн: ${bossStatus.remaining}/${bossStatus.max}`
+        : stage.terrain?.desc_mn || `${stage.recommended_power} CP`;
+
+      const infoLineTxt = this.add
+        .text(98, y + 53, shardHint.slice(0, 44), {
           fontFamily: '"JetBrains Mono", monospace',
           fontSize: '8.5px',
-          color: isUnlocked ? COLORS.textGold : '#475569',
-          wordWrap: { width: 226 },
+          color: bossDepleted ? '#f87171' : isBossStage ? '#fde68a' : isUnlocked ? COLORS.textGold : '#475569',
+          wordWrap: { width: 238 },
         })
         .setOrigin(0, 0);
 
-      const dropItem = stage.rewards?.dropItemId
-        ? this.equipMap.get(stage.rewards.dropItemId)
-        : null;
-      const dropStr = dropItem ? ` · 🎁 ${dropItem.rarity}` : '';
-
+      const scaledGold = Math.round(stage.rewards.gold * diffCfg.goldMult);
+      const scaledGems = Math.round(stage.rewards.gems * diffCfg.gemMult);
       const rewardTxt = this.add
         .text(
-          108,
-          y + 72,
-          `+${stage.rewards.gold} Алт · +${stage.rewards.gems} 💎${dropStr} ${isCompleted ? '✓' : ''}`,
+          98,
+          y + 74,
+          `+${scaledGold} Алт · +${scaledGems} 💎 · ⚡${stamCost} ${isCompleted ? '✓' : ''}`,
           {
             fontFamily: '"Plus Jakarta Sans", sans-serif',
             fontSize: '10px',
-            color: isCompleted ? '#34d399' : COLORS.textMuted,
+            color: isCompleted ? '#34d399' : currentStam < stamCost ? '#fca5a5' : COLORS.textMuted,
           }
         )
         .setOrigin(0, 0);
 
+      const btnLabel = !isUnlocked
+        ? 'Түгжээ'
+        : bossDepleted
+        ? '🔄 50💎'
+        : `⚔️ ⚡${stamCost}`;
+
       const actionBtn = createButton(
         this,
         GAME_WIDTH - 58,
-        y + 47,
-        68,
-        36,
-        isUnlocked ? 'Тулаан' : 'Түгжээ',
+        y + 54,
+        74,
+        40,
+        btnLabel,
         () => {
           if (!isUnlocked) return;
           SoundFX.click();
+
+          if (bossDepleted) {
+            openStaminaRefillModal(
+              this,
+              () => this.renderActiveMode(),
+              {
+                bossReset: {
+                  stageId: stage.stage_id,
+                  difficulty: this.activeDifficulty,
+                  stageName: stage.name_mn,
+                },
+              }
+            );
+            return;
+          }
+
+          const latestStam = SaveManager.getStaminaState().stamina;
+          if (latestStam < stamCost) {
+            openStaminaRefillModal(this, () => this.renderActiveMode());
+            return;
+          }
+
           SaveManager.update((d) => {
             d.selectedStage = stage.stage_id;
+            d.selectedDifficulty = this.activeDifficulty;
             return d;
           });
-          this.scene.start('BattleScene', { stageId: stage.stage_id, mode: 'CAMPAIGN' });
+          this.scene.start('TeamScene', {
+            deployConfig: {
+              mode: 'CAMPAIGN',
+              difficulty: this.activeDifficulty,
+              stageId: stage.stage_id,
+              stageConfig: stage,
+              returnScene: 'CampaignScene',
+              returnTab: 'CAMPAIGN',
+            },
+          });
         },
         {
           disabled: !isUnlocked,
-          fillColor: isBossStage ? 0x991b1b : 0x7c2d12,
-          borderColor: COLORS.goldBright,
+          fillColor: bossDepleted ? 0x1e3a8a : isBossStage ? 0x991b1b : 0x7c2d12,
+          borderColor: bossDepleted ? COLORS.azure : COLORS.goldBright,
           fontSize: '11.5px',
         }
       );
@@ -334,7 +480,7 @@ export class CampaignScene extends Phaser.Scene {
         stageBadgeTxt,
         titleTxt,
         metaTxt,
-        terrainDescTxt,
+        infoLineTxt,
         rewardTxt,
         actionBtn,
       ]);
@@ -562,10 +708,14 @@ export class CampaignScene extends Phaser.Scene {
       54,
       '⚔️ БОСС РУУ ДАЙРАХ (6v1 RAID)',
       () => {
-        SoundFX.ultimate();
-        this.scene.start('BattleScene', {
-          mode: 'WORLD_BOSS',
-          stageConfig: bossCfg,
+        SoundFX.click();
+        this.scene.start('TeamScene', {
+          deployConfig: {
+            mode: 'WORLD_BOSS',
+            stageConfig: bossCfg,
+            returnScene: 'CampaignScene',
+            returnTab: 'BOSS',
+          },
         });
       },
       { fillColor: 0x991b1b, borderColor: COLORS.goldBright, textColor: '#fef08a', fontSize: '14px' }
@@ -831,10 +981,14 @@ export class CampaignScene extends Phaser.Scene {
       `⚔️ ${floor}-Р ДАВААНД ТУЛАЛДАХ`,
       () => {
         SoundFX.click();
-        this.scene.start('BattleScene', {
-          mode: 'TOWER',
-          towerFloor: floor,
-          stageConfig: towerCfg,
+        this.scene.start('TeamScene', {
+          deployConfig: {
+            mode: 'TOWER',
+            towerFloor: floor,
+            stageConfig: towerCfg,
+            returnScene: 'CampaignScene',
+            returnTab: 'TOWER',
+          },
         });
       },
       { fillColor: 0x1e3a8a, borderColor: COLORS.goldBright, textColor: '#fef08a', fontSize: '14px' }

@@ -5,68 +5,74 @@ export class SkillManager {
     this.damageCalculator = damageCalculator;
   }
 
-  applyBattleStartPassives(allHeroes, terrain = null) {
-    const events = [];
-    const playerHasGenghis = allHeroes.some((h) => h.team === 'player' && h.card_id === 'HC001');
-    const enemyHasGenghis = allHeroes.some((h) => h.team === 'enemy' && h.card_id === 'HC001');
-    const playerHasKublai = allHeroes.some((h) => h.team === 'player' && h.card_id === 'HC002');
-    const enemyHasKublai = allHeroes.some((h) => h.team === 'enemy' && h.card_id === 'HC002');
-    const playerHasMandukhai = allHeroes.some((h) => h.team === 'player' && h.card_id === 'HC007');
-    const enemyHasMandukhai = allHeroes.some((h) => h.team === 'enemy' && h.card_id === 'HC007');
-    const playerHasAvicenna = allHeroes.some((h) => h.team === 'player' && h.card_id === 'HC020');
-    const enemyHasAvicenna = allHeroes.some((h) => h.team === 'enemy' && h.card_id === 'HC020');
-    const playerHasSunTzu = allHeroes.some((h) => h.team === 'player' && h.card_id === 'HC022');
-    const enemyHasSunTzu = allHeroes.some((h) => h.team === 'enemy' && h.card_id === 'HC022');
+  applyHeroPassivesForUnit(hero, allHeroes, terrain = null, difficulty = 'NORMAL') {
+    const teamCheck = (cid) => allHeroes.some((h) => h.team === hero.team && h.card_id === cid);
+    const oppCheck = (cid) => allHeroes.some((h) => h.team !== hero.team && h.card_id === cid);
 
-    for (const hero of allHeroes) {
-      if ((hero.team === 'player' && playerHasGenghis) || (hero.team === 'enemy' && enemyHasGenghis)) {
-        hero.bonusAtkPct += 0.1;
-      }
-      if ((hero.team === 'player' && playerHasKublai) || (hero.team === 'enemy' && enemyHasKublai)) {
-        hero.addRage(15);
-      }
-      if ((hero.team === 'player' && playerHasMandukhai) || (hero.team === 'enemy' && enemyHasMandukhai)) {
-        hero.bonusSpd += 6;
-      }
-      if ((hero.team === 'player' && playerHasAvicenna) || (hero.team === 'enemy' && enemyHasAvicenna)) {
-        const extraHp = Math.round(hero.maxHp * 0.08);
-        hero.maxHp += extraHp;
-        hero.currentHp += extraHp;
-      }
-      if ((hero.team === 'enemy' && playerHasSunTzu) || (hero.team === 'player' && enemyHasSunTzu)) {
-        hero.bonusSpd -= 5;
-      }
+    if (teamCheck('HC001')) hero.bonusAtkPct += 0.1;
+    if (teamCheck('HC002')) hero.addRage(15);
+    if (teamCheck('HC007')) hero.bonusSpd += 6;
+    if (teamCheck('HC020')) {
+      const extraHp = Math.round(hero.maxHp * 0.08);
+      hero.maxHp += extraHp;
+      hero.currentHp += extraHp;
+    }
+    if (oppCheck('HC022')) hero.bonusSpd -= 5;
 
-      if (hero.card_id === 'HC010') {
-        hero.addShield(hero.maxHp * 0.15);
-      } else if (hero.card_id === 'HC016') {
-        hero.addShield(hero.maxHp * 0.1);
-      }
-      if (hero.card_id === 'HC017') {
-        hero.bonusSpd += 8;
-      }
+    if (hero.card_id === 'HC010') {
+      hero.addShield(hero.maxHp * 0.15);
+    } else if (hero.card_id === 'HC016') {
+      hero.addShield(hero.maxHp * 0.1);
+    }
+    if (hero.card_id === 'HC017') {
+      hero.bonusSpd += 8;
+    }
 
-      // Apply Stage Terrain Modifiers
-      if (terrain?.modifiers?.length) {
-        for (const mod of terrain.modifiers) {
-          if (Array.isArray(mod.classes) && mod.classes.includes(hero.combat_class)) {
-            if (mod.atkPct) hero.bonusAtkPct += mod.atkPct;
-            if (mod.defPct) hero.terrainDefPct += mod.defPct;
-            if (mod.spdDelta) hero.bonusSpd += mod.spdDelta;
-            if (mod.hpPct) {
-              const extra = Math.round(hero.maxHp * mod.hpPct);
-              hero.maxHp += extra;
-              hero.currentHp += extra;
-            }
-            if (mod.startRage) hero.addRage(mod.startRage);
+    // Apply Stage Terrain Modifiers
+    if (terrain?.modifiers?.length) {
+      for (const mod of terrain.modifiers) {
+        if (Array.isArray(mod.classes) && mod.classes.includes(hero.combat_class)) {
+          if (mod.atkPct) hero.bonusAtkPct += mod.atkPct;
+          if (mod.defPct) hero.terrainDefPct += mod.defPct;
+          if (mod.spdDelta) hero.bonusSpd += mod.spdDelta;
+          if (mod.hpPct) {
+            const extra = Math.round(hero.maxHp * mod.hpPct);
+            hero.maxHp += extra;
+            hero.currentHp += extra;
           }
+          if (mod.startRage) hero.addRage(mod.startRage);
         }
       }
+    }
 
-      // Positional Mechanic: Assassins start battle in STEALTH (evades single-target attacks)
-      if (hero.combat_class === 'Assassin' && !hero.isBoss) {
-        hero.applyStatus({ type: 'STEALTH', value: 0.2, duration: 2, sourceUid: hero.uid });
+    // Apply Difficulty Modifiers for Enemy Team (Hard: Synergy+Skill, Hell: Full Gear+Suld)
+    if (hero.team === 'enemy') {
+      if (difficulty === 'HARD') {
+        hero.bonusAtkPct += 0.12;
+        const extraHp = Math.round(hero.maxHp * 0.1);
+        hero.maxHp += extraHp;
+        hero.currentHp += extraHp;
+        hero.addRage(25);
+      } else if (difficulty === 'HELL') {
+        hero.bonusAtkPct += 0.2;
+        hero.terrainDefPct += 0.12;
+        const extraHp = Math.round(hero.maxHp * 0.16);
+        hero.maxHp += extraHp;
+        hero.currentHp += extraHp;
+        hero.addRage(45);
       }
+    }
+
+    // Positional Mechanic: Assassins start battle in STEALTH (evades single-target attacks)
+    if (hero.combat_class === 'Assassin' && !hero.isBoss) {
+      hero.applyStatus({ type: 'STEALTH', value: 0.2, duration: 2, sourceUid: hero.uid });
+    }
+  }
+
+  applyBattleStartPassives(allHeroes, terrain = null, difficulty = 'NORMAL') {
+    const events = [];
+    for (const hero of allHeroes) {
+      this.applyHeroPassivesForUnit(hero, allHeroes, terrain, difficulty);
     }
 
     events.push({
@@ -76,6 +82,12 @@ export class SkillManager {
         : 'Түүхэн баатруудын пассив ур чадварууд идэвхжилээ.',
     });
     return events;
+  }
+
+  applyWaveEnemiesPassives(newEnemies, allHeroes, terrain = null, difficulty = 'NORMAL') {
+    for (const enemy of newEnemies) {
+      this.applyHeroPassivesForUnit(enemy, allHeroes, terrain, difficulty);
+    }
   }
 
   applyDamageWithTankGuard(target, rawDamage, allHeroes, events) {
@@ -106,7 +118,206 @@ export class SkillManager {
     return target.takeDamage(directRaw);
   }
 
-  executeBasicAttack(attacker, target, allHeroes) {
+  getComboPairName(a, b) {
+    const pair = [a.combat_class, b.combat_class].sort().join('+');
+    const names = {
+      'Archer+Cavalry': '🏹 Сум & Морин Давшилт',
+      'Spearman+Tank': '🛡️ Төмөр Бамбай & Жад',
+      'Strategist+Swordsman': '⚔️ Тактикийн Бүслэлт',
+      'Assassin+Assassin': '🗡️ Хос Сүүдрийн Цавчилт',
+      'Cavalry+Support': '🔥 Сүлдэт Давшилт',
+      'Healer+Tank': '✨ Ариун Хамгаалалт',
+    };
+    if (names[pair]) return names[pair];
+    if (a.faction && b.faction && a.faction === b.faction) {
+      return `⚡ ${a.faction} Холбоотны Комбо`;
+    }
+    return '⚡ Хамтарсан Комбо';
+  }
+
+  findComboPartner(attacker, allHeroes) {
+    const candidates = allHeroes.filter(
+      (h) => h.team === attacker.team && h.isAlive && h.uid !== attacker.uid && !h.isStunned()
+    );
+    if (candidates.length === 0) return null;
+
+    let best = null;
+    let bestScore = -1;
+    for (const h of candidates) {
+      let score = 1;
+      if (h.faction && attacker.faction && h.faction === attacker.faction) score += 3;
+      if (h.col === attacker.col) score += 2;
+      const pair = [attacker.combat_class, h.combat_class].sort().join('+');
+      if (
+        ['Archer+Cavalry', 'Spearman+Tank', 'Strategist+Swordsman', 'Assassin+Assassin', 'Cavalry+Support'].includes(
+          pair
+        )
+      ) {
+        score += 4;
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        best = h;
+      }
+    }
+    return best ? { partner: best, comboName: this.getComboPairName(attacker, best), score: bestScore } : null;
+  }
+
+  maybeTriggerComboAttack(attacker, target, allHeroes, primaryCalc, events, options = {}) {
+    const { isUltimate = false, force = false } = options;
+    if (!target || !target.isAlive) return null;
+    const found = this.findComboPartner(attacker, allHeroes);
+    if (!found) return null;
+
+    const hasAdvantage = primaryCalc?.relation === 'ADVANTAGE';
+    const targetDebuffed = target.statusEffects.some((fx) =>
+      ['DEF_DOWN', 'BLEED', 'STUN', 'SPD_DOWN'].includes(fx.type)
+    );
+    const triggerChance = force || hasAdvantage || targetDebuffed ? 1.0 : found.score >= 5 ? 0.52 : 0.36;
+    if (Math.random() > triggerChance) return null;
+
+    const { partner, comboName } = found;
+    const comboCalc = this.damageCalculator.calculateDamage(partner, target, {
+      skillMultiplier: 0.58,
+      critChanceBonus: 0.1,
+      allHeroes,
+    });
+    const dmgRes = this.applyDamageWithTankGuard(target, comboCalc.damage, allHeroes, events);
+    const totalActual = dmgRes.hpLost + dmgRes.shieldLost;
+    partner.damageDealt += totalActual;
+    partner.addRage(14);
+    if (!isUltimate) {
+      attacker.addRage(10);
+    }
+
+    const comboEv = {
+      type: 'COMBO',
+      attacker,
+      partner,
+      target,
+      comboName,
+      amount: totalActual,
+      isCrit: comboCalc.isCrit,
+      relation: comboCalc.relation,
+      died: dmgRes.died,
+    };
+    events.push(comboEv);
+    return comboEv;
+  }
+
+  maybeTriggerCounterAttack(attacker, target, allHeroes, actionType, skill, events) {
+    if (!attacker || !attacker.isAlive || !target || !target.isAlive) return null;
+    if (attacker.team === target.team || target.isStunned()) return null;
+
+    const isCloseAction =
+      actionType === 'BASIC' || ['FRONT_ROW', 'SINGLE_ENEMY', 'COLUMN_PIERCE'].includes(skill?.target_type);
+    if (!isCloseAction) return null;
+
+    const hasStance = target.isCounterStance?.();
+    const isNaturalCounter =
+      ['Tank', 'Spearman', 'Swordsman'].includes(target.combat_class) &&
+      !['Archer', 'Strategist'].includes(attacker.combat_class);
+
+    if (!hasStance && !isNaturalCounter) return null;
+    const chance = hasStance ? 1.0 : 0.28;
+    if (Math.random() > chance) return null;
+
+    const counterCalc = this.damageCalculator.calculateDamage(target, attacker, {
+      skillMultiplier: hasStance ? 0.78 : 0.56,
+      critChanceBonus: hasStance ? 0.12 : 0,
+      allHeroes,
+    });
+    const dmgRes = target.team === 'player'
+      ? attacker.takeDamage(counterCalc.damage)
+      : attacker.takeDamage(counterCalc.damage);
+    const totalActual = dmgRes.hpLost + dmgRes.shieldLost;
+    target.damageDealt += totalActual;
+    target.addRage(15);
+
+    const counterEv = {
+      type: 'COUNTER',
+      attacker: target,
+      target: attacker,
+      amount: totalActual,
+      isCrit: counterCalc.isCrit,
+      died: dmgRes.died,
+    };
+    events.push(counterEv);
+    return counterEv;
+  }
+
+  maybeShiftPosition(attacker, target, allHeroes, isUltimate, events) {
+    if (!target || !target.isAlive || target.isBoss) return null;
+    const teamCount = allHeroes.filter((h) => h.team === target.team).length;
+    if (teamCount <= 1) return null;
+
+    let desiredRow = null;
+    let direction = null;
+    let label = '';
+    if (['Cavalry', 'Spearman'].includes(attacker.combat_class) && target.row === 0) {
+      const chance = isUltimate ? 0.65 : 0.36;
+      if (Math.random() <= chance) {
+        desiredRow = 1;
+        direction = 'KNOCKBACK';
+        label = '💨 АР ЛУУ ТҮЛХЛЭЭ!';
+      }
+    } else if (['Assassin', 'Strategist'].includes(attacker.combat_class) && target.row === 1) {
+      const chance = isUltimate ? 0.65 : 0.38;
+      if (Math.random() <= chance) {
+        desiredRow = 0;
+        direction = 'PULL';
+        label = '⚡ УРД ТАТЛАА!';
+      }
+    }
+
+    if (desiredRow === null) return null;
+
+    const fromSlot = target.slotIndex;
+    const toSlot = desiredRow === 1 ? target.col + 3 : target.col;
+    if (fromSlot === toSlot) return null;
+
+    const occupant = allHeroes.find((h) => h.team === target.team && h.slotIndex === toSlot);
+    target.setSlotPosition(toSlot);
+    if (occupant) {
+      occupant.setSlotPosition(fromSlot);
+    }
+
+    const shiftEv = {
+      type: 'POSITION_SHIFT',
+      target,
+      swappedHero: occupant || null,
+      fromSlot,
+      toSlot,
+      direction,
+      label,
+    };
+    events.push(shiftEv);
+    return shiftEv;
+  }
+
+  executeGuardStance(hero) {
+    if (!hero || !hero.isAlive) {
+      return { ok: false, error: 'Баатар идэвхгүй байна.', events: [] };
+    }
+    const events = [];
+    const shieldAmt = hero.addShield(hero.maxHp * 0.22);
+    hero.addRage(35);
+    hero.applyStatus({ type: 'COUNTER_STANCE', value: 1, duration: 2, sourceUid: hero.uid });
+    hero.applyStatus({ type: 'DEF_UP', value: 0.2, duration: 2, sourceUid: hero.uid });
+
+    events.push({ type: 'SHIELD', target: hero, amount: shieldAmt });
+    events.push({ type: 'BUFF', target: hero, label: '🛡️ СӨРӨГ ЗОГСОЛТ' });
+
+    return {
+      ok: true,
+      actionType: 'GUARD',
+      attacker: hero,
+      targets: [hero],
+      events,
+    };
+  }
+
+  executeBasicAttack(attacker, target, allHeroes, options = {}) {
     if (!attacker || !attacker.isAlive || !target || !target.isAlive) {
       return { ok: false, error: 'Хүчингүй бай сонгогдсон байна.', events: [] };
     }
@@ -143,6 +354,12 @@ export class SkillManager {
       relation: calc.relation,
       died: dmgRes.died,
     });
+
+    if (!options.skipSecondary) {
+      this.maybeTriggerComboAttack(attacker, target, allHeroes, calc, events, { isUltimate: false });
+      this.maybeShiftPosition(attacker, target, allHeroes, false, events);
+      this.maybeTriggerCounterAttack(attacker, target, allHeroes, 'BASIC', null, events);
+    }
 
     return {
       ok: true,
@@ -249,6 +466,13 @@ export class SkillManager {
 
       attacker.breakStealth?.();
       this.applyAttackerSelfBonusFromSkill(attacker, skill, allHeroes, events);
+
+      const firstAlive = targets.find((t) => t.isAlive);
+      if (firstAlive) {
+        this.maybeTriggerComboAttack(attacker, firstAlive, allHeroes, null, events, { isUltimate: true });
+        this.maybeShiftPosition(attacker, firstAlive, allHeroes, true, events);
+        this.maybeTriggerCounterAttack(attacker, firstAlive, allHeroes, 'ULTIMATE', skill, events);
+      }
     }
 
     return {

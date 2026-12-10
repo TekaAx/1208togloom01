@@ -162,13 +162,33 @@ export class HeroCard extends Phaser.GameObjects.Container {
     this.frameBg.strokeRoundedRect(-w / 2, -h / 2, w, h, 7);
   }
 
-  refreshBattleState({ isActiveTurn = false, isValidTarget = false, isSelectedTarget = false } = {}) {
+  moveToSlotPosition(targetX, targetY) {
+    if (!this.scene || !this.hero) return;
+    this.hero.homeX = targetX;
+    this.hero.homeY = targetY;
+    this.scene.tweens.add({
+      targets: this,
+      x: targetX,
+      y: targetY,
+      duration: 280,
+      ease: 'Cubic.easeOut',
+    });
+  }
+
+  refreshBattleState({
+    isActiveTurn = false,
+    isValidTarget = false,
+    isSelectedTarget = false,
+    isSwapSelected = false,
+  } = {}) {
     if (this.mode !== 'battle') return;
 
-    this.healthBar.updateFromHero(this.hero);
+    if (typeof this.hero.currentHp === 'number') {
+      this.healthBar.updateFromHero(this.hero);
+    }
     this.highlightRing.clear();
 
-    if (!this.hero.isAlive) {
+    if (this.hero.isAlive === false) {
       this.setAlpha(0.32);
       this.portraitImg.setTint(0x475569);
       return;
@@ -180,6 +200,11 @@ export class HeroCard extends Phaser.GameObjects.Container {
     const w = this.cardW;
     const h = this.cardH;
 
+    if (this.hero.isCounterStance?.()) {
+      this.highlightRing.lineStyle(2, 0x38bdf8, 0.9);
+      this.highlightRing.strokeRoundedRect(-w / 2 - 2, -h / 2 - 2, w + 4, h + 4, 8);
+    }
+
     if (this.hero.canUseUltimate?.()) {
       this.highlightRing.lineStyle(2, 0xfef08a, 0.75);
       this.highlightRing.strokeRoundedRect(-w / 2 - 1, -h / 2 - 1, w + 2, h + 2, 8);
@@ -190,7 +215,12 @@ export class HeroCard extends Phaser.GameObjects.Container {
       this.highlightRing.strokeRoundedRect(-w / 2 - 3, -h / 2 - 3, w + 6, h + 6, 9);
     }
 
-    if (isSelectedTarget) {
+    if (isSwapSelected) {
+      this.highlightRing.lineStyle(3, 0x34d399, 1);
+      this.highlightRing.strokeRoundedRect(-w / 2 - 4, -h / 2 - 4, w + 8, h + 8, 9);
+      this.highlightRing.fillStyle(0x10b981, 0.16);
+      this.highlightRing.fillRoundedRect(-w / 2, -h / 2, w, h, 7);
+    } else if (isSelectedTarget) {
       this.highlightRing.lineStyle(3, 0xef4444, 1);
       this.highlightRing.strokeRoundedRect(-w / 2 - 3, -h / 2 - 3, w + 6, h + 6, 9);
       this.highlightRing.fillStyle(0xef4444, 0.16);

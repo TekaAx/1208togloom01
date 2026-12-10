@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { getHeroIntroQuote } from '../data/heroQuotes.js';
+import { openStaminaRefillModal } from '../ui/StaminaModal.js';
 import { SaveManager } from '../utils/SaveManager.js';
 import { SoundFX } from '../utils/SoundFX.js';
 import {
@@ -64,6 +65,7 @@ export class LobbyScene extends Phaser.Scene {
   create() {
     this.cameras.main.setBackgroundColor('#090b10');
     this.cameras.main.fadeIn(220, 9, 11, 16);
+    SoundFX.startLobbyMusic();
 
     const heroes = this.registry.get('heroesData') || [];
     const stages = this.registry.get('enemiesData') || [];
@@ -179,6 +181,22 @@ export class LobbyScene extends Phaser.Scene {
         this.scene.start('SummonScene');
       });
 
+    // Live Stamina Pill right below top-right currencies (x: 332..442, y: 84..106)
+    const stamInit = SaveManager.getStaminaState(save);
+    this.staminaBtn = createButton(
+      this,
+      387,
+      96,
+      110,
+      22,
+      `🐎 ⚡${stamInit.stamina}/100 +`,
+      () => {
+        SoundFX.click();
+        openStaminaRefillModal(this, () => this.refreshHeaderValues());
+      },
+      { fillColor: 0x0f172a, borderColor: COLORS.goldDark, textColor: '#fde68a', fontSize: '9.5px', radius: 6 }
+    );
+
     // ---- 3. Left Vertical Action Medallions ----
     // Dynamic Mail Unread Mask/Dot
     this.mailDotMask = this.add.graphics();
@@ -243,6 +261,21 @@ export class LobbyScene extends Phaser.Scene {
       { fillColor: 0x1e1b4b, borderColor: COLORS.azure, textColor: '#bae6fd', fontSize: '10px', radius: 8 }
     );
 
+    const srState = SaveManager.getSilkRoadState(save);
+    createButton(
+      this,
+      400,
+      346,
+      86,
+      36,
+      `🎲 АЯН (${srState.tickets})`,
+      () => {
+        SoundFX.click();
+        this.scene.start('SilkRoadEventScene');
+      },
+      { fillColor: 0x064e3b, borderColor: COLORS.emerald, textColor: '#a7f3d0', fontSize: '10px', radius: 8 }
+    );
+
     // ---- 5. Center Hero Showcase Tap (Plays Real Voice & Iconic Quote!) ----
     this.add
       .zone(225, 415, 165, 250)
@@ -297,7 +330,18 @@ export class LobbyScene extends Phaser.Scene {
       'Шууд Тулаан',
       () => {
         SoundFX.click();
-        this.scene.start('BattleScene', { stageId: currentStage?.stage_id || 1 });
+        const latestSave = SaveManager.load();
+        const targetStage =
+          stages.find((s) => s.stage_id === latestSave.selectedStage) || stages[0];
+        this.scene.start('TeamScene', {
+          deployConfig: {
+            mode: 'CAMPAIGN',
+            difficulty: latestSave.selectedDifficulty || 'NORMAL',
+            stageId: targetStage?.stage_id || 1,
+            stageConfig: targetStage,
+            returnScene: 'LobbyScene',
+          },
+        });
       },
       { fillColor: 0x7c2d12, borderColor: COLORS.goldBright, textColor: '#fef08a', fontSize: '10px', radius: 4 }
     );
@@ -381,6 +425,7 @@ export class LobbyScene extends Phaser.Scene {
     const save = SaveManager.load();
     const heroes = this.registry.get('heroesData') || [];
     const pwr = SaveManager.computeTeamPower(heroes, save.teamSlots);
+    const stam = SaveManager.getStaminaState(save);
     this.avatarLvText.setText(`LV.${save.playerLevel}`);
     this.lvText.setText(`LV.${save.playerLevel} · ${save.playerName}`);
     this.fitTextToWidth(this.lvText, 144);
@@ -390,6 +435,7 @@ export class LobbyScene extends Phaser.Scene {
     this.fitTextToWidth(this.goldText, 60);
     this.gemsText.setText(save.gems.toLocaleString());
     this.fitTextToWidth(this.gemsText, 60);
+    this.staminaBtn?.setButtonState({ newLabel: `🐎 ⚡${stam.stamina}/100 +` });
     this.ownedTag.setText(`${save.ownedHeroes.length}/${heroes.length}`);
     this.updateMailBadge();
   }
@@ -407,6 +453,8 @@ export class LobbyScene extends Phaser.Scene {
 
   refreshAfkTimer() {
     if (!this.scene.isActive()) return;
+    const stam = SaveManager.getStaminaState();
+    this.staminaBtn?.setButtonState({ newLabel: `🐎 ⚡${stam.stamina}/100 +` });
     const pending = SaveManager.getAfkPendingRewards();
     const rem = pending.remainingToCapSec;
     const hrs = String(Math.floor(rem / 3600)).padStart(2, '0');
@@ -578,15 +626,16 @@ export class LobbyScene extends Phaser.Scene {
 
   openEventsModal(currentStage) {
     SoundFX.click();
-    const topY = this.buildModalFrame('ӨДРИЙН ЭВЕНТ БА БЭЛЭГ', 380);
+    const topY = this.buildModalFrame('ӨДРИЙН ЭВЕНТ БА БЭЛЭГ', 440);
     const save = SaveManager.load();
+    const sr = SaveManager.getSilkRoadState(save);
 
     const body = this.add
       .text(
         42,
         topY + 64,
         `🔥 Түүхэн Аян: "${currentStage?.name_mn || 'Их Монголын Эхлэл'}"\n` +
-          `272 баатрын цуглуулгаа өргөжүүлж, өдрийн урамшууллаа авна уу.\n\n` +
+          `272 баатрын цуглуулгаа өргөжүүлж, өдрийн урамшуулал болон Торгоны Замын шооны эвентэд оролцоно уу.\n\n` +
           `Таны Ялалт: ${save.wins} · Баатрууд: ${save.ownedHeroes.length}/272`,
         {
           fontFamily: '"Plus Jakarta Sans", sans-serif',
@@ -598,12 +647,27 @@ export class LobbyScene extends Phaser.Scene {
       )
       .setOrigin(0, 0);
 
+    const silkRoadBtn = createButton(
+      this,
+      GAME_WIDTH / 2,
+      topY + 216,
+      276,
+      46,
+      `🎲 Торгоны Замын Аян (🎟️ ${sr.tickets} Тасалбар)`,
+      () => {
+        SoundFX.click();
+        this.modalContainer.removeAll(true);
+        this.scene.start('SilkRoadEventScene');
+      },
+      { fillColor: 0x065f46, borderColor: COLORS.emerald, textColor: '#ecfdf5', fontSize: '12px' }
+    );
+
     const claimBtn = createButton(
       this,
       GAME_WIDTH / 2,
-      topY + 230,
-      260,
-      46,
+      topY + 276,
+      276,
+      44,
       save.claimedDailyBonus ? '✓ Өдрийн Бэлэг Авсан' : '🎁 Өдрийн Бэлэг (+500 Алт, +200 💎)',
       () => {
         if (save.claimedDailyBonus) return;
@@ -628,8 +692,8 @@ export class LobbyScene extends Phaser.Scene {
     const gachaBtn = createButton(
       this,
       GAME_WIDTH / 2,
-      topY + 290,
-      260,
+      topY + 332,
+      276,
       40,
       '✨ Баатар Дуудах (Gacha) руу Очих',
       () => {
@@ -640,7 +704,7 @@ export class LobbyScene extends Phaser.Scene {
       { fillColor: 0x1e293b, borderColor: COLORS.goldDark, fontSize: '12px' }
     );
 
-    this.modalContainer.add([body, claimBtn, gachaBtn]);
+    this.modalContainer.add([body, silkRoadBtn, claimBtn, gachaBtn]);
   }
 
   openMailModal() {
@@ -791,7 +855,12 @@ export class LobbyScene extends Phaser.Scene {
         soundBtn.setButtonState({
           newLabel: next.soundEnabled ? '🔊 Дуу & Хоолой: Асаалттай' : '🔇 Дуу & Хоолой: Хаалттай',
         });
-        SoundFX.click();
+        if (next.soundEnabled) {
+          SoundFX.click();
+          SoundFX.startLobbyMusic();
+        } else {
+          SoundFX.stopBattleAmbience();
+        }
       },
       { fillColor: 0x1e293b, borderColor: COLORS.goldDark, fontSize: '12px' }
     );
