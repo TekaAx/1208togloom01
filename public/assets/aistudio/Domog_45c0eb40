@@ -1,0 +1,26 @@
+Historical Conquerors — Synergy Matrix Developer Workbook v2,
+Хувилбар,2026-11-19
+Зориулалт,Unity/PlayFab-д импортлохын өмнөх normalized synergy data specification.
+Card ID,HC001–HC180; ID нь roster_no-той 1:1. ID-г дахин дугаарлахгүй.
+Faction mapping,primary_faction нь UNASSIGNED_PENDING_CANONICAL_FACTION_MAP. Дөрвөн faction-ийн canonical нэр/roster mapping батлагдаагүй тул civilization_tag-аас автоматаар оноохгүй.
+Rarity,rarity_placeholder=TBD. D/C/B/A/S/SS enum нь дараа батлагдах; энэ файлд дүр тус бүрт rarity оноогоогүй.
+Normalized model,Card_Master=1 карт/мөр; Synergy_Groups=бүлгийн master; Card_Group_Membership=many-to-many; Special_Bonds/Rivalries=exact card_id links; Military_Formations=tag bucket rules.
+6v6 combat,"Одоогийн 2x3 grid, нэг squad-д 6 unique card_id."
+Group tier,Нэг selected group доторх unique member count: 3/4/5/6. Хамгийн өндөр tier л идэвхжинэ; tier-үүдийг нэмж тооцохгүй.
+Activation slots,Нэг squad-д хамгийн ихдээ 1 primary group + 1 Special Bond + 1 Military Formation. Rivalry нь эсрэг багийн matchup trigger.
+Stack/cap,Ижил stat-ийн group + bond + formation + rivalry бонусыг нийлүүлээд +15%-д cap хийнэ. Ижил effect_id давхар орвол нэг удаа л хэрэглэнэ.
+Unique count,Нэг card_id нэг group-д нэг удаа тоологдоно. Formation-ийн нэг карт олон tag-тай байсан ч зөвхөн нэг requirement bucket бөглөнө.
+Historical labels,canonical=түүхэн баримт; canonical_association=улс/алба/кампанит холбоо; canonical_tradition=хожуу уламжлал; what_if=зохиомол баг/хослол.
+Unit archetypes,Generic unit-ийн unit_tags нь gameplay ангилал; тодорхой хааны үед яг энэ нэртэй анги байсан гэсэн баталгаа биш.
+Risk flags,"HC028 Janissary Musketeer үеийн зөрүүтэй; HC072 Gladiator arena combatant; HC107 Shaolin Monk, HC108 Ninja conventional field unit биш; HC035/095/117/131/137/148 маргаантай/домгийн шинжтэй."
+Sources,"Sources sheet-д эх сурвалжийн нэр, publisher, URL, checked_date, ашигласан хүрээ, хязгаарлалт бүртгэсэн."
+Historical audit limitation,"180 картын бүх намтар, улс төрийн харьяалал, он цаг, role/unit/class tag бүрийг тус тусад нь академик эхээр бүрэн шалгасан гэж үзэхгүй. Сонгосон холбоос/бүлэг/эрсдэлийг шалгасан developer-ready draft."
+Implementation note,Production server дээр group membership болон exact link validation-ийг сервер талд хийнэ; client зөвхөн серверээс ирсэн effect-ийг харуулна.
+Recommended import order,1) Card_Master 2) Synergy_Groups 3) Card_Group_Membership 4) Special_Bonds 5) Rivalries 6) Military_Formations 7) Unit_Combinations 8) Bonus_Rules.
+,
+Voice & Ultimate layer,"Voice_Ultimate_Master contains 180 Mongolian voice scripts, historical identity labels, ultimate target logic and balance numbers."
+Audio status,All asset IDs are placeholders; WAV/OGG recordings have not been produced.
+Target balance,See Ultimate_Target_Templates and Ultimate_Balance_Rules for per-target coefficients and modifiers.
+Historical quote policy,Only HC041 Modu and HC012 Caesar are labeled translated historical quotations; all other lines are original inspired writing or collective unit barks.
+Battle integration,Ultimate target patterns use the existing 6v6 / 2x3 Battle_Rules structure.
+Validation,"Voice_Ultimate_Validation reports coverage, ID integrity, balance bounds and source/recording caveats."

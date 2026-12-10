@@ -1,0 +1,259 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Cormorant SC", "Philosopher", "Cinzel", Georgia, serif;
+    --font-sans: "Montserrat", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* =========================================================================
+     * MONGOLIAN CYRILLIC (Ө, Ү) CARD TYPOGRAPHY DESIGN TOKENS
+     * Mirrors Unity 6 TextMeshProUGUI (CardVisualController.cs) hierarchy
+     * ========================================================================= */
+    --font-mn-card-title: "Oswald", "Montserrat", sans-serif;
+    --font-mn-card-imperial: "Cormorant SC", "Philosopher", Georgia, serif;
+    --font-mn-card-body: "Montserrat", "Plus Jakarta Sans", sans-serif;
+    --font-mn-card-badge: "Unbounded", "Oswald", sans-serif;
+
+    /* Multi-directional SDF-like outline that preserves inner counters of Ө & Ү */
+    --mn-outline-heavy:
+      -1.25px -1.25px 0 #0a0a0f,
+       1.25px -1.25px 0 #0a0a0f,
+      -1.25px  1.25px 0 #0a0a0f,
+       1.25px  1.25px 0 #0a0a0f,
+       0px     2px    4px rgba(0, 0, 0, 0.96),
+       0px     0px    10px rgba(0, 0, 0, 0.85);
+
+    --mn-outline-crisp:
+      -0.9px -0.9px 0 #0a0a0f,
+       0.9px -0.9px 0 #0a0a0f,
+      -0.9px  0.9px 0 #0a0a0f,
+       0.9px  0.9px 0 #0a0a0f,
+       0px    2px   3px rgba(0, 0, 0, 0.95);
+
+    --mn-star-glow:
+       0px 2px 4px rgba(0, 0, 0, 0.95),
+       0px 0px 8px rgba(255, 194, 31, 0.6);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* =============================================================================
+ * 1. MONGOLIAN CYRILLIC FONT FAMILY UTILITIES (Ө, Ү EXTENDED SUPPORT)
+ * ============================================================================= */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-cyrillic-oswald {
+  font-family: "Oswald", "Montserrat", sans-serif;
+}
+
+.font-cyrillic-montserrat {
+  font-family: "Montserrat", sans-serif;
+}
+
+.font-cyrillic-imperial {
+  font-family: "Cormorant SC", "Cormorant Infant", Georgia, serif;
+}
+
+.font-cyrillic-philosopher {
+  font-family: "Philosopher", Georgia, serif;
+}
+
+.font-cyrillic-playfair {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-cyrillic-forum {
+  font-family: "Forum", Georgia, serif;
+}
+
+.font-cyrillic-unbounded {
+  font-family: "Unbounded", sans-serif;
+}
+
+/* =============================================================================
+ * 2. CARD TYPOGRAPHY HIERARCHY UTILITIES (Card_Template_Pro 320x480 & Grid)
+ * Ensures clean rendering of Mongolian Cyrillic glyphs (Ө, ө, Ү, ү, Й, Щ)
+ * without stroke-choking or baseline jumping.
+ * ============================================================================= */
+
+/* Tier 1: Hero_Name_Text (Primary Card Nameplate · e.g. "ЧИНГИС ХААН") */
+.mn-card-hero-name {
+  font-family: var(--font-mn-card-title);
+  font-weight: 700;
+  font-size: 1.625rem; /* 26px default for 320x480 card */
+  line-height: 1.12;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: var(--mn-outline-heavy);
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+/* S & SS Rank Golden Tint Variant for Hero_Name_Text */
+.mn-card-hero-name--legendary {
+  color: #fff5cd;
+  text-shadow:
+    -1.25px -1.25px 0 #0a0a0f,
+     1.25px -1.25px 0 #0a0a0f,
+    -1.25px  1.25px 0 #0a0a0f,
+     1.25px  1.25px 0 #0a0a0f,
+     0px     2px    4px rgba(0, 0, 0, 0.98),
+     0px     0px    12px rgba(245, 158, 11, 0.45);
+}
+
+/* Compact Hero Name for 80-Hero Roster Grid Cards */
+.mn-card-hero-name--grid {
+  font-family: var(--font-mn-card-title);
+  font-weight: 700;
+  font-size: 1.05rem; /* 16.8px */
+  line-height: 1.2;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  color: #f8fafc;
+  text-shadow: var(--mn-outline-crisp);
+  text-rendering: optimizeLegibility;
+}
+
+/* Tier 2: Level_Text (Top-Right Badge · e.g. "Түв.60") */
+.mn-card-level-text {
+  font-family: var(--font-mn-card-body);
+  font-weight: 800;
+  font-size: 1.25rem; /* 20px default for 320x480 card */
+  line-height: 1;
+  letter-spacing: 0.025em;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+  text-shadow: var(--mn-outline-crisp);
+}
+
+/* Compact Level Badge for 80-Hero Roster Grid Cards */
+.mn-card-level-text--grid {
+  font-family: var(--font-mn-card-body);
+  font-weight: 700;
+  font-size: 0.72rem;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #f8fafc;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
+}
+
+/* Tier 3: Rank_Badge_Text (Top-Left Shield · e.g. "SS", "S", "A") */
+.mn-card-rank-badge {
+  font-family: var(--font-mn-card-title);
+  font-weight: 800;
+  font-size: 2.125rem; /* 34px default for 320x480 card */
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  text-shadow: var(--mn-outline-heavy);
+}
+
+.mn-card-rank-badge--legendary {
+  color: #ffeb80;
+  text-shadow:
+    -1.4px -1.4px 0 #0a0a0f,
+     1.4px -1.4px 0 #0a0a0f,
+    -1.4px  1.4px 0 #0a0a0f,
+     1.4px  1.4px 0 #0a0a0f,
+     0px    2px   5px rgba(0, 0, 0, 0.98),
+     0px    0px   10px rgba(255, 214, 25, 0.5);
+}
+
+/* Tier 4: Faction & Class Pill Labels (e.g. "Монгол • Морьт") */
+.mn-card-pill-label {
+  font-family: var(--font-mn-card-body);
+  font-weight: 600;
+  font-size: 0.65rem; /* 10.4px */
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  color: #f8fafc;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
+}
+
+/* Tier 5: Star_1..5 Glyph ("★") */
+.mn-card-star-glyph {
+  font-family: var(--font-mn-card-title);
+  font-size: 1.75rem; /* 28px */
+  line-height: 1;
+  color: #ffd619;
+  text-shadow: var(--mn-star-glow);
+}
+
+/* Tier 6: Bottom Dark Scrim Gradient for Readability */
+.mn-card-bottom-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(13, 13, 20, 0) 0%,
+    rgba(10, 12, 18, 0.68) 38%,
+    rgba(8, 10, 15, 0.92) 72%,
+    rgba(5, 6, 10, 0.98) 100%
+  );
+}
+
+@keyframes cardGlowPulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.99);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.02);
+  }
+}
+
+.animate-card-glow-pulse {
+  animation: cardGlowPulse 2.4s ease-in-out infinite;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek range input for Unity Inspector sliders */
+input[type="range"].inspector-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].inspector-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: #1e293b;
+  border: 1px solid #334155;
+}
+
+input[type="range"].inspector-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -5px;
+  background-color: #f59e0b;
+  height: 14px;
+  width: 14px;
+  border-radius: 3px;
+  border: 1px solid #fef3c7;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 120ms ease;
+}
+
+input[type="range"].inspector-slider:hover::-webkit-slider-thumb {
+  background-color: #fbbf24;
+  transform: scale(1.1);
+}

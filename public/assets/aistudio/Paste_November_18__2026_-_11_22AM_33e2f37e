@@ -1,0 +1,857 @@
+# **HISTORICAL CONQUERORS — 180 картын Synergy System**
+
+
+
+180 дүрийн нэгдсэн систем
+
+5 картын багийн загвар
+
+
+
+Миний санал бол Historical Conquerors тоглоомд энгийн фракцын бонусоос илүү гүнзгий, **Historical Synergy & Combination System** нэвтрүүлэх юм.
+
+Гол санаа нь тоглогч ямар таван баатрыг нэг багт оруулснаас шалтгаалан тухайн багийн түүхэн холбоо, улс гүрэн, цэргийн үзэл баримтлал, жанжны харилцаа, байлдааны бүрэлдэхүүн зэрэг нь нээгдэж, өөр өөр бонус авах явдал.
+
+Энэ системийг 180 картыг ашиглан олон төрлийн баг зохиох, ховор комбинаци цуглуулах, тоглогчийн стратегийг нэмэгдүүлэх зорилгоор зохион байгуулна.
+
+## **1. Synergy-ийн үндсэн архитектур**
+
+Нэг картыг зөвхөн нэг бүлэгт хамааруулах нь буруу. Жишээлбэл:
+
+- Чингис хаан Монголын эзэнт гүрний бүлэгт орно.
+- Мөн Их Монголын жанждын бүлэгт орно.
+- Боорчи, Сүбээдэй, Зэв нартай тусгай холбоос үүсгэнэ.
+- Монгол морьт цэргийн тактикийн бүлэгт оролцоно.
+- Бөртэ хатантай гэр бүл, залгамжлалын synergy үүсгэнэ.
+
+Өөрөөр хэлбэл нэг карт 2–5 төрлийн synergy-тэй байж болно.
+
+### **Synergy-ийн 6 үндсэн төрөл**
+
+| Төрөл | Англи нэр            | Юунд үндэслэх вэ?                   |
+| ----- | -------------------- | ----------------------------------- |
+| 1     | Civilization Synergy | Улс, соёл иргэншил, газар нутаг     |
+| 2     | Dynasty Synergy      | Удам угсаа, хаадын залгамжлал       |
+| 3     | Historical Bond      | Түүхэн холбоо, хамтын ажиллагаа     |
+| 4     | Rivalry Synergy      | Түүхэн өрсөлдөгчид                  |
+| 5     | Military Doctrine    | Цэргийн сургааль, байлдааны арга    |
+| 6     | Special Formation    | Тусгай анги, жанжин, цэргийн хослол |
+
+Эдгээр нь одоо байгаа 4 үндсэн фракцын системийг орлохгүй. Харин фракц хооронд ч ажилладаг нэмэлт систем байна. Ингэснээр өөр өөр соёл иргэншлийн баатруудыг нэг багт оруулж, түүхэн What-If комбинаци үүсгэж болно.
+
+## **2. Synergy нээгдэх үндсэн дүрэм**
+
+5 картын багийн хувьд дараах шатлал санал болгож байна.
+
+## **Synergy Level**
+
+**2 карт**
+
+Bond Synergy
+
+Тусгай түүхэн хослол байвал идэвхжинэ. Ерөнхий бүлэг дангаараа 2 картаар нээгдэхгүй.
+
+**3 карт**
+
+Level I
+
+Бүлгийн үндсэн бонус нээгдэнэ.
+
+**4 карт**
+
+Level II
+
+Үндсэн бонус нэмэгдэж, тусгай пассив чадвар нээгдэнэ.
+
+**5 карт**
+
+Level III — Complete
+
+Бүлгийн хамгийн өндөр бонус болон Ultimate Formation нээгдэнэ.
+
+**Бонусын суурь хэмжээ:**
+
+| Түвшин                | Үндсэн бонус | Нэмэлт              |
+| --------------------- | ------------ | ------------------- |
+| Level I — 3 карт      | +4%          | Үндсэн стат         |
+| Level II — 4 карт     | +6%          | Тусгай пассив       |
+| Level III — 5 карт    | +8%          | Ultimate Formation  |
+| Special Bond — 2 карт | +4–6%        | Тусгай хосын чадвар |
+
+Эдгээр хувь нь эхний балансын санал бөгөөд эцсийн тоглоомын статистик, баатрын rarity, skill scaling-тай хамт туршиж тохируулна.
+
+**Балансын чухал дүрэм:** нэг багт Civilization/Dynasty төрлийн нэг үндсэн бонус, нэг Special Bond, нэг Military Formation бонус зэрэг хамгийн ихдээ гурван synergy эффектийг зэрэг сонгож идэвхжүүлнэ. Нэг төрлийн олон synergy давхардаж бүх статистикийг хэт өсгөхгүй. Нэг үзүүлэлтийн нийт нэмэгдэлд 15%-ийн эхний балансын дээд хязгаар тавина.
+
+# **3. 180 дүрийн түүхэн бүлэглэл ба Synergy**
+
+Доорх бүлгүүдийн дугаар нь таны өгсөн 1–180 картын дугаартай яг таарна. Нэг дүр олон бүлэгт давхар хамаарах боломжтой.
+
+Түүхэн үнэн зөв байдлыг хадгалахын тулд бүлэгт хамрагдсан бүх дүрийг заавал нэг цаг үед хамт тулалдаж байсан гэж ойлгохгүй. Жишээлбэл, Dynasty Synergy нь залгамжлалын холбоо, Civilization Synergy нь нэг улсын түүхэн өв, What-If Synergy нь өөр өөр эрин үеийн дүрүүдийг тоглоомын хүрээнд нэгтгэх нөхцөл юм.
+
+## **A. Монгол болон Тал нутгийн эзэнт гүрнүүд**
+
+[Чингисхан завоёвывал новые земли, убивая своих зятей](https://images.openai.com/static-rsc-4/lCF0PMcBGVZZFpzPlIOQZZEPY-Z4SwGWFjfOFZwca19FWP3wU4JpV0H52DXBNEwCKgriA93M58ye8prObRo0kE8r4QAEboB646BRBNTN3jCUmWn4TO1Y-4aZb9j4u4LAFV9SltidvzORj7gOPDg-_h-Zr7rd4u-zjZdHXQub7Dc?purpose=inline)
+
+[Giải mã đội kỵ binh hùng mạnh của đế chế Mông Cổ | Báo Tri thức và Cuộc sống - TIN TỨC PHỔ BIẾN KIẾN THỨC 24H](https://images.openai.com/static-rsc-4/0Ddoo3DtVllUFksUbE4rdhVIvBl-OZFyDR6WDYaqZV5RYBHzjcxRbcchcrY-Gk6Gjh4_iTMD5FZiV_QXRalAS4EzKWckvvKccHV5xQzIbZp48ymgzYan8eXDJrY3ujNKHUIEh0QuRVmZT-8HXXa0Jhf5QegsPx7s5k9QB0Z01eg?purpose=inline)
+
+[Күлтегін](https://images.openai.com/static-rsc-4/qXjxYkWrrgC-UGfXKrP-QgTn-KGpjmA0loS1ntsyOE3_8u1fcPIMIc6_G1d6ft-b1DrcvXaPEvMMH3f1_Gl7wLuxeLzog9KQ59QS20gwtv7Mtj7FQwsW2FshQ5swEUbZyzXXz58EMSG573dwI21SmKPRh0-2Ol0ha924C7hNlOg?purpose=inline)
+
+### **A1. Монголын эзэнт гүрэн — Mongol Empire**
+
+**Хамаарах картууд:**
+
+1, 2, 3, 5, 6, 7, 8, 9, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 109, 110, 111, 112, 113, 165, 166.
+
+Үндсэн дүрүүд: Чингис хаан, Хубилай хаан, Сүбээдэй, Зэв, Боорчи, Бөртэ, Жамуха, Хасар, Хөөлөн эх, Өгэдэй, Бат, Мөнх, Хүлэгү, Мухулай, Даян хаан, Галдан Бошигт, Жэлмэ, Зүчи, Сорхагтани, Хутулун, Алтан хан, Хайду, Баян.
+
+| Багийн бүрдэл  | Бонус                                                                           |
+| -------------- | ------------------------------------------------------------------------------- |
+| 3 Монголын дүр | Морин цэргийн ATK +4%                                                           |
+| 4 Монголын дүр | Морин цэргийн ATK +6%, хөдөлгөөний хурд +4%                                     |
+| 5 Монголын дүр | Морин цэргийн ATK +8%, дайралтын эхний цохилтод удаашруулах нөлөөнөөс хамгаална |
+
+**Онцгой пассив — Steppe Conquest:** Монголын баг дайсны арын эгнээний байг довтлох үед нэмэлт хохирол учруулна.
+
+### **A2. Хүннү, Түрэг болон Тал нутгийн хаант улсууд — Steppe Khaganates**
+
+**Картууд:** 4, 41, 42, 43, 44, 56, 117, 151, 167.
+
+Аттила, Модун шаньюй, Билгэ хаган, Тонюкук, Елүй Абаоцзи, Хүннү морьт дайчин, Томирис, Аблай хаан, Күл-тегин.
+
+| Багийн бүрдэл | Бонус                                                                  |
+| ------------- | ---------------------------------------------------------------------- |
+| 3 дүр         | Хөдөлгөөний хурд +4%                                                   |
+| 4 дүр         | Critical Rate +6%                                                      |
+| 5 дүр         | Эхний тойргийн маневрын үед дайсны дайралтыг бултах магадлал нэмэгдэнэ |
+
+**Онцгой пассив — Nomadic Warfare:** дайсныг хоёр талаас довтолсон үед нэмэлт Critical Damage өгнө.
+
+### **A3. Тимурид ба Төв Азийн өв — Timurid Legacy**
+
+**Картууд:** 23, 85, 150.
+
+Доголон Төмөр, Бабур, Улугбек.
+
+| Бүрдэл | Бонус                                 |
+| ------ | ------------------------------------- |
+| 3 дүр  | Skill Damage +8%, Critical Damage +5% |
+
+**Онцгой пассив — Legacy of Timur:** Boss болон элит дайсанд учруулах хохирол нэмэгдэнэ.
+
+## **B. Грек, Македони болон Ромын эзэнт гүрэн**
+
+[¿Cómo murió Alejandro Magno? | National Geographic | National Geographic](https://images.openai.com/static-rsc-4/2OvRSxHKPqBVE9991x0HM2rwL5wmRaDQ4yMmKvOZTGwDKviMkHjBuvwypO7i-IAtVNqTd2XDYk1MPqQzr60OPQ71vkX1TCdrj4p11sQZlNc6C3R9SAPYtNrVlVduNQYrvnYkEL56l0Nk3vnyfDkcJOVFGUbMW9crW_dw2ari-W4?purpose=inline)
+
+[Misiunea principală a unei legiuni romane | Limes Transalutanus](https://images.openai.com/static-rsc-4/m7P_rCMMkxPoDsJx5x-8LUBMhuBT0e9J3s_vTUJtniTNFqXZv3vhl_3r9diTJbjjrBdAGAmL6D1SxXTk04Y6iOTMTE3rC4VuZPV-MhjCvkFsxsyNnC59gcbnJhFeB_LJqflD00d3T86bI-cRSszRNUeU-81WzB4qvwS1rn0LOf0?purpose=inline)
+
+[Ancient Soldiers Mindset: Fear, Survival Rates & Morale](https://images.openai.com/static-rsc-4/a_38QEU23FoaDdGAdSytHxreZnvdN2rGRG8YnUXVfeVF2bTMOsPeQJxN4LWyjw1U-34g68qu1lwooI_7gH73ScYm6xemXVO5mW4JH4Pi4uL1vgiFRv4sRHlg9u9is5Y28V2zgLWUVcUJrAoJdX3TKU4QwlXzCX5O71XHCxuY3Y0?purpose=inline)
+
+### **B1. Грек болон Македоны холбоо — Hellenic Alliance**
+
+**Картууд:** 11, 14, 19, 69, 70, 75, 126, 127.
+
+Александр Македонский, Леонид, Спартын гоплит, Фемистокл, Пирр, Македоны сариссафор, Перикл, Эпаминонд.
+
+| Бүрдэл | Бонус                                                        |
+| ------ | ------------------------------------------------------------ |
+| 3 дүр  | Infantry DEF +4%                                             |
+| 4 дүр  | Infantry DEF +6%, Control Resistance +4%                     |
+| 5 дүр  | Фаланкс байгуулахад багийн урд эгнээний хамгаалалт нэмэгдэнэ |
+
+**Онцгой пассив — Phalanx Formation:** урд эгнээнд байрласан цэргүүд нэгж хугацаанд авах хохирлыг бууруулна.
+
+### **B2. Ромын Бүгд Найрамдах Улс ба Эзэнт гүрэн — Roman Empire**
+
+**Картууд:** 12, 18, 57, 58, 72, 114, 115, 128, 129, 130, 168.
+
+Юлий Цезарь, Ромын центурион, Скипион Африкан, Велисарий, Ромын гладиатор, Октавиан Август, Помпей, Траян, Аурелиан, Марк Аврелий, Константин.
+
+| Бүрдэл | Бонус                            |
+| ------ | -------------------------------- |
+| 3 дүр  | DEF +4%                          |
+| 4 дүр  | DEF +6%, Energy Regeneration +4% |
+| 5 дүр  | Frontline Damage Reduction +8%   |
+
+**Онцгой пассив — Roman Legion:** урд эгнээнд байгаа холбоотнууд анхны дайралтын үед хамгаалалтын нэмэлт бонус авна.
+
+### **B3. Европын хаант улсууд — European Kingdoms**
+
+**Картууд:** 13, 17, 22, 59, 60, 64, 65, 66, 67, 68, 73, 74, 116, 131, 132, 133, 134, 135, 136, 139, 140, 141, 169, 170, 171, 172, 173.
+
+Наполеон, Жанна д'Арк, Ричард Арслан Зүрхт, Шарлемань, Вильгельм, Эль Сид, Ян Жижка, Фридрих II, Густав II Адольф, Веллингтон, Рыцарь, Мушкетёр, Барбаросса, Артур, Альфред, Этельфлед, Шарль Мартел, Филипп II, Бертран дю Геклен, Александр Невский, Дмитрий Донской, Иван III, Суворов, Кутузов, Ян Собеский, Влад Цепеш, Скандербег.
+
+| Бүрдэл | Бонус                                                                             |
+| ------ | --------------------------------------------------------------------------------- |
+| 3 дүр  | Infantry ATK +4%                                                                  |
+| 4 дүр  | Infantry ATK +6%, DEF +4%                                                         |
+| 5 дүр  | Жанжны чадвар идэвхжих үед багийн бүх цэрэг түр хугацааны хамгаалалтын бонус авна |
+
+**Онцгой пассив — Royal Command:** удирдагчийн чадварын үр нөлөө нэмэгдэнэ.
+
+### **B4. Викинг ба Норс дайчид — Viking Legacy**
+
+**Картууд:** 61, 71, 137, 138.
+
+Харальд Хардрада, Викинг Берсерк, Рагнар Лодброк, Кнут Агуу.
+
+| Бүрдэл | Бонус                               |
+| ------ | ----------------------------------- |
+| 3 дүр  | Critical Rate +5%                   |
+| 4 дүр  | Critical Rate +8%, Attack Speed +4% |
+
+**Онцгой пассив — Berserker Rage:** баатрын HP 50%-иас доош буухад Attack болон Lifesteal нэмэгдэнэ.
+
+## **C. Араб, Перс болон Исламын эзэнт гүрнүүд**
+
+[Saladin - World History Encyclopedia](https://images.openai.com/static-rsc-4/16cXd8FRC8IE14gUxZ6h3ObMQN0pVnlpynZmwCsVFRFj19y3-kA6wenNqxhG-7TWdcghNIV9wW0o8r0tEuAG_j9xxv_Eqr4ffMzayrO9V6MkgOtVFzF9SneRWnyUsMo-lL6d6W0Mml4OJrfmuJ8AK4xOG-lBzGo37uKInuQig6U?purpose=inline)
+
+[不死军：波斯帝国的精锐常备部队_大流士_大王_希腊](https://images.openai.com/static-rsc-4/I9DETHhI-G7MPFg63L6mxq2WAgzJSMrQ7N-yl7vO0Ab86K7rDGtkjDA1xrkRvShveS25QJXZf-qaXeJpXMUHhhBprlKAgDpNQca7wdPKaPjz9zzxYwOfhco8QbVbcJvjXJdWNMjgbHeVh95uktyrxeHf59X8Ha0LqhFc95SzzzE?purpose=inline)
+
+[Osmanlı'da devşirme sistemi nedir, nasıl uygulanır? Devşirme sistemi tarihi ve amacı nedir? - Yaşam Haberleri](https://images.openai.com/static-rsc-4/7esF6bgPzODrUauWlZuLpiqDoLERcCpzEjyyIfwA9OJ54IIE6oVydTI4ih8mk5cpvv2ABvZ7TT2XuQDBuykiRa-45K5WpKhEgqfKQ4Sd3_99KGKvTzkUVomLznfsi7lplPTM8xrEIur7ji4ca-GB688Egy4ToDFlMCQWb_Xra8M?purpose=inline)
+
+### **C1. Араб, Исламын ертөнц ба Мамлюкууд — Islamic Civilization**
+
+**Картууд:** 21, 24, 25, 26, 27, 30, 79, 80, 81, 82, 86, 87, 88, 89.
+
+Саладин, Бейбарс, Авиценна, Халид ибн аль-Валид, Мамлюк элит морьт цэрэг, Цөлийн тэмээт туршуул, Зенобия, Тарик ибн Зияд, Харун ар-Рашид, Жалал ад-Дин, Ибн Халдун, Шаджар ад-Дурр, Хашашин, Гулам цэрэг.
+
+| Бүрдэл | Бонус                                 |
+| ------ | ------------------------------------- |
+| 3 дүр  | Skill Damage +4%                      |
+| 4 дүр  | Skill Damage +6%, Energy Recovery +4% |
+| 5 дүр  | Control Effect Duration +8%           |
+
+**Онцгой пассив — Desert Dominion:** багийн дайралтад оролцож буй морьт цэргийн хохирол болон хөдөлгөөний хурд нэмэгдэнэ.
+
+### **C2. Персийн эзэнт гүрнүүд — Persian Empire**
+
+**Картууд:** 29, 76, 77, 78, 119, 120.
+
+Персийн үхэшгүй цэрэг, Кир Агуу, Дарий I, Артемисия I, Шах Исмаил I, Надир шах.
+
+| Бүрдэл | Бонус                                                           |
+| ------ | --------------------------------------------------------------- |
+| 3 дүр  | Ranged ATK +4%                                                  |
+| 4 дүр  | Ranged ATK +6%, DEF +4%                                         |
+| 5 дүр  | Бүх цэрэг эхний томоохон дайралтын үед хамгаалалтын бамбай авна |
+
+**Онцгой пассив — Immortal Guard:** багийн урд болон арын эгнээний хамгаалалтын холбоос үүсэж, урд эгнээний цэргүүдийн хамгаалалт нэмэгдэнэ.
+
+### **C3. Османы эзэнт гүрэн — Ottoman Empire**
+
+**Картууд:** 28, 83, 84, 118, 152, 153.
+
+Янычар буучин, Мехмед II, Сулейман Агуу, Осман I, Селим I, Хайреддин Барбаросса.
+
+| Бүрдэл | Бонус                                                 |
+| ------ | ----------------------------------------------------- |
+| 3 дүр  | Ranged ATK +4%                                        |
+| 4 дүр  | Ranged ATK +6%, Skill Haste +4%                       |
+| 5 дүр  | Ranged Damage +8%, эхний Volley-ийн хохирол нэмэгдэнэ |
+
+**Онцгой пассив — Imperial Volley:** буучин болон холын зайн нэгжүүдийн эхний хамтарсан дайралт нэмэлт хохирол учруулна.
+
+## **D. Ази тивийн хаант улсууд**
+
+[Qin Dynasty: China's First Unified Feudal Empire  – Longhu Mountain Store](https://images.openai.com/static-rsc-4/U2cBxpIy5FJz-3n832GPzVUwU97mU6_4lAFDtomd47pxw9h2Md9-0NU8CmUKputPnZupWnoZ9dfdMLA_WZIfLZC0RTClevNo0CDsnYZ1WOtNyuCjS4-sgpmjMw5yC3b7WzRLaExWX2lDx238uJJ8whRu7VVXtOB5-TwsDfw4imY?purpose=inline)
+
+[Bitwa pod Shizugatake](https://images.openai.com/static-rsc-4/H_cJxfycx4zgkvqQqiXU406BKvu2dDboqQWPhTWJGIKPUWQKY9YhBurFP2sRJvBXPP9T-lZMbP4bMEdPJ8ibASGV8Rx7z6yDgS6grTWAFmDlyIYB5nGBggemBbAoTMhNq8AvoutWf3gB0WThPSIV-g7m_Ae_vIn3gh1ntsu_gXk?purpose=inline)
+
+[Корея. Адмирал Ли Сун Син - Факты об азии - Интересное](https://images.openai.com/static-rsc-4/QdOrAARkvtVu2xGTIQuIcNmZNwo39OP_3TiqPCpbsCgwYEZOUq6riv43HkmpBnpgwnT1DlEZIcnBTwXhL6NtAkD8m5qhTpXL4HBJoQGkDIsiLjx9Nn6-oWP39M7Ud1sEAKvt2DBum4k2fHGoGDYNrI5ICncT3bgm1AhM6hs2_ZE?purpose=inline)
+
+### **D1. Эртний Египет — Ancient Egyptian Kingdom**
+
+**Картууд:** 15, 122, 123, 124, 125.
+
+Клеопатра, Рамсес II, Тутмос III, Хатшепсут, Ахмос I.
+
+| Бүрдэл | Бонус                                              |
+| ------ | -------------------------------------------------- |
+| 3 дүр  | HP +4%                                             |
+| 4 дүр  | HP +6%, Healing Effect +4%                         |
+| 5 дүр  | Багийн эхний хамгаалалтын бамбайн хэмжээ нэмэгдэнэ |
+
+**Онцгой пассив — Pharaoh's Authority:** багийн амьд үлдэх чадвар нэмэгдэж, хамгаалалтын чадварын үр нөлөө өснө.
+
+### **D2. Хятадын эзэнт гүрнүүд — Chinese Imperial Legacy**
+
+**Картууд:** 32, 33, 35, 39, 97, 98, 101, 102, 103, 106, 107, 121, 175, 176, 177.
+
+Цинь Ши Хуанди, Сүн Цзы, Хуа Мулан, Мин гүрний харваач, Сян Юй, Лю Бан, Тан Тайцзун, Юэ Фэй, У Цзэтянь, Чжэн Хэ, Шаолины лам, Фу Хао, Чжу Юаньчжан, Ци Цзигуан, Нурхаци.
+
+| Бүрдэл | Бонус                                     |
+| ------ | ----------------------------------------- |
+| 3 дүр  | Skill Power +4%                           |
+| 4 дүр  | Skill Power +6%, Energy Regeneration +4%  |
+| 5 дүр  | Tactical Skill-ийн цэнэг хурдан нэмэгдэнэ |
+
+**Онцгой пассив — Imperial Strategy:** багийн жанжны чадвар дайсны багийн хамгаалалтын статистикийг богино хугацаанд бууруулна.
+
+### **D3. Гурван улсын үе — Three Kingdoms**
+
+[Dates You Should Know: The Three Kingdoms — SPINE ONLINE](https://images.openai.com/static-rsc-4/GJHU-8gOcywam6Syv15PHCIpdEEPbGxo-r7w7gzZiGMYyDZMUgvKfW3odQicxHrLrMDCk5v4pKKUfqNVcYojsC4nrDVXZMWipwJEUsMAJOsTNqGwGXc95QWvs5sfpLjhbBnQv719bHWNkpOrMweI2e6h8N4fXDlOK9lhQUFuPEg?purpose=inline)
+
+[spineonline.co](https://spineonline.co/a-matter-of-time/three-kingdoms?utm_source=chatgpt.com)
+
+**Картууд:** 34, 37, 99, 100, 179, 180.
+
+Гуань Юй, Жугэ Лян, Цао Цао, Лю Бэй, Сыма И, Сунь Цюань.
+
+| Бүрдэл | Бонус                                    |
+| ------ | ---------------------------------------- |
+| 3 дүр  | Skill Damage +5%                         |
+| 4 дүр  | Skill Damage +7%, Cooldown Reduction +4% |
+| 5 дүр  | Tactical Combination нээгдэнэ            |
+
+**Онцгой пассив — Three Kingdoms Strategy:** дайсны нэг байг тэмдэглэж, холбоотон баатруудын дараалсан чадварын дайралтаар нэмэлт хохирол өгнө.
+
+Энэ нь тоглоомын хамгийн сонирхолтой стратегийн бүлгүүдийн нэг байх боломжтой.
+
+### **D4. Японы самурай болон Сэнгокү үе — Japanese Sengoku**
+
+**Картууд:** 31, 36, 38, 40, 90, 91, 92, 93, 94, 95, 96, 108, 157, 178.
+
+Ода Нобунага, Миямото Мусаси, Самурай элит дайчин, Ашигару, Тоётоми Хидэёши, Токугава Иэясу, Такеда Шинген, Уэсүги Кэнсин, Минамото Ёситсунэ, Томоэ Годзэн, Хаттори Ханзо, Ниндзя, Сакамото Рёма, Сайго Такамори.
+
+| Бүрдэл | Бонус                                           |
+| ------ | ----------------------------------------------- |
+| 3 дүр  | Critical Rate +5%                               |
+| 4 дүр  | Critical Rate +7%, Attack Speed +4%             |
+| 5 дүр  | Дуэль болон эсрэг довтолгооны хохирол нэмэгдэнэ |
+
+**Онцгой пассив — Bushido:** дайсны нэг баатрыг онилсон довтолгооны хохирол нэмэгдэнэ.
+
+### **D5. Солонгосын хаант улсууд — Korean Kingdoms**
+
+**Картууд:** 104, 105, 154, 155, 156.
+
+Ли Сунсин, Ён Гэсомун, Ким Ю Шин, Гвангэтхо Агуу, Ким Док-рён.
+
+| Бүрдэл | Бонус                                                           |
+| ------ | --------------------------------------------------------------- |
+| 3 дүр  | Ranged ATK +4%                                                  |
+| 4 дүр  | DEF +6%, Anti-Cavalry Damage +5%                                |
+| 5 дүр  | Эсрэг талын морьт цэргүүдэд хариу довтолгооны хохирол нэмэгдэнэ |
+
+**Онцгой пассив — Defensive Formation:** багийн эсрэг довтолгоо болон холын зайн хамгаалалт сайжирна.
+
+### **D6. Вьетнамын эсэргүүцэл — Vietnamese Resistance**
+
+**Картууд:** 158, 159, 160.
+
+Трүнг эгч дүүс, Чан Хынг Дао, Ле Лой.
+
+| Бүрдэл | Бонус          |
+| ------ | -------------- |
+| 3 дүр  | Dodge Rate +8% |
+
+**Онцгой пассив — Guerrilla Warfare:** багийн эхний дайралтад нуугдмал маневр үүсгэж, дайсны арын эгнээнд нэмэлт хохирол учруулна.
+
+### **D7. Энэтхэгийн эзэнт гүрнүүд — Indian Empires**
+
+**Картууд:** 85, 142, 143, 144, 145, 174.
+
+Бабур, Чандрагупта Маурья, Ашока, Самудрагупта, Рани Лакшмибай, Акбар Агуу.
+
+| Бүрдэл | Бонус                                           |
+| ------ | ----------------------------------------------- |
+| 3 дүр  | HP +4%, Skill Power +4%                         |
+| 4 дүр  | HP +6%, Healing Effect +5%                      |
+| 5 дүр  | Эдгэрүүлэх болон бамбай үүсгэх чадвар нэмэгдэнэ |
+
+**Онцгой пассив — Imperial Prosperity:** холбоотнуудын амьд үлдэх чадвар болон туслах чадвар сайжирна.
+
+## **E. Африк болон Америк тивийн баатрууд**
+
+[How the richest man in history built his Rs 11,468,980,000,000 fortune - The Economic Times](https://images.openai.com/static-rsc-4/qP6yhxUYtnLyLcQCaoJRhjxu3-a1yJqWy2rK8GRqfd5v7RFEdJ_r2Rx5F1ADW3bMw1gGSJARWoJYwTp2sVDtSD7Bbw3oMmdkPiVPJyTqnt6SPILpEQEeUFT8qEiqWvbzZMjXd5aDGC_4eQ7q78Q6ApOTlzPen7NrjSSlOzLAJC8?purpose=inline)
+
+[Shaka Zulu: The Warrior King — Fact Finder | ONL](https://images.openai.com/static-rsc-4/lhOPssPNysRiOnf567P7Do9C4_N2zu8lAHAgyZHcBkCwh9k7VIewrdg5pDA6BsLEAAKhoQtApsVwfwKCqhGlyzAFD8cAeFJNt4djIiYmkpbgii5HYCBymCb27BMMJqzBUo7pnEZSGjSR5ncXP3w_fBVENx8hke3InOgwUK4b3y0?purpose=inline)
+
+[El retrato de George Washington que fue propiedad de Simón Bolívar | Ecuavisa](https://images.openai.com/static-rsc-4/UJBkwftBjN_Moee19MN9OJ6u3cCs1gYPYde3aHH5j4jAZjqsF4qgnLDBt6UF2eQK9ikWMzU54r4Xq7Rh_hR0zDNO-qSr0W4WfMzbxYq3YHZNrPum6FTa4vARHnX64w_dp4hUu_Rp8szzI4do8zMofKb_xKIKP6s4mUAUgFEkY_o?purpose=inline)
+
+### **E1. Африкийн хаант улсууд — African Kingdoms**
+
+**Картууд:** 146, 147, 148, 149.
+
+Манса Муса, Шака Зулу, Амина, Нзинга.
+
+| Бүрдэл | Бонус           |
+| ------ | --------------- |
+| 3 дүр  | ATK +5%         |
+| 4 дүр  | ATK +7%, HP +4% |
+
+**Онцгой пассив — African Royal Legacy:** багийн бүх баатруудын дайралтын хүч нэмэгдэж, HP бага үед сэтгэлзүйн давуу талын нэмэлт бонус авна.
+
+### **E2. Америкийн эрх чөлөөний хөдөлгөөн — American Independence**
+
+**Картууд:** 161, 162, 163, 164.
+
+Жорж Вашингтон, Симон Боливар, Жеронимо, Текумсе.
+
+| Бүрдэл | Бонус                                     |
+| ------ | ----------------------------------------- |
+| 3 дүр  | Critical Rate +5%, Control Resistance +4% |
+| 4 дүр  | Critical Rate +7%, Control Resistance +6% |
+
+**Онцгой пассив — Fight for Freedom:** баг хүчтэй дайсны эсрэг тулалдах үед нэмэлт хохирол авна.
+
+# **4. Түүхэн холбоо болон тусгай хослолууд — Historical Bond**
+
+Энэ бол тоглоомын хамгийн сонирхолтой механик байх ёстой гэж үзэж байна.
+
+Энд тоглогч заавал нэг улсын 3–5 дүр цуглуулах шаардлагагүй. Харин тодорхой хоёр эсвэл гурван дүр хамт багт орсон тохиолдолд тусгай бонус гарна.
+
+Эдгээр хослолыг зөвхөн нэрээр нь биш, түүхэн харилцаагаар нь ангилна.
+
+## **4.1. Монголын түүхэн хослолууд**
+
+| Хослол                      | Synergy нэр        | Нэмэлт бонус                                |
+| --------------------------- | ------------------ | ------------------------------------------- |
+| Чингис + Бөртэ              | Eternal Bond       | Багийн HP +6%, Бөртэгийн туслах чадвар +10% |
+| Чингис + Боорчи             | Blood Brothers     | Морьт цэргийн ATK +6%                       |
+| Чингис + Сүбээдэй + Зэв     | Conquest Trinity   | Морьт болон харваачийн ATK +8%              |
+| Бат + Сүбээдэй              | Western Campaign   | Морьт цэргийн хурд +6%                      |
+| Мөнх + Хубилай + Хүлэгү     | Tolui Dynasty      | Skill Damage +6%, Energy Regeneration +5%   |
+| Билгэ + Тонюкук + Күл-тегин | Turkic Restoration | DEF +6%, Control Resistance +5%             |
+| Доголон Төмөр + Бабур       | Timurid Legacy     | Critical Damage +8%                         |
+
+Түүхэн тайлбар: сүүлчийн гурван картын Timurid Legacy нь Бабурын Доголон Төмөртэй удам угсаа, төрийн уламжлалын холбоонд тулгуурлана. Энэ нь тэднийг нэг үед хамт тулалдаж байсан гэсэн үг биш.
+
+## **4.2. Грек болон Ромын хослолууд**
+
+| Хослол                          | Synergy нэр        | Нэмэлт бонус              |
+| ------------------------------- | ------------------ | ------------------------- |
+| Александр + Македоны сариссафор | Macedonian Phalanx | Infantry Damage +8%       |
+| Леонид + Спартын гоплит         | Spartan Shield     | Frontline DEF +8%         |
+| Юлий Цезарь + Ромын центурион   | Caesar's Legion    | Infantry ATK +6%, DEF +4% |
+| Юлий Цезарь + Октавиан Август   | Caesar's Legacy    | Energy Recovery +6%       |
+| Клеопатра + Юлий Цезарь         | Royal Alliance     | Skill Effectiveness +6%   |
+| Ганнибал + Скипион              | Eternal Rivals     | Critical Damage +8%       |
+| Цезарь + Помпей                 | Roman Civil War    | Skill Damage +8%          |
+
+## **4.3. Араб, Перс болон Османы хослолууд**
+
+| Хослол                            | Synergy нэр        | Нэмэлт бонус      |
+| --------------------------------- | ------------------ | ----------------- |
+| Саладин + Ричард Арслан Зүрхт     | Lion and Sultan    | Critical Rate +8% |
+| Бейбарс + Мамлюк элит морьт цэрэг | Mamluk Charge      | Cavalry ATK +8%   |
+| Мехмед II + Янычар буучин         | Conqueror's Volley | Ranged ATK +8%    |
+| Сулейман + Янычар буучин          | Ottoman Firepower  | Skill Damage +6%  |
+| Кир Агуу + Персийн Үхэшгүй цэрэг  | Immortal Empire    | DEF +8%           |
+| Дарий I + Персийн Үхэшгүй цэрэг   | Persian Shield     | HP +6%, DEF +6%   |
+
+## **4.4. Хятад болон Японы хослолууд**
+
+| Хослол                         | Synergy нэр         | Нэмэлт бонус                     |
+| ------------------------------ | ------------------- | -------------------------------- |
+| Лю Бэй + Гуань Юй + Жугэ Лян   | Shu Brotherhood     | ATK +6%, HP +6%                  |
+| Цао Цао + Сыма И               | Wei Strategy        | Energy Recovery +8%              |
+| Сян Юй + Лю Бан                | Chu-Han Rivals      | Critical Damage +8%              |
+| Ода Нобунага + Хидэёси + Иэясу | Three Unifiers      | Attack Speed +6%                 |
+| Токугава Иэясу + Хаттори Ханзо | Shadow of Tokugawa  | Dodge +8%                        |
+| Такеда Шинген + Уэсүги Кэнсин  | Dragon vs Tiger     | Critical Rate +8%                |
+| Хатшепсут + Тутмос III         | Egyptian Co-Regency | Skill Power +6%                  |
+| Чандрагупта + Ашока            | Mauryan Dynasty     | DEF +6%, Healing +5%             |
+| Бабур + Акбар                  | Mughal Dynasty      | Cavalry ATK +6%, Skill Power +4% |
+
+Тусгай холбоосын хувьд дараах гурван төрлийг ялгах хэрэгтэй.
+
+- **Historical Bond:** бодит түүхэн холбоо, гэр бүл, хамтын ажиллагаа.
+- **Dynasty Bond:** удам угсаа, залгамжлал.
+- **Rivalry Bond:** бодит түүхэн өрсөлдөгчдийг тоглоомын What-If системээр нэгтгэсэн хослол.
+
+Rivalry хослолуудын бонус нь жинхэнэ холбоотны бонусоос өөр байх ёстой. Жишээлбэл, дайсны жанжин руу чиглэсэн хохирлыг нэмэгдүүлэх, Critical Damage нэмэх зэрэг.
+
+# **5. Тусгай Synergy бүлгүүд**
+
+Эдгээр нь улс, эзэнт гүрний харьяаллаас үл хамаарч ажиллана. Нэг багт өөр өөр эрин үеийн дүрүүдийг оруулах боломж олгоно.
+
+### **E1. Агуу стратегичид — Master Strategists**
+
+**Картууд:** 25, 33, 37, 43, 81, 86, 101, 103, 106, 107, 150, 179.
+
+Авиценна, Сүн Цзы, Жугэ Лян, Тонюкук, Харун ар-Рашид, Ибн Халдун, Тан Тайцзун, У Цзэтянь, Чжэн Хэ, Шаолины лам, Улугбек, Сыма И.
+
+| Бүрдэл      | Бонус                                  |
+| ----------- | -------------------------------------- |
+| 3 стратегич | Skill Haste +5%                        |
+| 4 стратегич | Energy Regeneration +7%                |
+| 5 стратегич | Ultimate-ийн эхний Cooldown 20% буурна |
+
+**Онцгой пассив — Mastermind:** дайсны багийн нэг санамсаргүй баатрын довтолгооны хүчийг тодорхой хугацаанд бууруулна.
+
+### **E2. Далайн жанжид — Naval Commanders**
+
+**Картууд:** 69, 78, 104, 106, 153.
+
+Фемистокл, Артемисия I, Ли Сунсин, Чжэн Хэ, Хайреддин Барбаросса.
+
+| Бүрдэл | Бонус                                     |
+| ------ | ----------------------------------------- |
+| 3 дүр  | Skill Damage +5%                          |
+| 4 дүр  | Ranged Damage +7%                         |
+| 5 дүр  | Эхний Ultimate-ийн хамрах хүрээ нэмэгдэнэ |
+
+**Онцгой пассив — Naval Supremacy:** холын зайн болон бүсэд нөлөөлөх чадварын үр нөлөө нэмэгдэнэ.
+
+Энэ бүлэг нь өөр өөр эрин үеийн далайн командлагчдыг нэгтгэсэн тактикийн бүлэг бөгөөд тэднийг бүгдийг нэг цаг үед хамт байсан гэж үзэхгүй.
+
+### **E3. Эсэргүүцэл ба эрх чөлөөний тэмцэгчид — Resistance & Revolution**
+
+**Картууд:** 17, 62, 63, 65, 145, 147, 148, 149, 158, 159, 160, 161, 162, 163, 164, 173.
+
+Жанна д'Арк, Спартак, Боудикка, Ян Жижка, Рани Лакшмибай, Шака Зулу, Амина, Нзинга, Трүнг эгч дүүс, Чан Хынг Дао, Ле Лой, Жорж Вашингтон, Симон Боливар, Жеронимо, Текумсе, Скандербег.
+
+| Бүрдэл | Бонус                                                            |
+| ------ | ---------------------------------------------------------------- |
+| 3 дүр  | Өөрөөсөө өндөр Battle Power-тэй дайсанд учруулах хохирол +5%     |
+| 4 дүр  | Dodge +7%                                                        |
+| 5 дүр  | Анх HP 0 болох аюул тулгарахад нэг удаа хамгаалалтын бамбай авна |
+
+**Онцгой пассив — Never Surrender:** багийн HP 30%-иас доош болсон үед богино хугацааны ATK болон DEF бонус идэвхжинэ.
+
+### **E4. Эмэгтэй удирдагчид ба дайчид — Legendary Women**
+
+**Картууд:** 7, 8, 15, 17, 35, 63, 78, 79, 87, 95, 103, 112, 121, 124, 133, 145, 148, 149, 158.
+
+Бөртэ, Мандухай, Клеопатра, Жанна д'Арк, Хуа Мулан, Боудикка, Артемисия, Зенобия, Шаджар ад-Дурр, Томоэ Годзэн, У Цзэтянь, Хутулун, Фу Хао, Хатшепсут, Этельфлед, Рани Лакшмибай, Амина, Нзинга, Трүнг эгч дүүс.
+
+| Бүрдэл | Бонус                                     |
+| ------ | ----------------------------------------- |
+| 3 дүр  | Skill Effectiveness +5%                   |
+| 4 дүр  | Team Morale +7%                           |
+| 5 дүр  | Эхний Control Effect-ийг нэг удаа цуцална |
+
+**Онцгой пассив — Queens of History:** туслах чадвар болон багийн удирдлагын үр нөлөө нэмэгдэнэ.
+
+Энэ нь заавал ашиглах ёстой давуу тал биш, харин өөрийн гэсэн цуглуулгын болон тоглолтын онцлогтой thematic synergy байна.
+
+### **E5. Элит цэрэг, тусгай ангиуд — Elite Military Units**
+
+**Картууд:** 10, 18, 19, 20, 27, 28, 29, 30, 38, 39, 40, 54, 55, 56, 71, 72, 73, 74, 75, 88, 89, 107, 108.
+
+Монгол хөнгөн харваач, Ромын центурион, Спартын гоплит, Галл туршуул, Мамлюк морьт цэрэг, Янычар, Персийн үхэшгүй цэрэг, Цөлийн тэмээт туршуул, Самурай, Мин харваач, Ашигару, Хэшигтэн, Монгол хүнд морьт, Хүннү морьт, Викинг берсерк, Ромын гладиатор, Рыцарь, Мушкетёр, Сариссафор, Хашашин, Гулам, Шаолины лам, Ниндзя.
+
+Энэ бүлэг нь зөвхөн гурван картыг цуглуулахаас илүүтэйгээр цэргийн төрлүүдийн хослолыг ашиглана.
+
+| Бүрдэл          | Бонус                          |
+| --------------- | ------------------------------ |
+| 2 тусгай анги   | Тухайн төрлийн үндсэн стат +4% |
+| 3 тусгай анги   | Тухайн төрлийн стат +6%        |
+| 4–5 тусгай анги | Тусгай formation нээгдэнэ      |
+
+# **6. Military Formation — Цэргийн бүрэлдэхүүний Synergy**
+
+Энэ систем нь тоглоомын бодит тулаанд хамгийн их нөлөө үзүүлэх хэсэг.
+
+Зөвхөн нэг улсын дүрүүдийг нийлүүлэхэд хязгаарлагдахгүй. Жишээлбэл, Чингис хаан, Мамлюк морьт цэрэг, Самурай, Ромын центурион, Мин харваачийг нийлүүлсэн ч зөв цэргийн бүтэцтэй бол бонус авах ёстой.
+
+[HedunaAI | Chapter 3: The Evolution of Cavalry Charge](https://images.openai.com/static-rsc-4/UVl8OV_Z4p7OY2aMuTFbEzr3lkm5bzqSneysMLtQzW8In0SbbHTJvqzwoLiVoLJsYrjoAV1X3-bChDLSMu5lAI3f5XRFLN-Nc67PSHi8MxWgOsCRn95HF2zWiEet2V6iAp0JQ3fntSKJ6o81OVliiyymgFnOa5tk8gZ3dykynIk?purpose=inline)
+
+**1. Cavalry Charge — Морьт цэргийн дайралт**
+
+Шаардлага: 2 ба түүнээс олон морьт анги + 1 командлагч.
+
+Бонус: Cavalry ATK +8%, Movement Speed +5%.
+
+Тусгай чадвар: Charge Attack.
+
+[Do You Fear Death?. Macedonian phalanx is an infantry… | by ChefGiraffe | Medium](https://images.openai.com/static-rsc-4/hy8G07gITAUIft2V3EWRzoh7ZgXFx-wgDpgnFGdmn4BJ1JU-3AGkjYR43y8gaZlfWn02wYwWZGfbtQT1WEzukrHX_7_neV413j8db-gR0TpT4ZzDVhChi6ZRTCjUSufFEXgcQJIkHTV8KmdeQvixQdAzLmIewuFDw5LGhkxM9Lk?purpose=inline)
+
+**2. Phalanx Formation — Бамбайт хамгаалалт**
+
+Шаардлага: 2 Infantry + 1 Commander эсвэл Strategist.
+
+Бонус: DEF +8%, Control Resistance +5%.
+
+Тусгай чадвар: Shield Wall.
+
+[Illustration of Mongol soldiers on horseback shooting](https://images.openai.com/static-rsc-4/kp2xpZjkB-b34IyD4lQL3TcVH4O3_oY1xxb-UvnDyx14c_ZnEI_NyAgh1ni6PH7PHI75GzMm6lfgqXt3BD7eoz1AepJwM4qlpeHSZFIgWvSBQSSg0bcZ0q2w_98QNTg2XnJfrL-mn8_YXXLwi1jJ5wVAHmcbCp8ydHcegDE7knk?purpose=inline)
+
+**3. Archer Ambush — Харваачдын отолт**
+
+Шаардлага: 2 Ranged Unit + 1 Cavalry эсвэл Scout.
+
+Бонус: Ranged ATK +8%, Critical Rate +4%.
+
+Тусгай чадвар: First Volley.
+
+[Stealth in the Shadows: A Skilled Ninja](https://images.openai.com/static-rsc-4/H4N6EpIq2YW9l_opR7Au5W5R99wma7cSIC6uBkEEtbeTZgIoR52OPijM4DeflrmwLXwV0RWMRSox1bWCzoHijcYp7_ks_xWudSwo0Mys06_0ed_30IsoBiwWpXh7qfKwJStuQN7yq6RKJzgQeZt3AUD0itFKeP2a-AFOqbw58eI?purpose=inline)
+
+**4. Shadow Ambush — Нууц довтолгоо**
+
+Шаардлага: 1 Assassin/Scout + 1 Ranged + 1 Commander.
+
+Бонус: Эхний 8 секундэд Damage +10%.
+
+Тусгай чадвар: Enemy Backline Target.
+
+[Mete Han en sevdiği atı ve karısını niye vurdu? Türk ordusunu kuran liderin komutanlık sırları | TRHaber](https://images.openai.com/static-rsc-4/656_ijy1IPpqmT2Z5hi1n0bpU4e5jlL0d4DmT_gGekcxPEp21dxSj7cqRwv5n-3t47gpnfdDBNfWa3ouJtBoeTIcuqFzn6qdbntoSWhNWBbZdSnEMqEDGlYiS-OMcSwMoMBXcDPfM3Cwzu5W8LNEGW4cjFrzckdEhz3KIiWOdJ4?purpose=inline)
+
+**5. Combined Arms — Холимог цэргийн стратеги**
+
+Шаардлага: Infantry + Cavalry + Ranged + Support гэсэн дөрвөн өөр төрөл.
+
+Бонус: Багийн бүх статистик +5%.
+
+Тусгай чадвар: Balanced Warfare.
+
+Энд нэг чухал зүйл бий: formation-ийг түүхэн нэршлээс гадна бодит картын `Unit Type`-аар тооцно. Нэг баатар Commander, Cavalry хоёр үүрэгтэй байж болох ч нэг formation дотор хоёр удаа тооцогдохгүй.
+
+# **7. Тусгай Unit Combination — Жанжин + Цэргийн анги**
+
+Энэ механик нь тоглогчид тухайн жанжинд тохирох цэргийн ангийг хамт ашиглах урамшуулал өгнө.
+
+| Картын хослол                                      | Synergy             | Нэмэлт бонус        |
+| -------------------------------------------------- | ------------------- | ------------------- |
+| 1 Чингис + 54 Хэшигтэн                             | Khan's Guard        | DEF +6%             |
+| 1 Чингис + 55 Монгол хүнд морьт                    | Imperial Cavalry    | Cavalry ATK +8%     |
+| 3 Сүбээдэй + 10 Монгол хөнгөн харваач              | Mounted Archery     | Ranged ATK +8%      |
+| 11 Александр + 75 Сариссафор                       | Macedonian Phalanx  | Infantry ATK +8%    |
+| 14 Леонид + 19 Гоплит                              | Spartan Shield      | DEF +8%             |
+| 12 Цезарь + 18 Центурион                           | Roman Legion        | Infantry ATK +8%    |
+| 24 Бейбарс + 27 Мамлюк морьт                       | Mamluk Charge       | Cavalry ATK +8%     |
+| 76 Кир + 29 Персийн үхэшгүй цэрэг                  | Immortal Guard      | DEF +8%             |
+| 83 Мехмед + 28 Янычар                              | Conqueror's Volley  | Ranged ATK +8%      |
+| 84 Сулейман + 28 Янычар                            | Ottoman Elite       | Skill Damage +6%    |
+| 31 Нобунага + 38 Самурай + 40 Ашигару              | Sengoku Army        | ATK +6%, DEF +4%    |
+| 91 Иэясу + 96 Хаттори Ханзо + 108 Ниндзя           | Shadow Division     | Dodge +8%           |
+| 175 Чжу Юаньчжан + 176 Ци Цзигуан + 39 Мин харваач | Ming Army           | Ranged ATK +8%      |
+| 62 Спартак + 72 Ромын гладиатор                    | Gladiator Rebellion | Critical Damage +8% |
+
+Эдгээр нь түүхэн шууд холбоо болон тоглоомын цэргийн зохион байгуулалтаар ялгагдана. Жишээлбэл, Чингис хаан + Хэшигтэн бол командлагч, элит хамгаалалтын ангийн хослол юм.
+
+# **8. Тоглоом дотор Synergy хэрхэн ажиллах вэ?**
+
+Энэ хэсгийг тоглогч ашиглахад ойлгомжтой байлгах хэрэгтэй.
+
+## **8.1. Team Builder интерфэйс**
+
+[《決戰！異世大唐》全新靈獸系統明日登場 召喚神獸助戰 戰力全面升級《Eastpunk: Journey》 - 巴哈姆特](https://images.openai.com/static-rsc-4/bcp-kvEw1el8fRZs9PwkD4ocAz383GJCOJQnRuAT6qUml2ZQz87ymV7lVGtm4U4Jzyz9Dm7MVfeQiKXCEA7B4E0L7mxw-Wb7jzRy5bQSRBz3meTYVuuAF0i02s1dktnxUWv6KDkfW94asZhvV5mmLHXC0MTM9BjyjdG42NLgY5o?purpose=inline)
+
+[gnn.gamer.com.tw](https://gnn.gamer.com.tw/detail.php?sn=282574\&utm_source=chatgpt.com)
+
+Тоглогч 5 картаа сонгоход дэлгэцийн баруун хэсэгт автоматаар идэвхтэй synergy-үүд харагдана.
+
+Жишээ:
+
+**YOUR TEAM**
+
+5 / 5 Cards
+
+[Chat with AI Historical Figures | HistorIQly](https://images.openai.com/static-rsc-4/ghru84EnQ4FOseE6k3ctIa-G1rKeGhZ8dL712nmO-11n1Q_XRYAzJZS3lizo7sBMUsVkr21FO_jIFeNFb3XTccQuQrdVZasdbO9R4j22meAWMI1ANPD1xH0T7gq7gEyZVF4--EAXYmRldXSz06k8pSjY8g_qH1BV-unSc_Si3Fs?purpose=inline)
+
+Чингис
+
+[The Not So Innocents Abroad](https://images.openai.com/static-rsc-4/ammo_1-X1Mx-ba8Iov19URLviMTtQbTGJA8NyG5HPVdUO2h-c2r6vR6g8_VdUwGbvCw5Aa_jEVe89JfqYwtzgTZUwF_Y17OtfqaqqRqw2OP-lh4x0LRnlUKUCKBC-scUjtXy4bsRhD-i7zKv72ShNLPt9YyuSDMSjrlHVdyo-zg?purpose=inline)
+
+Сүбээдэй
+
+[ESTP — The Maverick | Historical Figure MBTI](https://images.openai.com/static-rsc-4/2A6Got1IObXGg2JVFtmrbYWHKVDjmPSBqk-K4WnaLLB2nAC_e3O1coT3eEwf91wXQ_JB1nCwVtgTFAJnJc1rJ8KmYDXChrtIsQ3F89eQZBwZgv9Eq3mRKd-SHMO9M7aUkKsfCSEtUhoeEitVTy4DRBX0wPrYPOU23CzUCQXoZ1U?purpose=inline)
+
+Зэв
+
+[Mongol General by NanakoAC on DeviantArt](https://images.openai.com/static-rsc-4/5IASzY0e66IUFmM046LzuFxxSHbp8st121lCPhIV9Z5VTvzoyzdc6d-aOVfL8ini9-N2scKbdB3ifqFL4EXHebt5KE5kpEHPM6J8jr17hnwihSWkyS6xXvPABOz4fivgeSx0gKZ-rOWnrVuWvuVrXLTv05tYi-xTgN_abLqqLC0?purpose=inline)
+
+Хэшиг
+
+[Hulegu Khan - Founder of The Ilkhanate by ChaosEmperor971 on DeviantArt](https://images.openai.com/static-rsc-4/jqhXb7ArEtySNZb33u2ocvR4p4v5dNaluKp35wz9Cq7mwF-mCaeleq-yeKwlQp_DCNMcowk7VOp7BXfYL7Wfi17l3APoyKVKt0UkQ1nvEJr6512g_SKICSCz0FETtBkopuYtmnyy2LR2naakI3WKs13gaeBwSDjqFthGNGWN0lM?purpose=inline)
+
+Хүнд морьт
+
+**Active Synergies**
+
+3 effects
+
+**Mongol Empire**
+
+Level III
+
+Cavalry ATK +8%
+
+Steppe Conquest — дайсны арын эгнээнд нэмэлт хохирол.
+
+**Conquest Trinity**
+
+Active
+
+Cavalry & Ranged ATK +8%
+
+Чингис + Сүбээдэй + Зэв гэсэн тусгай гурвал.
+
+**Cavalry Formation**
+
+Active
+
+Charge Damage +8%
+
+Морьт цэргийн анги болон командлагчийн хослол.
+
+**Battle Readiness**
+
+# **100%**
+
+Дээрх нь санал болгож буй Team Builder интерфэйсийн концепц. Бодит ажиллагааны утгуудыг тоглоомын хөдөлгүүр тооцно.
+
+## **8.2. Тоглогч Synergy-г хэрхэн сонгох вэ?**
+
+Миний санал бол тоглогч бүх боломжит synergy-гээ харж, аль бонусыг тулаанд ашиглахаа өөрөө сонгодог байх.
+
+Жишээ нь нэг багт дараах хоёр хослол зэрэг үүсэж болно:
+
+- Чингис + Боорчи = Blood Brothers.
+- Чингис + Сүбээдэй + Зэв = Conquest Trinity.
+
+Гэхдээ тоглогч аль нэг тусгай холбоосыг үндсэн synergy болгон сонгож, өөрийн стратегид тохируулна.
+
+Ингэснээр тоглогч зөвхөн хамгийн өндөр бонусыг хөөх бус, ямар тактикаар тоглохоо шийддэг болно.
+
+# **9. Synergy тооцоолох нарийн алгоритм**
+
+Программын түвшинд дараах дарааллаар тооцуулахыг санал болгож байна.
+
+## **Synergy Calculation Flow**
+
+1. **5 картыг сонгох**
+
+   Тоглогчийн багт байгаа картын ID-г авна.
+2. **Card Tags унших**
+
+   Card бүрийн Civilization, Dynasty, Role, Unit, Bond, Rivalry Tag-ийг шалгана.
+3. **Group Count тооцох**
+
+   Тухайн бүлэгт багтаж байгаа давхардалгүй картын тоог бодно.
+4. **Synergy Level тодорхойлох**
+
+   3, 4, 5 картын босгыг шалгаж тухайн бүлгийн хамгийн өндөр түвшнийг сонгоно.
+5. **Special Bond шалгах**
+
+   Түүхэн хос, гурвал болон тусгай ангийн холбоосыг шалгана.
+6. **Formation шалгах**
+
+   Infantry, Cavalry, Ranged, Support гэх мэт Role Tag-аар цэргийн бүрэлдэхүүнийг шалгана.
+7. **Balance & Priority**
+
+   Идэвхжих synergy-үүдийг эрэмбэлж, дээд хязгаар болон давхардлыг шалгана.
+8. **Final Battle Bonus**
+
+   Эцсийн бонусыг Battle Engine-д дамжуулна.
+
+### **Card бүрт хадгалах ёстой өгөгдөл**
+
+| Өгөгдөл          | Жишээ                        |
+| ---------------- | ---------------------------- |
+| Card ID          | HC001                        |
+| Primary Faction  | Одоогийн 4 фракцын аль нэг   |
+| Civilization Tag | Mongol                       |
+| Dynasty Tag      | Mongol Imperial Dynasty      |
+| Era Tag          | Medieval                     |
+| Role Tag         | Commander, Cavalry           |
+| Unit Tag         | Mounted, Leader              |
+| Historical Bond  | Genghis-Boorchu              |
+| Rivalry Tag      | Genghis-Jamukha              |
+| Synergy Groups   | Mongol Empire, Steppe Legacy |
+| Special Ability  | Steppe Conquest              |
+
+**Хамгийн чухал зарчим:** нэг карт ижил бүлгийн тооцоонд нэг л удаа орно. Нэг карт олон Role Tag-тай байж болох боловч тухайн Formation-ийн нэг шаардлагыг л хангана.
+
+# **10. Багийн Synergy-ийн жишээ стратегиуд**
+
+Тоглогч 180 карттай болсон үед ямар ч баг зохиож болдог байх ёстой. Жишээ нь дараах багууд өөр өөр давуу талтай байна.
+
+**A. Монголын довтолгооны баг**
+
+Offensive
+
+[Redirect Notice](https://images.openai.com/static-rsc-4/wyYFd5ER1oIDqVvqKSBnjgb3aWDqXZJ1PR-dmdKUX5hqFParx0DFKGMX-ybvCMFixDtkuoBPRG6nxan3r-Sw-h30qp9dKz5NffJk81j1gMrHFIhBEBXzOWnuCmafGrC-gRue6y1RaYVtY5Il2C33wxgtMoeK0bgoJVsok9osCmo?purpose=inline)
+
+[Subotai  — Genghis Khan’s Mastermind General | Mughal art paintings, Art, Fantasy art](https://images.openai.com/static-rsc-4/ApFskCT1IMulonpTOHUmfmkXclkSVejazFiIRBT1KJ-hIwlsINbn-4NOn0UTg6Az1CkpQP_mNqPAYXkS6KUVewUZTSTyWoW9zLthu_IOz80Fwz9ph1S_vArkI7j4Mw58e9xngizci2xO2JWZMQHF5ZP2A36VL570exfLP4JiIxI?purpose=inline)
+
+[ไทยรัฐซันเดย์สเปเชียล : เจอเป ยอดขุนพลของเจงกีสข่าน อาจารย์ก๊วยเจ๋ง](https://images.openai.com/static-rsc-4/QyrkCLx4YPHPemtJZsUDrhih26CzRO0Hp4-_gK8BsmAPW123yvm6YVEepWyqM1XucezXC6hFU87DI_FnQH1PxWoL8F9T-_xWS5KmliUGUAe3sfD59DYjzmfsGUOkYCy3rPYZ_HaPk7BEXIHsNhTex9BLWQyZbFg3FsItus-sQ8Q?purpose=inline)
+
+[KESHIG - WarHistory.org](https://images.openai.com/static-rsc-4/WzPgJUYsMlTnIwHruMqsb4Cfq2wbdOPadETbLnNX96LaE0eWJyYLj0mPAqNZRb_LLptOypvCRQ4zb1ySrhQ-9jcRZsLzAhyDm5r4fQnpBrg_LdGtagJXl6Ro3qYxBh3YuXoq98Ddd3PY7kYh95UmO_qm3Yo4MxElAXgwPse3EzA?purpose=inline)
+
+[Miniaturas JM » Uniformologia » Uniformes - Los Mongoles](https://images.openai.com/static-rsc-4/fRr6vZPsBEZJ9ceL78MlNLSBdfl8_JBvFfeDpfh37C6Azck5ABIh9V2QFbz4Rf4-5LGuT2BuPBa0RiCBRWvOx9OaTEaEvAnVWWp-MgY-NrDMIOsQ2Knv7gOrYlCJkeddMAHyxdpOYsaE5Mn7pD9FAQOaTjht4nFlYJrejo8Z0ew?purpose=inline)
+
+**Карт:** 1, 3, 5, 54, 55.
+
+**Давуу тал:** Cavalry Damage, хурдан довтолгоо, арын эгнээний довтолгоо.
+
+**Тоглолтын хэв маяг:** хурдан дайралт, дайсны Support болон Ranged картыг устгах.
+
+**B. Гурван улсын стратегийн баг**
+
+Tactical
+
+[OFFICERS | ROMANCE OF THE THREE KINGDOMS 8 REMAKE: Destiny and Strategy Expansion Pack Bundle](https://images.openai.com/static-rsc-4/K5iSZ6_gdER6Bz32uS5J8EN1zCxIIQja69BJFec-jnylPS9Zcxxh4WhplyONaesiFahaQthWrgITgrxuz4cj-bfNeEMuAdpD4iQctsjK5SuwZM_0nwF6jBEMjdB-0ZM6G0cuocF6xUJm6HhLRevCWCNgvHNUrIFuNvEwnrHeizQ?purpose=inline)
+
+[三国关羽高清图-千图网](https://images.openai.com/static-rsc-4/zdjW4D98rcv_V_lR9adDLWeKBAWGfKT3YJm-H1yGHaxtVFHf945bSKUM1-QBLKxB6lDOI5JVG_Z-xRRryJqMvfVGhvGREAAS3LWGKhj-DuV8PTkWDRT5Ra2aMXR8-nCPRdApukKMsYau7xoMkzROUwOT4xTPbXNOqpDVyznqYVo?purpose=inline)
+
+[苗怀明：成也锦囊，败也锦囊——说诸葛亮的锦囊战术_刘备](https://images.openai.com/static-rsc-4/461AYmE0AUyBf8iUR3w5sQTOgRPF8XOwQGd3VVG8E-KQ_Xz4xJjJih8uQzNweLBET7yPtR9RtxJ9HlGonw_N-mfC0ZE9-Xkwtzx36NEGVKjF6rFLoYv1NZcUelmhR-r8Q8kPHzNu74_l2wMG6iRjMyQj9m3Ub2foOQ2t3sYFXms?purpose=inline)
+
+[曹操从夺取兖州起家，是怎么一步步统一北方，又曾有几个国都？|兖州市|青州市|董卓|袁绍|孙权_新浪新闻](https://images.openai.com/static-rsc-4/qK0KCMAjMEcmbYa50jP8k0M8OHaR3DGY57RjSWPkGma-WRDPbIi7-PWPj0CFqZr3k-fBNtz4ODOLwxQrd_Zc3s-ewqXYtxCTUsb4zjomMJVBVjsNvXzAQgiTdYL9thB9E-n4oZ2TtjFZecrwYvAQZD9KQDascr019QjMj6_A4h0?purpose=inline)
+
+[【魏晉風雲－司馬懿之二：戰狼時代】](https://images.openai.com/static-rsc-4/JrdXdv5GZaiDGpZF08OeLZdTUc_3Iw1SQbzRZDNlOQdAymbTc6rP7UOBw_wQDSfyUeqiNMcGucJwQn0CKnmppwZ_I1KrKIbk3rADkulDHr5WwaeHbOFD4vPAG08gPWPk3WRG46QWkNldfJ6rqjJXweAvmD4jPxxvCtr67rsRJ_s?purpose=inline)
+
+**Карт:** 100, 34, 37, 99, 179.
+
+**Давуу тал:** Strategy, Skill Damage, Energy Recovery.
+
+**Тоглолтын хэв маяг:** чадварын дараалал, дайсны сул талыг ашиглах, хяналт.
+
+**C. Японы элит дайчдын баг**
+
+Critical
+
+[「是非に及ばず」再考　― 信長公記にみる信長の即断即応パターンと集大成としての本能寺 ―｜山田大介](https://images.openai.com/static-rsc-4/oOE3yXnfrAw4Qe1uLNfAA0G6QDErWQUWKo8OgRZFEwxF5r1VC8Y1xXMm6Y9ss9HqeuRtEo2fyy6P5MdooDzA7bIvdmcjCNSPke9WeojCwbbV7P2ZZw9ovokn9kXNitr_tycknUtyCpI1nVLa6n9SnSlC5RG4g4WiNokUFQGucBM?purpose=inline)
+
+[【日本神話】妖刀村正，究竟妖在何處？ - TNL The News Lens 關鍵評論網](https://images.openai.com/static-rsc-4/YzEqgV1uCHzBI1P1LzlppNYLyZnn47poKFKiOkUiui7FNE1Rnd7UYLm3FiNzRdJfnHuCax8Z2yUklRRjgdat0pGelvtg_TMVqpqx7xEfLeumKPSecGFnDGTcvJf3NJW5OeOcK8K_V2LPsdBoionyoVxTQnLw6BGkkBqfZdH4GzE?purpose=inline)
+
+[Hattori Hanzo: The Legendary Samurai – Katanas & Muskets](https://images.openai.com/static-rsc-4/PBXVjR-Y1T2cHZaPVC25O7p-_YuO4e2m4K6jNMuOKT7GwYZYoSBrSgFHdF91ORupTsA3_SSkXLMHVH0lCdso-Q3WBTEGHt6SZXLjKoq5rkdhDVON1QHPvvmSR8URyfIpADNwKni1i9s2UXQz-Ojoun21mkRjeAdW2pYthG5OMg8?purpose=inline)
+
+[Sutori](https://images.openai.com/static-rsc-4/1LralnYSwQNebcJ5SDztDLk3bezDYUchXAam56215xG5fPFQvMamaw9oCyF8TcUETB-uCE7MI5YfhaHnrZHcMzovLasq5q9TF4tgynyuqkxHJGbUpAh1c-JZQpqDkq93U99zBErh1e0mD7VKRZxDxb6Kl7JfTkLWv7rPVAo-jME?purpose=inline)
+
+**Карт:** 31, 90, 91, 96, 38.
+
+**Давуу тал:** Critical Damage, Attack Speed, Dodge.
+
+**Тоглолтын хэв маяг:** нэг байг хурдан устгах, эсрэг довтолгоо.
+
+Эдгээр гурван баг бүгд адилхан хүчтэй байх албагүй. Харин өөр өөр төрлийн дайсанд үр дүнтэй байхаар баланс хийнэ.
+
+# **11. Эцсийн санал болгож буй системийн бүтэц**
+
+180 дүрийн хувьд дараах бүтцийг тоглоомын албан ёсны загвар болгон батлахыг санал болгож байна.
+
+| Систем                   | Хамрах хүрээ                            | Зорилго                   |
+| ------------------------ | --------------------------------------- | ------------------------- |
+| 4 Main Factions          | 180 карт                                | Ерөнхий фракцын баланс    |
+| Civilization Synergy     | 25 орчим бүлэг                          | Улс, соёлын холбоо        |
+| Dynasty Synergy          | Тусгай удам угсааны бүлгүүд             | Удам, залгамжлал          |
+| Historical Bond          | 20+ хослол                              | Түүхэн харилцаа           |
+| Rivalry Synergy          | Тусгай өрсөлдөгчдийн хос                | What-If тоглолт           |
+| Military Formation       | 5+ formation                            | Цэргийн зохион байгуулалт |
+| Special Unit Combination | 10+ холбоос                             | Жанжин болон цэргийн анги |
+| Thematic Synergy         | Стратегич, эмэгтэй удирдагч, эсэргүүцэл | Цуглуулгын төрөлжилт      |
+
+## **12. Миний санал болгож буй хамгийн чухал 7 дүрэм**
+
+1. **180 карт бүгд synergy-тэй байх.** Ямар ч карт багт ашиглагдах үнэ цэнгүй үлдэх ёсгүй.
+2. Нэг карт 2–5 synergy бүлэгт харьяалагдаж болно.
+3. Түүхэн холбоо, удам угсаа, өрсөлдөгч, цэргийн тактик хоорондоо тусдаа ангилалтай байх.
+4. 2 картын тусгай холбоосыг 3–5 картын ерөнхий бүлгийн бонусоос ялгах.
+5. Бүх synergy-г зөвхөн түүхэн нэрээр бус, бодит тулаанд хэрэг болох ATK, DEF, HP, Crit, Cooldown, Energy гэх мэт статистиктай холбох.
+6. Хүчтэй комбинаци бүр заавал эсрэг тактиктай байх. Жишээ нь Cavalry Charge нь Phalanx хамгаалалтад сул байж болно.
+7. Хэт олон бонус давхардахаас сэргийлж, сонголт болон статистикийн дээд хязгаартай байх.
+
+## **Эцсийн дүгнэлт**
+
+**Historical Conquerors-ийн 180 картын Synergy System-ийг 6 давхар ангилалтай, 5 картын багт суурилсан, түүхэн хослол болон цэргийн formation-ийг дэмждэг систем болгон хэрэгжүүлэх нь зөв.**
+
+Энэ загвараар тоглогч зөвхөн ховор карт цуглуулаад зогсохгүй, өөрийн гэсэн багийн бүрдэл, түүхэн комбинаци, тулааны стратеги бүтээх боломжтой болно.
+
+Тайлбар: Эндхүү бонусууд бол тоглоомын эхний балансын санал. Түүхэн бүлэглэл, зарим thematic холбоос болон тусгай комбинациудыг эцсийн картын өгөгдөлд баталгаажуулж, тулааны тестээр тохируулах шаардлагатай.
+
+**Дараагийн чухал хөгжүүлэлтийн алхам:** 180 карт бүрийн `Card ID → Civilization → Dynasty → Role → Historical Bond → Rivalry → Synergy Group → Bonus` гэсэн холбоосыг Excel эсвэл өгөгдлийн санд шууд оруулах боломжтой бүрэн матриц болгох. Ингэснээр хөгжүүлэгчид synergy тооцоолох системийг шууд хэрэгжүүлэхэд ашиглаж чадна.
+
+180 картын Synergy матриц боловсруулах

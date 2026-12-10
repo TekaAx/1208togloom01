@@ -1,0 +1,178 @@
+[
+  {
+    "id": "eq_wpn_steppe_bow",
+    "slot": "weapon",
+    "rarity": "B",
+    "name_mn": "Талын Нуман Хөвч",
+    "atk": 32,
+    "hp": 0,
+    "spd": 2,
+    "crit": 0.04,
+    "def": 0
+  },
+  {
+    "id": "eq_wpn_damascus_blade",
+    "slot": "weapon",
+    "rarity": "A",
+    "name_mn": "Дамаскийн Болд Илд",
+    "atk": 58,
+    "hp": 40,
+    "spd": 3,
+    "crit": 0.06,
+    "def": 0
+  },
+  {
+    "id": "eq_wpn_honjo_masamune",
+    "slot": "weapon",
+    "rarity": "S",
+    "name_mn": "Масамүнэ Катана",
+    "atk": 92,
+    "hp": 60,
+    "spd": 8,
+    "crit": 0.1,
+    "def": 0
+  },
+  {
+    "id": "eq_wpn_temujin_saber",
+    "slot": "weapon",
+    "rarity": "SS",
+    "name_mn": "Их Хааны Алтан Сэлэм",
+    "atk": 140,
+    "hp": 120,
+    "spd": 10,
+    "crit": 0.14,
+    "def": 0
+  },
+  {
+    "id": "eq_arm_leather",
+    "slot": "armor",
+    "rarity": "B",
+    "name_mn": "Монгол Ширэн Хуяг",
+    "atk": 0,
+    "hp": 180,
+    "spd": 0,
+    "crit": 0,
+    "def": 0.04
+  },
+  {
+    "id": "eq_arm_lamellar",
+    "slot": "armor",
+    "rarity": "A",
+    "name_mn": "Ялтсан Төмөр Хуяг",
+    "atk": 12,
+    "hp": 340,
+    "spd": 0,
+    "crit": 0,
+    "def": 0.07
+  },
+  {
+    "id": "eq_arm_spartan",
+    "slot": "armor",
+    "rarity": "S",
+    "name_mn": "Спартын Хүрэл Хуяг",
+    "atk": 22,
+    "hp": 560,
+    "spd": 0,
+    "crit": 0,
+    "def": 0.1
+  },
+  {
+    "id": "eq_arm_imperial",
+    "slot": "armor",
+    "rarity": "SS",
+    "name_mn": "Тэнгэрийн Алтан Хуяг",
+    "atk": 35,
+    "hp": 860,
+    "spd": 4,
+    "crit": 0,
+    "def": 0.14
+  },
+  {
+    "id": "eq_mnt_steppe",
+    "slot": "mount",
+    "rarity": "B",
+    "name_mn": "Талын Хурдан Хүлэг",
+    "atk": 12,
+    "hp": 90,
+    "spd": 9,
+    "crit": 0,
+    "def": 0
+  },
+  {
+    "id": "eq_mnt_warhorse",
+    "slot": "mount",
+    "rarity": "A",
+    "name_mn": "Хуягласан Дайны Ажнай",
+    "atk": 28,
+    "hp": 180,
+    "spd": 15,
+    "crit": 0.02,
+    "def": 0.02
+  },
+  {
+    "id": "eq_mnt_bucephalus",
+    "slot": "mount",
+    "rarity": "S",
+    "name_mn": "Буцефал Хүлэг",
+    "atk": 52,
+    "hp": 260,
+    "spd": 22,
+    "crit": 0.04,
+    "def": 0.03
+  },
+  {
+    "id": "eq_mnt_sky_steed",
+    "slot": "mount",
+    "rarity": "SS",
+    "name_mn": "Мөнх Тэнгэрийн Хар Хүлэг",
+    "atk": 80,
+    "hp": 360,
+    "spd": 32,
+    "crit": 0.07,
+    "def": 0.04
+  },
+  {
+    "id": "eq_rel_horn",
+    "slot": "relic",
+    "rarity": "B",
+    "name_mn": "Их Дайны Бүрээ",
+    "atk": 18,
+    "hp": 120,
+    "spd": 3,
+    "crit": 0.02,
+    "def": 0
+  },
+  {
+    "id": "eq_rel_art_war",
+    "slot": "relic",
+    "rarity": "A",
+    "name_mn": "Дайтах Урлагийн Хуйлмал",
+    "atk": 40,
+    "hp": 180,
+    "spd": 10,
+    "crit": 0.05,
+    "def": 0
+  },
+  {
+    "id": "eq_rel_paiza",
+    "slot": "relic",
+    "rarity": "S",
+    "name_mn": "Монголын Алтан Гэрэгэ",
+    "atk": 68,
+    "hp": 320,
+    "spd": 10,
+    "crit": 0.06,
+    "def": 0.05
+  },
+  {
+    "id": "eq_rel_sulde",
+    "slot": "relic",
+    "rarity": "SS",
+    "name_mn": "Есөн Хөлт Цагаан Сүлд",
+    "atk": 115,
+    "hp": 520,
+    "spd": 14,
+    "crit": 0.12,
+    "def": 0.06
+  }
+]

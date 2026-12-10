@@ -1,0 +1,4358 @@
+{
+  "schema_version": "8.0-expansion-40",
+  "game": "Historical Conquerors",
+  "generated_date": "2026-11-26",
+  "base_reference_files": [
+    "heroes_lore_tactics_v7.json",
+    "hc_class_system_v1.json",
+    "hc_ss_progression_layer_v7.json",
+    "hc_complete_reference_data_v7.json"
+  ],
+  "overlap_check": {
+    "checked_against_HC001_HC180": true,
+    "duplicates_found": 0,
+    "replaced_overlaps_from_initial_draft": [
+      {
+        "original_draft_name": "Leonidas I",
+        "existing_card_id": "HC014",
+        "replacement": "HC222 Zhao Yun"
+      },
+      {
+        "original_draft_name": "Epaminondas",
+        "existing_card_id": "HC127",
+        "replacement": "HC224 Ptolemy I Soter"
+      },
+      {
+        "original_draft_name": "Pyrrhus of Epirus",
+        "existing_card_id": "HC070",
+        "replacement": "HC228 Chilaun"
+      }
+    ]
+  },
+  "stat_calibration_formula": {
+    "description_mn": "hc_class_system_v1.json-ийн class_stat_budget_profiles (нийлбэр 100 оноо) болон зэрэглэлийн үржүүлэгч (B=1.00, A=1.08, S=1.18, SS=1.30)-ээр тооцсон Lv.1 суурь статистик. SPD нь зэрэглэлээр зөөлөн өсөж (0.94 + 0.06 × R_mult), Ассасин/Харваачийн хурдны давуу талыг хадгална.",
+    "rarity_multipliers": {
+      "D": 0.82,
+      "C": 0.88,
+      "B": 1,
+      "A": 1.08,
+      "S": 1.18,
+      "SS": 1.3
+    },
+    "formulas": {
+      "HP": "round((1200 + class_hp_weight * 60) * R_mult * hero_mod)",
+      "ATK": "round((160 + class_atk_weight * 12) * R_mult * hero_mod)",
+      "DEF": "round((100 + class_def_weight * 10) * R_mult * hero_mod)",
+      "SPD": "round((80 + class_spd_weight * 2.5) * (0.94 + 0.06 * R_mult) * hero_mod)"
+    }
+  },
+  "summary": {
+    "total_new_heroes": 52,
+    "by_class": {
+      "spear_phalanx": 8,
+      "healer_support": 8,
+      "assassin": 6,
+      "siege_artillery": 7,
+      "archer": 4,
+      "strategist": 7,
+      "swordsman": 4,
+      "guardian": 5,
+      "cavalry": 3
+    },
+    "by_rarity": {
+      "SS": 10,
+      "S": 19,
+      "A": 3,
+      "B": 20
+    },
+    "by_faction": {
+      "western_conquerors": 24,
+      "eastern_generals": 14,
+      "desert_lions": 9,
+      "steppe_lords": 5
+    },
+    "by_voice_line_type": {
+      "historical_quote_translation": 28,
+      "character_inspired_original": 16,
+      "historical_tradition_quote": 8
+    }
+  },
+  "heroes": [
+    {
+      "card_id": "HC221",
+      "roster_no": 221,
+      "name_mn": "Филипп II Македонский",
+      "name_en": "Philip II of Macedon",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "SS",
+      "design_rarity": "SS",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Эртний ертөнц (382–336 BC)",
+        "civilization_tag": "Ancient Macedonian",
+        "region_tag": "Balkans / Greece"
+      },
+      "combat_class": {
+        "primary_class_id": "spear_phalanx",
+        "primary_class_name_mn": "Жадчин / Фаланга",
+        "preferred_row": "front",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_spear_phalanx.png",
+        "class_badge_color_hex": "#D88A2E"
+      },
+      "stats": {
+        "hp": 3615,
+        "atk": 610,
+        "def": 390,
+        "spd": 104,
+        "utility_weight": 20,
+        "rarity_multiplier": 1.3,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Алт ачсан илжиг давж чадахгүй ямар ч өндөр хэрэм гэж үгүй!",
+        "original_quote_or_basis": "No fortress is so strong that an ass laden with gold cannot enter it.",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "commanding_battle_cry",
+        "audio_asset_id": "AUD_HC221_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Plutarch, Sayings of Kings and Commanders / Laconic phrase",
+        "source_url": "https://en.wikipedia.org/wiki/Laconic_phrase"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC221",
+          "ultimate_name_mn": "Сарисса Фалангийн Төмөр Ой",
+          "rage_cost": 100,
+          "target_pattern": "front_row",
+          "target_selection_rule_mn": "Дайсны урд эгнээний бүх амьд бай (дээд тал нь 3).",
+          "max_targets": 3,
+          "base_damage_pct_per_target": 115,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.88,
+          "final_primary_damage_pct": 101.2,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "def_up",
+            "value": 12,
+            "unit": "percent",
+            "scope": "own_front_row",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "Македоны 5–6 метрийн сарисса урт жадны нягт фаланкс болон Херонейн тулааны (МЭӨ 338) нэгдсэн цэргийн шинэчлэл.",
+          "ultimate_description_mn": "Филипп II сарисса жадны ойг урагш буулган дайсны урд эгнээнд хүчтэй цохилт өгч, өөрийн урд эгнээний хамгаалалтыг 2 раунд +12% нэмэгдүүлнэ (морьт цэргийн эсрэг ангиллын +25% давуу талтай).",
+          "ultimate_animation_direction_mn": "Алтан титэмт Филипп тушаал өгөхөд 6 метрийн сарисса жаднууд нэгэн зэрэг урагш сунан гялалзаж, урд эгнээг нэвт цохино.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC222",
+      "roster_no": 222,
+      "name_mn": "Жао Юнь (Жао Зылун)",
+      "name_en": "Zhao Yun",
+      "faction": {
+        "faction_id": "eastern_generals",
+        "name_mn": "Дорнын Жанжид"
+      },
+      "rarity": "S",
+      "design_rarity": "S",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Гурван улсын үе (168–229)",
+        "civilization_tag": "Shu Han Chinese",
+        "region_tag": "East Asia"
+      },
+      "combat_class": {
+        "primary_class_id": "spear_phalanx",
+        "primary_class_name_mn": "Жадчин / Фаланга",
+        "preferred_row": "front",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_spear_phalanx.png",
+        "class_badge_color_hex": "#D88A2E"
+      },
+      "stats": {
+        "hp": 3186,
+        "atk": 559,
+        "def": 347,
+        "spd": 109,
+        "utility_weight": 20,
+        "rarity_multiplier": 1.18,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Түмэн цэргийн дунд ганцаар орсон ч зүрх минь үл чичирнэ!",
+        "original_quote_or_basis": "Inspired by Sanguozhi biography of Zhao Yun at Battle of Changban & Han River.",
+        "voice_line_type": "character_inspired_original",
+        "voice_language": "mn-MN",
+        "voice_tone": "heroic_resolve",
+        "audio_asset_id": "AUD_HC222_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Chen Shou, Records of the Three Kingdoms (Sanguozhi)",
+        "source_url": "https://en.wikipedia.org/wiki/Zhao_Yun"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC222",
+          "ultimate_name_mn": "Чанбанийн Цагаан Луугийн Жад",
+          "rage_cost": 100,
+          "target_pattern": "column_pierce",
+          "target_selection_rule_mn": "Нэг баганын урд бай 160%, ижил баганын арын бай 80%.",
+          "max_targets": 2,
+          "base_damage_pct_per_target": 160,
+          "secondary_target_base_damage_pct": 80,
+          "damage_multiplier_for_secondary": 0.85,
+          "final_primary_damage_pct": 136,
+          "final_secondary_damage_pct": 68,
+          "secondary_effect": {
+            "type": "shield",
+            "value": 14,
+            "unit": "percent_max_hp",
+            "scope": "self",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "Чанбанийн тулаанд (208 он) цагаан хуяг, мөнгөн жадаараа Цао Цаогийн бүслэлтийг сэтлэн Лю Бэйн хүүг аварсан баатарлаг гавьяа.",
+          "ultimate_description_mn": "Мөнгөн жадаараа нэг баганыг урдаас хойш нэвт сүлбэж, өөртөө дээд HP-ийн 14%-тай тэнцэх бамбай 2 раунд үүсгэнэ.",
+          "ultimate_animation_direction_mn": "Цагаан морьт Жао Юнь луу мэт эргэлдэн жадаа шидэхэд цагаан гэрлийн хуй нэг баганыг бүрэн нэвтэлнэ.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC223",
+      "roster_no": 223,
+      "name_mn": "Хонда Тадакацү",
+      "name_en": "Honda Tadakatsu",
+      "faction": {
+        "faction_id": "eastern_generals",
+        "name_mn": "Дорнын Жанжид"
+      },
+      "rarity": "S",
+      "design_rarity": "S",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Сэнгокү үе (1548–1610)",
+        "civilization_tag": "Japanese Samurai",
+        "region_tag": "East Asia"
+      },
+      "combat_class": {
+        "primary_class_id": "spear_phalanx",
+        "primary_class_name_mn": "Жадчин / Фаланга",
+        "preferred_row": "front",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_spear_phalanx.png",
+        "class_badge_color_hex": "#D88A2E"
+      },
+      "stats": {
+        "hp": 3250,
+        "atk": 565,
+        "def": 358,
+        "spd": 102,
+        "utility_weight": 20,
+        "rarity_multiplier": 1.18,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Тавин долоон тулаанд нэг ч шарх аваагүй Тонбогири жадыг минь амс!",
+        "original_quote_or_basis": "Character-inspired battle cry reflecting Tadakatsu's 57 battles without a wound & Tonbokiri spear.",
+        "voice_line_type": "character_inspired_original",
+        "voice_language": "mn-MN",
+        "voice_tone": "fierce_warrior",
+        "audio_asset_id": "AUD_HC223_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Tokugawa chronicles / Sengoku historical records",
+        "source_url": "https://en.wikipedia.org/wiki/Honda_Tadakatsu"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC223",
+          "ultimate_name_mn": "Тонбогири · Соно Таслагч Цохилт",
+          "rage_cost": 100,
+          "target_pattern": "single_front",
+          "target_selection_rule_mn": "Сонгосон баганын урд дайсан; байхгүй бол ижил баганын арын дайсан.",
+          "max_targets": 1,
+          "base_damage_pct_per_target": 240,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.9,
+          "final_primary_damage_pct": 216,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "def_down",
+            "value": 15,
+            "unit": "percent",
+            "scope": "hit_enemy",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "Бугын эвэрт дуулга ба ирэн дээр нь суусан соныг таслах хурц «Тонбогири» (Японы гурван их жадны нэг).",
+          "ultimate_description_mn": "Тонбогири жадаар урд эгнээний гол дайсанд асар хүчтэй ганц цохилт буулгаж, байны DEF-ийг 2 раунд 15% бууруулна.",
+          "ultimate_animation_direction_mn": "Бугын эвэрт хар дуулгатай Тадакацү үсрэн буухад Тонбогири жадны улаан цэнэг хуягийг цуу татна.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC224",
+      "roster_no": 224,
+      "name_mn": "Птолемей I Сотер",
+      "name_en": "Ptolemy I Soter",
+      "faction": {
+        "faction_id": "desert_lions",
+        "name_mn": "Цөлийн Арслангууд"
+      },
+      "rarity": "S",
+      "design_rarity": "S",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Эллинист үе (367–282 BC)",
+        "civilization_tag": "Ptolemaic Egypt / Macedonian",
+        "region_tag": "North Africa / Middle East"
+      },
+      "combat_class": {
+        "primary_class_id": "spear_phalanx",
+        "primary_class_name_mn": "Жадчин / Фаланга",
+        "preferred_row": "front",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_spear_phalanx.png",
+        "class_badge_color_hex": "#D88A2E"
+      },
+      "stats": {
+        "hp": 3282,
+        "atk": 532,
+        "def": 365,
+        "spd": 104,
+        "utility_weight": 20,
+        "rarity_multiplier": 1.18,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Нил мөрний хаалгыг фалангийн жадаар, мэдлэгийн гэрлээр хамгаална!",
+        "original_quote_or_basis": "Character-inspired line reflecting Ptolemy I's defense of Egypt and founding of Alexandria's Library.",
+        "voice_line_type": "character_inspired_original",
+        "voice_language": "mn-MN",
+        "voice_tone": "calm_command",
+        "audio_asset_id": "AUD_HC224_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Arrian / Diodorus Siculus historical accounts",
+        "source_url": "https://en.wikipedia.org/wiki/Ptolemy_I_Soter"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC224",
+          "ultimate_name_mn": "Газын Тулааны Зэс Фаланкс",
+          "rage_cost": 100,
+          "target_pattern": "enemy_cavalry_3",
+          "target_selection_rule_mn": "Дайсны морьт ангиас (cavalry) 3 хүртэл; байхгүй бол урд эгнээний 2 байд шилжинэ.",
+          "max_targets": 3,
+          "base_damage_pct_per_target": 110,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.9,
+          "final_primary_damage_pct": 99,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "slow",
+            "value": 14,
+            "unit": "percent",
+            "scope": "hit_enemies",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "Газын тулаанд (МЭӨ 312) байлдааны заан ба морьт цэргийн дайралтыг төмөр өргөст саад болон фаланксаар зогсоосон тактик.",
+          "ultimate_description_mn": "Дайсны морьт ангиас 3 хүртэлх байг (морьт байхгүй бол урд 2 байг) жадны ханаар цохиж, хурдыг нь 2 раунд 14% удаашруулна.",
+          "ultimate_animation_direction_mn": "Александрийн гэрэлт цамхгийн сүлд дор эллин-египет фаланкс төмөр өргөст жадаа газарт зоож цохино.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC225",
+      "roster_no": 225,
+      "name_mn": "Санада Юкимүра",
+      "name_en": "Sanada Yukimura",
+      "faction": {
+        "faction_id": "eastern_generals",
+        "name_mn": "Дорнын Жанжид"
+      },
+      "rarity": "A",
+      "design_rarity": "A",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Сэнгокү үе (1567–1615)",
+        "civilization_tag": "Japanese Samurai",
+        "region_tag": "East Asia"
+      },
+      "combat_class": {
+        "primary_class_id": "spear_phalanx",
+        "primary_class_name_mn": "Жадчин / Фаланга",
+        "preferred_row": "front",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_spear_phalanx.png",
+        "class_badge_color_hex": "#D88A2E"
+      },
+      "stats": {
+        "hp": 2858,
+        "atk": 517,
+        "def": 314,
+        "spd": 110,
+        "utility_weight": 20,
+        "rarity_multiplier": 1.08,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Зургаан зоосны туг дор бид үхлээс ч үл буцна!",
+        "original_quote_or_basis": "Character-inspired battle cry referencing Sanada clan's Rokumonsen (Six Coins) banner.",
+        "voice_line_type": "character_inspired_original",
+        "voice_language": "mn-MN",
+        "voice_tone": "fierce_warrior",
+        "audio_asset_id": "AUD_HC225_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Siege of Osaka (1614–1615) chronicles",
+        "source_url": "https://en.wikipedia.org/wiki/Sanada_Yukimura"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC225",
+          "ultimate_name_mn": "Улаан Хуягт Санадагийн Дайралт",
+          "rage_cost": 100,
+          "target_pattern": "two_front_columns",
+          "target_selection_rule_mn": "Урд эгнээний 2 өөр баганын амьд дайсан.",
+          "max_targets": 2,
+          "base_damage_pct_per_target": 155,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.88,
+          "final_primary_damage_pct": 136.4,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "atk_up",
+            "value": 10,
+            "unit": "percent",
+            "scope": "self",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "Осакагийн бүслэлтэд (1615) улаан хуягт «Аказонаэ» ангиараа Токугавагийн төв штаб руу цөмрөн орсон галзуу дайралт.",
+          "ultimate_description_mn": "Урд эгнээний 2 өөр баганын дайсанд хөндлөн жадаар довтолж, өөрийн ATK-ийг 2 раунд +10% өсгөнө.",
+          "ultimate_animation_direction_mn": "Зургаан зоосны сүлдтэй улаан хуягт Санада галын дөл татуулан хоёр баганыг сэтлэн дайрна.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC226",
+      "roster_no": 226,
+      "name_mn": "Ификрат",
+      "name_en": "Iphicrates",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "B",
+      "design_rarity": "B",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Сонгодог Грек (418–353 BC)",
+        "civilization_tag": "Ancient Athenian",
+        "region_tag": "Greece"
+      },
+      "combat_class": {
+        "primary_class_id": "spear_phalanx",
+        "primary_class_name_mn": "Жадчин / Фаланга",
+        "preferred_row": "front",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_spear_phalanx.png",
+        "class_badge_color_hex": "#D88A2E"
+      },
+      "stats": {
+        "hp": 2619,
+        "atk": 465,
+        "def": 294,
+        "spd": 109,
+        "utility_weight": 20,
+        "rarity_multiplier": 1,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Хөнгөн цэрэг бол армийн гар, фаланкс бол түүний цээж мөн!",
+        "original_quote_or_basis": "The light-armed resemble the hands, the cavalry the feet, the phalanx the chest, and the general the head.",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "tactical_sharp",
+        "audio_asset_id": "AUD_HC226_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Plutarch, Lives (Pelopidas 2)",
+        "source_url": "https://militaryhistorynow.com/2025/04/14/iphicrates-meet-athens-greatest-commander/"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC226",
+          "ultimate_name_mn": "Лехейн Пелтаст Жадын Шидэлт",
+          "rage_cost": 100,
+          "target_pattern": "random_2",
+          "target_selection_rule_mn": "Амьд дайснуудаас давхцахгүй санамсаргүй 2 бай.",
+          "max_targets": 2,
+          "base_damage_pct_per_target": 155,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.9,
+          "final_primary_damage_pct": 139.5,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "accuracy_down",
+            "value": 10,
+            "unit": "percent",
+            "scope": "hit_enemies",
+            "duration": 1,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "Лехейн тулаанд (МЭӨ 390) хөнгөн пелтаст жадчдаар Спартын хүнд гоплитуудыг бут цохисон шинэлэг тактик.",
+          "ultimate_description_mn": "Давхцахгүй 2 дайсанд уртасгасан жад болон шиддэг жадаар цохилт өгч, тэдний онох магадлалыг 1 раунд 10% бууруулна.",
+          "ultimate_animation_direction_mn": "Хөнгөн хуягт пелтастууд эргэлдэн жад шидээд шууд ойрын жадны довтолгоонд шилжинэ.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC227",
+      "roster_no": 227,
+      "name_mn": "Агесилай II",
+      "name_en": "Agesilaus II",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "B",
+      "design_rarity": "B",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Сонгодог Грек (444–360 BC)",
+        "civilization_tag": "Ancient Spartan",
+        "region_tag": "Greece"
+      },
+      "combat_class": {
+        "primary_class_id": "spear_phalanx",
+        "primary_class_name_mn": "Жадчин / Фаланга",
+        "preferred_row": "front",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_spear_phalanx.png",
+        "class_badge_color_hex": "#D88A2E"
+      },
+      "stats": {
+        "hp": 2781,
+        "atk": 455,
+        "def": 309,
+        "spd": 101,
+        "utility_weight": 20,
+        "rarity_multiplier": 1,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Спартын хил хязгаар бол энэ жадны үзүүр хүрэх газар хүртэл!",
+        "original_quote_or_basis": "As far as this spear can reach. (When asked what the boundaries of Sparta were.)",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "stoic_command",
+        "audio_asset_id": "AUD_HC227_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Plutarch, Sayings of Spartans (Agesilaus)",
+        "source_url": "https://en.wikipedia.org/wiki/Agesilaus_II"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC227",
+          "ultimate_name_mn": "Спартын Амьд Хэрэм",
+          "rage_cost": 100,
+          "target_pattern": "front_row",
+          "target_selection_rule_mn": "Дайсны урд эгнээний бүх амьд бай (дээд тал нь 3).",
+          "max_targets": 3,
+          "base_damage_pct_per_target": 115,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.88,
+          "final_primary_damage_pct": 101.2,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "def_up",
+            "value": 8,
+            "unit": "percent",
+            "scope": "own_front_row",
+            "duration": 1,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "Чулуун хэрэмгүй Спарта хотыг цэргүүдийнхээ бамбай, жадаар хамгаалдаг Лаконийн уламжлал.",
+          "ultimate_description_mn": "Урд эгнээний дайснуудад жигд жадны цохилт өгч, өөрийн урд эгнээний DEF-ийг 1 раунд +8% нэмэгдүүлнэ.",
+          "ultimate_animation_direction_mn": "Агесилай II жадаа урагш сунгахад улаан нөмрөгт спартчууд бамбайгаа нийлүүлэн зэрэг давшина.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC228",
+      "roster_no": 228,
+      "name_mn": "Чулуун Баатар",
+      "name_en": "Chilaun",
+      "faction": {
+        "faction_id": "steppe_lords",
+        "name_mn": "Тал Нутгийн Эзэд"
+      },
+      "rarity": "B",
+      "design_rarity": "B",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Их Монгол Улс (XII–XIII зуун)",
+        "civilization_tag": "Mongolic steppe",
+        "region_tag": "Central Asia"
+      },
+      "combat_class": {
+        "primary_class_id": "spear_phalanx",
+        "primary_class_name_mn": "Жадчин / Фаланга",
+        "preferred_row": "front",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_spear_phalanx.png",
+        "class_badge_color_hex": "#D88A2E"
+      },
+      "stats": {
+        "hp": 2754,
+        "atk": 469,
+        "def": 294,
+        "spd": 105,
+        "utility_weight": 20,
+        "rarity_multiplier": 1,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Дөрвөн хүлгийн жад хугарахгүй, хааны туг бөхийхгүй!",
+        "original_quote_or_basis": "Character-inspired oath reflecting Chilaun as one of Genghis Khan's Four Stalwarts (Dörvön Khüleg).",
+        "voice_line_type": "character_inspired_original",
+        "voice_language": "mn-MN",
+        "voice_tone": "commanding_battle_cry",
+        "audio_asset_id": "AUD_HC228_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "The Secret History of the Mongols",
+        "source_url": "https://en.wikipedia.org/wiki/Chilaun"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC228",
+          "ultimate_name_mn": "Хүлэг Баатрын Төмөр Жад",
+          "rage_cost": 100,
+          "target_pattern": "single_front",
+          "target_selection_rule_mn": "Сонгосон баганын урд дайсан; байхгүй бол ижил баганын арын дайсан.",
+          "max_targets": 1,
+          "base_damage_pct_per_target": 240,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.9,
+          "final_primary_damage_pct": 216,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "slow",
+            "value": 12,
+            "unit": "percent",
+            "scope": "hit_enemy",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "Монголын Нууц Товчоонд дурдагдсан Чингис хааны Дөрвөн хүлэг баатрын нэг, дайсны эгнээг сэтлэх урт жадны эзэн.",
+          "ultimate_description_mn": "Урд эгнээний нэг дайсанд хүчтэй жадны цохилт буулгаж, дайсны хурдыг 2 раунд 12% сааруулна.",
+          "ultimate_animation_direction_mn": "Чулуун баатар талын салхи мэт дүүлэн урт монгол жадаараа дайсны урд бамбайг нэвт хатгана.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC229",
+      "roster_no": 229,
+      "name_mn": "Гиппократ",
+      "name_en": "Hippocrates of Kos",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "S",
+      "design_rarity": "S",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Сонгодог Грек (460–370 BC)",
+        "civilization_tag": "Ancient Greek",
+        "region_tag": "Greece"
+      },
+      "combat_class": {
+        "primary_class_id": "healer_support",
+        "primary_class_name_mn": "Эмч / Домч / Дэмжигч",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_healer_chalice.png",
+        "class_badge_color_hex": "#279B78"
+      },
+      "stats": {
+        "hp": 2917,
+        "atk": 252,
+        "def": 301,
+        "spd": 119,
+        "utility_weight": 45,
+        "rarity_multiplier": 1.18,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Өвчнийг анагаахдаа хоёр зарчим баримтал: тусал, эс бөгөөс бүү хохироо!",
+        "original_quote_or_basis": "As to diseases, make a habit of two things-to help, or at least to do no harm.",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "calm_wise",
+        "audio_asset_id": "AUD_HC229_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Hippocrates, Epidemics, Book I, Ch. 2",
+        "source_url": "https://en.wikiquote.org/wiki/Hippocrates"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC229",
+          "ultimate_name_mn": "Кос Арлын Анагаах Тангараг",
+          "rage_cost": 100,
+          "target_pattern": "all_allies",
+          "target_selection_rule_mn": "Өөрийн багийн бүх амьд холбоотон.",
+          "max_targets": 6,
+          "base_damage_pct_per_target": 0,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0,
+          "final_primary_damage_pct": 0,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "cleanse_heal",
+            "value": 18,
+            "unit": "percent_max_hp_plus_cleanse1",
+            "scope": "all_allies",
+            "duration": 0,
+            "duration_unit": "instant"
+          },
+          "cultural_historical_motif_mn": "Эртний Грекийн анагаах ухааны эцэг, Кос арлын эмнэлгийн сургуулийн шинжлэх ухаанч эмчилгээний ёс зүй.",
+          "ultimate_description_mn": "Хохирол учруулахгүй (Support Ultimate); өөрийн бүх амьд холбоотны HP-ийг дээд амьны 18%-аар нөхөж, 1 сөрөг нөлөөг (debuff) арилгана.",
+          "ultimate_animation_direction_mn": "Асклепийн саваа ба алтан чидун жимсний навчны гэрэл бүх багийн дээгүүр цацарч, шарх ба хорыг арилгана.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC230",
+      "roster_no": 230,
+      "name_mn": "Аль-Захрави (Абулькасис)",
+      "name_en": "Al-Zahrawi",
+      "faction": {
+        "faction_id": "desert_lions",
+        "name_mn": "Цөлийн Арслангууд"
+      },
+      "rarity": "S",
+      "design_rarity": "S",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Исламын Алтан үе (936–1013)",
+        "civilization_tag": "Al-Andalus / Islamic Golden Age",
+        "region_tag": "Iberia / Middle East"
+      },
+      "combat_class": {
+        "primary_class_id": "healer_support",
+        "primary_class_name_mn": "Эмч / Домч / Дэмжигч",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_healer_chalice.png",
+        "class_badge_color_hex": "#279B78"
+      },
+      "stats": {
+        "hp": 2889,
+        "atk": 254,
+        "def": 304,
+        "spd": 119,
+        "utility_weight": 45,
+        "rarity_multiplier": 1.18,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Мэс засал бол анагаах ухааны оргил бөгөөд төгс мэдлэгтэй гар л түүнийг барина!",
+        "original_quote_or_basis": "Surgery is the highest form of medicine, and one must not practice it until well-acquainted with all other branches.",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "composed_master",
+        "audio_asset_id": "AUD_HC230_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Al-Zahrawi, Kitab al-Tasrif (Vol. 30)",
+        "source_url": "https://en.wikipedia.org/wiki/Al-Tasrif"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC230",
+          "ultimate_name_mn": "Китаб аль-Тасриф · Хээрийн Мэс Засал",
+          "rage_cost": 100,
+          "target_pattern": "three_lowest_hp_allies",
+          "target_selection_rule_mn": "HP хамгийн бага 3 амьд холбоотон.",
+          "max_targets": 3,
+          "base_damage_pct_per_target": 0,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0,
+          "final_primary_damage_pct": 0,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "heal",
+            "value": 24,
+            "unit": "percent_max_hp",
+            "scope": "three_lowest_hp_allies",
+            "duration": 0,
+            "duration_unit": "instant"
+          },
+          "cultural_historical_motif_mn": "Кордобагийн 30 боть «Китаб аль-Тасриф» судар ба 200 гаруй мэс заслын нарийн багаж, кетгут оёдлын нээлт.",
+          "ultimate_description_mn": "HP хамгийн бага 3 холбоотны амьны 24%-ийг шууд нөхөж, хээрийн хүнд шархыг боож тогтворжуулна.",
+          "ultimate_animation_direction_mn": "Алтан судар дэлгэгдэж, ногоон-алтлаг гэрлийн утас 3 шархадсан баатрын шархыг агшин зуур эдгээнэ.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC231",
+      "roster_no": 231,
+      "name_mn": "Хуа То",
+      "name_en": "Hua Tuo",
+      "faction": {
+        "faction_id": "eastern_generals",
+        "name_mn": "Дорнын Жанжид"
+      },
+      "rarity": "S",
+      "design_rarity": "S",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Зүүн Хань улс (140–208)",
+        "civilization_tag": "Eastern Han Chinese",
+        "region_tag": "East Asia"
+      },
+      "combat_class": {
+        "primary_class_id": "healer_support",
+        "primary_class_name_mn": "Эмч / Домч / Дэмжигч",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_healer_chalice.png",
+        "class_badge_color_hex": "#279B78"
+      },
+      "stats": {
+        "hp": 2832,
+        "atk": 252,
+        "def": 295,
+        "spd": 124,
+        "utility_weight": 45,
+        "rarity_multiplier": 1.18,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Урсгал ус өмхийрдөггүй, хөдөлдөг хаалганы нугас өтдөггүй!",
+        "original_quote_or_basis": "Running water never grows stale, and a door hinge is never worm-eaten.",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "calm_wise",
+        "audio_asset_id": "AUD_HC231_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Book of the Later Han / Sanguozhi (Biography of Hua Tuo)",
+        "source_url": "https://www.researchgate.net/publication/282336827_The_Life_and_Medical_Practice_of_Hua_Tuo"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC231",
+          "ultimate_name_mn": "Мафэйсань ба Таван Амьтны Хий",
+          "rage_cost": 100,
+          "target_pattern": "two_lowest_hp_allies",
+          "target_selection_rule_mn": "HP хамгийн бага 2 амьд холбоотон.",
+          "max_targets": 2,
+          "base_damage_pct_per_target": 0,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0,
+          "final_primary_damage_pct": 0,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "heal",
+            "value": 28,
+            "unit": "percent_max_hp",
+            "scope": "two_lowest_hp_allies",
+            "duration": 0,
+            "duration_unit": "instant"
+          },
+          "cultural_historical_motif_mn": "Хятадын анхны мэдээ алдуулагч «Мафэйсань» эм болон биеийн энергийг сэргээх «Таван амьтны хөдөлгөөн» (У Цинь Си).",
+          "ultimate_description_mn": "HP хамгийн бага 2 холбоотны амьны 28%-ийг их хэмжээгээр сэргээж, тулаанд буцаан босгоно.",
+          "ultimate_animation_direction_mn": "Хас ногоон утаа ба таван амьтны (бар, буга, баавгай, бич, тогоруу) гэрлэн дүрс 2 холбоотныг хүрээлэн амь нөхнө.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC232",
+      "roster_no": 232,
+      "name_mn": "Флоренс Найтингейл",
+      "name_en": "Florence Nightingale",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "A",
+      "design_rarity": "A",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "XIX зуун (1820–1910)",
+        "civilization_tag": "British / Modern Nursing",
+        "region_tag": "Europe"
+      },
+      "combat_class": {
+        "primary_class_id": "healer_support",
+        "primary_class_name_mn": "Эмч / Домч / Дэмжигч",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_healer_chalice.png",
+        "class_badge_color_hex": "#279B78"
+      },
+      "stats": {
+        "hp": 2618,
+        "atk": 228,
+        "def": 273,
+        "spd": 120,
+        "utility_weight": 45,
+        "rarity_multiplier": 1.08,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Сувилахуйн үүрэг бол байгаль өөрөө анагаах хамгийн сайн нөхцөлийг бүрдүүлэх юм!",
+        "original_quote_or_basis": "What nursing has to do is to put the patient in the best condition for nature to act upon him.",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "warm_steadfast",
+        "audio_asset_id": "AUD_HC232_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Florence Nightingale, Notes on Nursing (1859)",
+        "source_url": "https://digital.library.upenn.edu/women/nightingale/nursing/nursing.html"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC232",
+          "ultimate_name_mn": "Дэнлүү Баригчийн Шөнийн Аврал",
+          "rage_cost": 100,
+          "target_pattern": "all_allies",
+          "target_selection_rule_mn": "Өөрийн багийн бүх амьд холбоотон.",
+          "max_targets": 6,
+          "base_damage_pct_per_target": 0,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0,
+          "final_primary_damage_pct": 0,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "heal",
+            "value": 14,
+            "unit": "percent_max_hp",
+            "scope": "all_allies",
+            "duration": 0,
+            "duration_unit": "instant"
+          },
+          "cultural_historical_motif_mn": "Крымийн дайны Скутари эмнэлэгт шөнө бүр дэнлүү барин цэргүүдийг эргэдэг байсан орчин үеийн цэргийн сувилахуйн үндэслэгч.",
+          "ultimate_description_mn": "Бүх 6 амьд холбоотны HP-ийг дээд амьны 14%-аар жигд нөхнө.",
+          "ultimate_animation_direction_mn": "Харанхуй тулааны талбарт дулаан алтан дэнлүүний гэрэл түгэж, бүх холбоотны амьны зураас зэрэг дээшилнэ.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC233",
+      "roster_no": 233,
+      "name_mn": "Гален",
+      "name_en": "Galen of Pergamon",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "B",
+      "design_rarity": "B",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Ромын эзэнт гүрэн (129–216)",
+        "civilization_tag": "Greco-Roman",
+        "region_tag": "Mediterranean"
+      },
+      "combat_class": {
+        "primary_class_id": "healer_support",
+        "primary_class_name_mn": "Эмч / Домч / Дэмжигч",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_healer_chalice.png",
+        "class_badge_color_hex": "#279B78"
+      },
+      "stats": {
+        "hp": 2400,
+        "atk": 216,
+        "def": 255,
+        "spd": 118,
+        "utility_weight": 45,
+        "rarity_multiplier": 1,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Шилдэг эмч бол мөн философич байх ёстой!",
+        "original_quote_or_basis": "The best physician is also a philosopher.",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "scholarly_calm",
+        "audio_asset_id": "AUD_HC233_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Galen, Quod optimus medicus sit quoque philosophus",
+        "source_url": "https://todayinsci.com/G/Galen/Galen-Quotations.htm"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC233",
+          "ultimate_name_mn": "Пергамын Гладиаторын Эмчилгээ",
+          "rage_cost": 100,
+          "target_pattern": "front_allies",
+          "target_selection_rule_mn": "Өөрийн урд эгнээний бүх амьд холбоотон.",
+          "max_targets": 3,
+          "base_damage_pct_per_target": 0,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.85,
+          "final_primary_damage_pct": 0,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "shield",
+            "value": 16,
+            "unit": "percent_max_hp",
+            "scope": "front_allies",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "Пергамын гладиаторуудын гэмтлийн эмч байхдаа олж авсан анатоми болон хурдан эдгээлтийн туршлага.",
+          "ultimate_description_mn": "Өөрийн урд эгнээний бүх холбоотонд дээд HP-ийн 16%-тай тэнцэх хамгаалалтын бамбай 2 раунд өгнө.",
+          "ultimate_animation_direction_mn": "Ромын анатомийн хуйлаас нээгдэж, урд эгнээний баатруудыг гялалзсан мөнгөн бамбай бүрхэнэ.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC234",
+      "roster_no": 234,
+      "name_mn": "Руфайда аль-Асламия",
+      "name_en": "Rufayda al-Aslamiya",
+      "faction": {
+        "faction_id": "desert_lions",
+        "name_mn": "Цөлийн Арслангууд"
+      },
+      "rarity": "B",
+      "design_rarity": "B",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "VII зуун (c. 620–632)",
+        "civilization_tag": "Early Islamic Arabia",
+        "region_tag": "Arabian Peninsula"
+      },
+      "combat_class": {
+        "primary_class_id": "healer_support",
+        "primary_class_name_mn": "Эмч / Домч / Дэмжигч",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_healer_chalice.png",
+        "class_badge_color_hex": "#279B78"
+      },
+      "stats": {
+        "hp": 2448,
+        "atk": 211,
+        "def": 250,
+        "spd": 120,
+        "utility_weight": 45,
+        "rarity_multiplier": 1,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Эмчилгээний асар нээлттэй · шархадсан нэг ч дайчныг орхихгүй!",
+        "original_quote_or_basis": "Character-inspired line reflecting Rufayda's mobile field medical tent at the Battle of the Trench.",
+        "voice_line_type": "character_inspired_original",
+        "voice_language": "mn-MN",
+        "voice_tone": "warm_steadfast",
+        "audio_asset_id": "AUD_HC234_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Early Islamic historical chronicles (Ibn Sa'd)",
+        "source_url": "https://en.wikipedia.org/wiki/Rufayda_Al-Aslamia"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC234",
+          "ultimate_name_mn": "Хээрийн Эмнэлгийн Асар",
+          "rage_cost": 100,
+          "target_pattern": "two_lowest_hp_allies",
+          "target_selection_rule_mn": "HP хамгийн бага 2 амьд холбоотон.",
+          "max_targets": 2,
+          "base_damage_pct_per_target": 0,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0,
+          "final_primary_damage_pct": 0,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "heal",
+            "value": 20,
+            "unit": "percent_max_hp",
+            "scope": "two_lowest_hp_allies",
+            "duration": 0,
+            "duration_unit": "instant"
+          },
+          "cultural_historical_motif_mn": "Исламын түүхэн дэх анхны хээрийн зөөврийн эмнэлгийн асар байгуулсан сувилагч, эмч эмэгтэй.",
+          "ultimate_description_mn": "HP хамгийн бага 2 холбоотны амьны 20%-ийг шууд нөхөж сэргээнэ.",
+          "ultimate_animation_direction_mn": "Цөлийн цагаан асар ба анхилуун ургамлын гэрэл 2 шархадсан холбоотны дээгүүр бууна.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC235",
+      "roster_no": 235,
+      "name_mn": "Жан Жунзин",
+      "name_en": "Zhang Zhongjing",
+      "faction": {
+        "faction_id": "eastern_generals",
+        "name_mn": "Дорнын Жанжид"
+      },
+      "rarity": "B",
+      "design_rarity": "B",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Зүүн Хань улс (150–219)",
+        "civilization_tag": "Eastern Han Chinese",
+        "region_tag": "East Asia"
+      },
+      "combat_class": {
+        "primary_class_id": "healer_support",
+        "primary_class_name_mn": "Эмч / Домч / Дэмжигч",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_healer_chalice.png",
+        "class_badge_color_hex": "#279B78"
+      },
+      "stats": {
+        "hp": 2424,
+        "atk": 213,
+        "def": 255,
+        "spd": 118,
+        "utility_weight": 45,
+        "rarity_multiplier": 1,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Аварч чадаагүй цаг бусын үхэлд гашуудан, амьд үлдэгсдийн төлөө жор бичнэ!",
+        "original_quote_or_basis": "I grieve for the loss of the past and mourn the untimely deaths that could not be saved.",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "calm_wise",
+        "audio_asset_id": "AUD_HC235_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Zhang Zhongjing, Preface to Shang Han Za Bing Lun",
+        "source_url": "https://www.thieme-connect.com/products/ejournals/html/10.1055/s-0045-1811650?device=desktop&innerWidth=412&offsetWidth=396"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC235",
+          "ultimate_name_mn": "Шан Хань Лунь · Хүйтнийг Хөөх Тан",
+          "rage_cost": 100,
+          "target_pattern": "three_lowest_hp_allies",
+          "target_selection_rule_mn": "HP хамгийн бага 3 амьд холбоотон.",
+          "max_targets": 3,
+          "base_damage_pct_per_target": 0,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0,
+          "final_primary_damage_pct": 0,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "heal",
+            "value": 17,
+            "unit": "percent_max_hp",
+            "scope": "three_lowest_hp_allies",
+            "duration": 0,
+            "duration_unit": "instant"
+          },
+          "cultural_historical_motif_mn": "Хятадын анагаах ухааны гэгээнтэн, халдварт өвчний эсрэг «Шан Хань Лунь» сонгодог жорын зохиогч.",
+          "ultimate_description_mn": "HP хамгийн бага 3 холбоотны амьны 17%-ийг нөхөж, тамир тэнхээг сэргээнэ.",
+          "ultimate_animation_direction_mn": "Ургамлын тангийн дулаан алтан уур 3 холбоотныг бүрхэн эрч хүч сэргээнэ.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC236",
+      "roster_no": 236,
+      "name_mn": "Рашид ад-Дин Синан",
+      "name_en": "Rashid al-Din Sinan",
+      "faction": {
+        "faction_id": "desert_lions",
+        "name_mn": "Цөлийн Арслангууд"
+      },
+      "rarity": "SS",
+      "design_rarity": "SS",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Загалмайтны үе (1133–1193)",
+        "civilization_tag": "Syrian Nizari Ismaili",
+        "region_tag": "Levant / Middle East"
+      },
+      "combat_class": {
+        "primary_class_id": "assassin",
+        "primary_class_name_mn": "Ассасин / Туршуул",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_assassin_dagger.png",
+        "class_badge_color_hex": "#525967"
+      },
+      "stats": {
+        "hp": 2293,
+        "atk": 703,
+        "def": 187,
+        "spd": 164,
+        "utility_weight": 25,
+        "rarity_multiplier": 1.3,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Уулын оргилоос нэг л дохио өгөхөд аль ч хааны ордон хүрээлэгдэнэ!",
+        "original_quote_or_basis": "Character-inspired line reflecting Sinan's leadership of the Syrian Nizari fida'i from Masyaf fortress.",
+        "voice_line_type": "character_inspired_original",
+        "voice_language": "mn-MN",
+        "voice_tone": "cold_whisper",
+        "audio_asset_id": "AUD_HC236_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Medieval Levantine & Crusader chronicles (Masyaf)",
+        "source_url": "https://en.wikipedia.org/wiki/Rashid_ad-Din_Sinan"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC236",
+          "ultimate_name_mn": "Масьяфын Сүүдрийн Тунхаг",
+          "rage_cost": 100,
+          "target_pattern": "single_highest_atk",
+          "target_selection_rule_mn": "Хамгийн өндөр ATK-тэй нэг амьд дайсан; cover-оос үл хамаарна.",
+          "max_targets": 1,
+          "base_damage_pct_per_target": 240,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.9,
+          "final_primary_damage_pct": 216,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "rage_down",
+            "value": 30,
+            "unit": "rage_points",
+            "scope": "hit_enemy",
+            "duration": 0,
+            "duration_unit": "instant"
+          },
+          "cultural_historical_motif_mn": "Сирийн Масьяф цайзын «Уулын өвгөн» хэмээх алдарт удирдагч ба өндөр зэрэглэлийн байг чимээгүй саармагжуулах урлаг.",
+          "ultimate_description_mn": "Урд эгнээний cover-ийг алгасан дайсны хамгийн өндөр ATK-тэй байд (Стратегич/Их буу) үхлийн цохилт өгч, Rage-ийг нь 30 оноогоор бууруулна.",
+          "ultimate_animation_direction_mn": "Хар нөмрөгтэй сүүдэр дайсны арын эгнээнд гэнэт гарч ирэн мөнгөн чинжаалаар гялалзан цохино.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC237",
+      "roster_no": 237,
+      "name_mn": "Зин Кэ",
+      "name_en": "Jing Ke",
+      "faction": {
+        "faction_id": "eastern_generals",
+        "name_mn": "Дорнын Жанжид"
+      },
+      "rarity": "SS",
+      "design_rarity": "SS",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Байлдаант улсуудын үе (?–227 BC)",
+        "civilization_tag": "State of Yan (Warring States China)",
+        "region_tag": "East Asia"
+      },
+      "combat_class": {
+        "primary_class_id": "assassin",
+        "primary_class_name_mn": "Ассасин / Туршуул",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_assassin_dagger.png",
+        "class_badge_color_hex": "#525967"
+      },
+      "stats": {
+        "hp": 2270,
+        "atk": 703,
+        "def": 189,
+        "spd": 164,
+        "utility_weight": 25,
+        "rarity_multiplier": 1.3,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Салхи сэнгэнэж И мөрөн хүйт оргино, эр баатар нэгэнт мордвол эргэж ирэхгүй!",
+        "original_quote_or_basis": "The wind howls, and the waters of the River Yi are cold. When a hero sets out, he never returns! (風蕭蕭兮易水寒，壯士一去兮不復還)",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "tragic_resolve",
+        "audio_asset_id": "AUD_HC237_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Sima Qian, Shiji (Records of the Grand Historian), Vol. 86",
+        "source_url": "https://en.wikipedia.org/wiki/Jing_Ke"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC237",
+          "ultimate_name_mn": "Газрын Зураг Дэлгэгдэхэд Хутга Гялалзана",
+          "rage_cost": 100,
+          "target_pattern": "single_backline",
+          "target_selection_rule_mn": "Арын эгнээний нэг дайсан; урд эгнээний cover-ийг алгасна.",
+          "max_targets": 1,
+          "base_damage_pct_per_target": 240,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.95,
+          "final_primary_damage_pct": 228,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "mark",
+            "value": 12,
+            "unit": "percent_incoming_dmg",
+            "scope": "hit_enemy",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "«Тү цюн би сянь» (Газрын зураг дуусахад хортой хутга ил гарах) · Цинь Ши Хуандид ойртсон түүхэн аллага.",
+          "ultimate_description_mn": "Арын эгнээний нэг дайсанд (cover алгасна) хортой чинжаалаар асар хүчтэй цохилт өгч, 2 раунд +12% илүү хохирол авах тэмдэг (Mark) тавина.",
+          "ultimate_animation_direction_mn": "Хуйлаастай газрын зураг агаарт дэлгэгдэх агшинд нил ягаан хортой чинжаал сугаран гарч арын байг сүлбэнэ.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC238",
+      "roster_no": 238,
+      "name_mn": "Жуань Жү",
+      "name_en": "Zhuan Zhu",
+      "faction": {
+        "faction_id": "eastern_generals",
+        "name_mn": "Дорнын Жанжид"
+      },
+      "rarity": "S",
+      "design_rarity": "S",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Хавар Намрын үе (?–515 BC)",
+        "civilization_tag": "State of Wu (Ancient China)",
+        "region_tag": "East Asia"
+      },
+      "combat_class": {
+        "primary_class_id": "assassin",
+        "primary_class_name_mn": "Ассасин / Туршуул",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_assassin_dagger.png",
+        "class_badge_color_hex": "#525967"
+      },
+      "stats": {
+        "hp": 2082,
+        "atk": 638,
+        "def": 170,
+        "spd": 161,
+        "utility_weight": 25,
+        "rarity_multiplier": 1.18,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Загасны хэвлийд нуусан илд ганцхан агшинд хааны хувь заяаг шийднэ!",
+        "original_quote_or_basis": "Character-inspired line based on Sima Qian's Shiji biography of Zhuan Zhu's fish-belly dagger.",
+        "voice_line_type": "character_inspired_original",
+        "voice_language": "mn-MN",
+        "voice_tone": "cold_whisper",
+        "audio_asset_id": "AUD_HC238_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Sima Qian, Shiji (Biographies of Assassins)",
+        "source_url": "https://en.wikipedia.org/wiki/Zhuan_Zhu"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC238",
+          "ultimate_name_mn": "Юйчан · Загасны Хэвлий дэх Чинжаал",
+          "rage_cost": 100,
+          "target_pattern": "single_backline",
+          "target_selection_rule_mn": "Арын эгнээний нэг дайсан; урд эгнээний cover-ийг алгасна.",
+          "max_targets": 1,
+          "base_damage_pct_per_target": 240,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.9,
+          "final_primary_damage_pct": 216,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "def_down",
+            "value": 18,
+            "unit": "percent",
+            "scope": "hit_enemy",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "У улсын Ван Ляог хуяг нэвтлэгч «Юйчан» хутгаар хөнөөсөн эртний Хятадын сонгодог нууц ажиллагаа.",
+          "ultimate_description_mn": "Арын эгнээний нэг байг хуяг нэвтлэн цохиж, түүний DEF-ийг 2 раунд 18% бууруулна.",
+          "ultimate_animation_direction_mn": "Хөнгөн алхмаар ойртсон Жуань Жү гэнэт Юйчан чинжаалыг сугалан хөх гэрлээр хуягийг цоо хатгана.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC239",
+      "roster_no": 239,
+      "name_mn": "Марк Юний Брут",
+      "name_en": "Marcus Junius Brutus",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "S",
+      "design_rarity": "S",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Ромын Бүгд Найрамдах Улс (85–42 BC)",
+        "civilization_tag": "Roman Republic",
+        "region_tag": "Mediterranean / Rome"
+      },
+      "combat_class": {
+        "primary_class_id": "assassin",
+        "primary_class_name_mn": "Ассасин / Туршуул",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_assassin_dagger.png",
+        "class_badge_color_hex": "#525967"
+      },
+      "stats": {
+        "hp": 2124,
+        "atk": 632,
+        "def": 173,
+        "spd": 160,
+        "utility_weight": 25,
+        "rarity_multiplier": 1.18,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Бүгд найрамдах улсын эрх чөлөөний төлөө ганц ч дарангуйлагч үл үлдэнэ!",
+        "original_quote_or_basis": "Character-inspired line reflecting Brutus's republican motive on the Ides of March (44 BC).",
+        "voice_line_type": "character_inspired_original",
+        "voice_language": "mn-MN",
+        "voice_tone": "stoic_command",
+        "audio_asset_id": "AUD_HC239_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Plutarch, Life of Brutus / Roman Republican history",
+        "source_url": "https://roman-empire.net/people/marcus-junius-brutus-from-roman-republican-to-caesars-assassin"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC239",
+          "ultimate_name_mn": "Гуравдугаар Сарын Идийн Хутга",
+          "rage_cost": 100,
+          "target_pattern": "single_highest_atk",
+          "target_selection_rule_mn": "Хамгийн өндөр ATK-тэй нэг амьд дайсан; cover-оос үл хамаарна.",
+          "max_targets": 1,
+          "base_damage_pct_per_target": 240,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.8,
+          "final_primary_damage_pct": 192,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "stun",
+            "value": 1,
+            "unit": "target_action",
+            "scope": "hit_enemy",
+            "duration": 1,
+            "duration_unit": "target_action"
+          },
+          "cultural_historical_motif_mn": "МЭӨ 44 оны 3-р сарын 15-нд Сенатын танхимд үйлдсэн «Идийн өдөр» (Ides of March) ба Эйди Мар зоосны хос чинжаал.",
+          "ultimate_description_mn": "Дайсны хамгийн өндөр ATK-тэй байд гэнэтийн цохилт өгч (Stun modifier 0.80), байг 1 үйлдэл хөшөөнө (Stun).",
+          "ultimate_animation_direction_mn": "Ромын тога дэрвэн нээгдэж, хос мөнгөн чинжаал зэрэг гялалзан дайсны гол командлагчийг зогсооно.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC240",
+      "roster_no": 240,
+      "name_mn": "Не Жэн",
+      "name_en": "Nie Zheng",
+      "faction": {
+        "faction_id": "eastern_generals",
+        "name_mn": "Дорнын Жанжид"
+      },
+      "rarity": "B",
+      "design_rarity": "B",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Байлдаант улсуудын үе (?–397 BC)",
+        "civilization_tag": "State of Han (Warring States China)",
+        "region_tag": "East Asia"
+      },
+      "combat_class": {
+        "primary_class_id": "assassin",
+        "primary_class_name_mn": "Ассасин / Туршуул",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_assassin_dagger.png",
+        "class_badge_color_hex": "#525967"
+      },
+      "stats": {
+        "hp": 1764,
+        "atk": 536,
+        "def": 146,
+        "spd": 160,
+        "utility_weight": 25,
+        "rarity_multiplier": 1,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Эр хүн нэр төрөө бус, өгсөн амлалтаа амьнаасаа илүү үнэлнэ!",
+        "original_quote_or_basis": "Character-inspired line from Sima Qian's Shiji biography of Nie Zheng.",
+        "voice_line_type": "character_inspired_original",
+        "voice_language": "mn-MN",
+        "voice_tone": "fierce_warrior",
+        "audio_asset_id": "AUD_HC240_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Sima Qian, Shiji (Vol. 86)",
+        "source_url": "https://en.wikipedia.org/wiki/Nie_Zheng"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC240",
+          "ultimate_name_mn": "Цагаан Солонго Нар Сүлбэхүй",
+          "rage_cost": 100,
+          "target_pattern": "single_backline",
+          "target_selection_rule_mn": "Арын эгнээний нэг дайсан; урд эгнээний cover-ийг алгасна.",
+          "max_targets": 1,
+          "base_damage_pct_per_target": 240,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.9,
+          "final_primary_damage_pct": 216,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "atk_down",
+            "value": 12,
+            "unit": "percent",
+            "scope": "hit_enemy",
+            "duration": 1,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "Хань улсын тэргүүн сайд Ся Лэй рүү ганцаараа ордны хамгаалалтыг сэтлэн довтолсон зориг.",
+          "ultimate_description_mn": "Арын эгнээний нэг байд хурц сэлмээр довтолж, түүний ATK-ийг 1 раунд 12% бууруулна.",
+          "ultimate_animation_direction_mn": "Цагаан гэрлийн зурвас ордны баганыг тойрон харваж, арын дайсныг ононо.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC241",
+      "roster_no": 241,
+      "name_mn": "Юй Жан",
+      "name_en": "Yu Rang",
+      "faction": {
+        "faction_id": "eastern_generals",
+        "name_mn": "Дорнын Жанжид"
+      },
+      "rarity": "B",
+      "design_rarity": "B",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Байлдаант улсуудын үе (V зуун BC)",
+        "civilization_tag": "State of Jin (Ancient China)",
+        "region_tag": "East Asia"
+      },
+      "combat_class": {
+        "primary_class_id": "assassin",
+        "primary_class_name_mn": "Ассасин / Туршуул",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_assassin_dagger.png",
+        "class_badge_color_hex": "#525967"
+      },
+      "stats": {
+        "hp": 1782,
+        "atk": 530,
+        "def": 146,
+        "spd": 160,
+        "utility_weight": 25,
+        "rarity_multiplier": 1,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Эр хүн өөрийг нь таньж хүндэлсэн эзнийхээ төлөө үхдэг юм!",
+        "original_quote_or_basis": "A gentleman dies for one who truly knows him! (士為知己者死)",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "tragic_resolve",
+        "audio_asset_id": "AUD_HC241_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Sima Qian, Shiji (Biographies of Assassins, Vol. 86)",
+        "source_url": "https://en.wikipedia.org/wiki/Yu_Rang"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC241",
+          "ultimate_name_mn": "Гүүрэн Дорх Өшөөний Цохилт",
+          "rage_cost": 100,
+          "target_pattern": "random_2",
+          "target_selection_rule_mn": "Амьд дайснуудаас давхцахгүй санамсаргүй 2 бай.",
+          "max_targets": 2,
+          "base_damage_pct_per_target": 155,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.95,
+          "final_primary_damage_pct": 147.2,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "mark",
+            "value": 8,
+            "unit": "percent_incoming_dmg",
+            "scope": "hit_enemies",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "Эзнийхээ өшөөг авахын тулд зүсээ хувирган гүүрэн дор нуугдаж хүлээсэн тууштай үнэнч зан.",
+          "ultimate_description_mn": "Санамсаргүй 2 дайсанд гэнэтийн хутганы довтолгоо хийж, 2 раунд +8% хохирол авах тэмдэг тавина.",
+          "ultimate_animation_direction_mn": "Сүүдрээс гэнэт үсэрсэн Юй Жан хоёр дайсны дундуур зөрөн өнгөрч улаан тэмдэг үлдээнэ.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC242",
+      "roster_no": 242,
+      "name_mn": "Архимед",
+      "name_en": "Archimedes of Syracuse",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "S",
+      "design_rarity": "S",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Эртний ертөнц (287–212 BC)",
+        "civilization_tag": "Ancient Greek (Syracuse)",
+        "region_tag": "Sicily / Mediterranean"
+      },
+      "combat_class": {
+        "primary_class_id": "siege_artillery",
+        "primary_class_name_mn": "Их буу / Бүслэлтийн зэвсэг",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_siege_artillery_cannon.png",
+        "class_badge_color_hex": "#B94742"
+      },
+      "stats": {
+        "hp": 2428,
+        "atk": 638,
+        "def": 236,
+        "spd": 105,
+        "utility_weight": 35,
+        "rarity_multiplier": 1.18,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Надад тулах цэг өгөөч, би дэлхийг ч хөдөлгөе!",
+        "original_quote_or_basis": "Give me a place to stand on, and I will move the Earth.",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "calm_genius",
+        "audio_asset_id": "AUD_HC242_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Pappus of Alexandria, Synagoge",
+        "source_url": "https://mathshistory.st-andrews.ac.uk/Biographies/Archimedes/quotations/"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC242",
+          "ultimate_name_mn": "Сиракузын Төмөр Савар ба Чулуун Шидүүр",
+          "rage_cost": 100,
+          "target_pattern": "front_row",
+          "target_selection_rule_mn": "Дайсны урд эгнээний бүх амьд бай (дээд тал нь 3).",
+          "max_targets": 3,
+          "base_damage_pct_per_target": 115,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.8,
+          "final_primary_damage_pct": 92,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "stun",
+            "value": 1,
+            "unit": "target_action",
+            "scope": "hit_primary_only",
+            "duration": 1,
+            "duration_unit": "target_action"
+          },
+          "cultural_historical_motif_mn": "Сиракузын бүслэлтэд (МЭӨ 214–212) Ромын хөлөг онгоцыг өргөн хөмрүүлж байсан Архимедын савар ба хүнд катапульт.",
+          "ultimate_description_mn": "Урд эгнээний бүх дайсанд (дээд тал нь 3) аварга чулуун бөмбөг буулгаж (Stun modifier 0.80), төв байг 1 үйлдэл хөшөөнө.",
+          "ultimate_animation_direction_mn": "Хөшүүрэг ба дамартай аварга механик савар газар чичиргэн бууж, урд эгнээг чулуугаар бөмбөгдөнө.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC243",
+      "roster_no": 243,
+      "name_mn": "Урбан Их Буучин",
+      "name_en": "Orban",
+      "faction": {
+        "faction_id": "desert_lions",
+        "name_mn": "Цөлийн Арслангууд"
+      },
+      "rarity": "A",
+      "design_rarity": "A",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "XV зуун (?–1453)",
+        "civilization_tag": "Ottoman Siege Engineering",
+        "region_tag": "Anatolia / Balkans"
+      },
+      "combat_class": {
+        "primary_class_id": "siege_artillery",
+        "primary_class_name_mn": "Их буу / Бүслэлтийн зэвсэг",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_siege_artillery_cannon.png",
+        "class_badge_color_hex": "#B94742"
+      },
+      "stats": {
+        "hp": 2223,
+        "atk": 584,
+        "def": 212,
+        "spd": 103,
+        "utility_weight": 35,
+        "rarity_multiplier": 1.08,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Вавилоны хэрмийг ч нураах аварга хүрэл их бууг би цутгаж чадна!",
+        "original_quote_or_basis": "Historical paraphrase of Orban's claim to Sultan Mehmed II that his cannon could breach the walls of Babylon itself.",
+        "voice_line_type": "historical_tradition_quote",
+        "voice_language": "mn-MN",
+        "voice_tone": "booming_confident",
+        "audio_asset_id": "AUD_HC243_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Doukas, Historia Turco-Byzantina (1453)",
+        "source_url": "https://en.wikipedia.org/wiki/Orban"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC243",
+          "ultimate_name_mn": "Басилика · Хэрэм Нураагч Аварга Буу",
+          "rage_cost": 100,
+          "target_pattern": "column_pierce",
+          "target_selection_rule_mn": "Нэг баганын урд бай 160%, ижил баганын арын бай 80%.",
+          "max_targets": 2,
+          "base_damage_pct_per_target": 160,
+          "secondary_target_base_damage_pct": 80,
+          "damage_multiplier_for_secondary": 0.9,
+          "final_primary_damage_pct": 144,
+          "final_secondary_damage_pct": 72,
+          "secondary_effect": {
+            "type": "def_down",
+            "value": 16,
+            "unit": "percent",
+            "scope": "hit_enemies",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "1453 оны Константинополийн бүслэлтэд 500+ кг чулуун сум харвадаг байсан 8 метрийн «Басилика» хүрэл их буу.",
+          "ultimate_description_mn": "Нэг баганын урд ба арын дайсныг аварга их бууны сумаар нэвт цохиж, оногдсон дайснуудын DEF-ийг 2 раунд 16% бууруулна (Танк ангиллын эсрэг +25%).",
+          "ultimate_animation_direction_mn": "Аварга хүрэл их буу гал утаа цацлан буудахад улайссан чулуун сум нэг баганыг бүрэн цуу татна.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC244",
+      "roster_no": 244,
+      "name_mn": "Исмаил (Хүйхүй Шидүүрийн Дархан)",
+      "name_en": "Ismail of Hilla",
+      "faction": {
+        "faction_id": "steppe_lords",
+        "name_mn": "Тал Нутгийн Эзэд"
+      },
+      "rarity": "B",
+      "design_rarity": "B",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Юань гүрэн (XIII зуун)",
+        "civilization_tag": "Ilkhanate / Yuan Siege Corps",
+        "region_tag": "Central / East Asia"
+      },
+      "combat_class": {
+        "primary_class_id": "siege_artillery",
+        "primary_class_name_mn": "Их буу / Бүслэлтийн зэвсэг",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_siege_artillery_cannon.png",
+        "class_badge_color_hex": "#B94742"
+      },
+      "stats": {
+        "hp": 2100,
+        "atk": 536,
+        "def": 198,
+        "spd": 103,
+        "utility_weight": 35,
+        "rarity_multiplier": 1,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Эсрэг жингийн хүч буухад хамгийн зузаан цайз ч тоос болно!",
+        "original_quote_or_basis": "Character-inspired line reflecting Ismail's counterweight trebuchet (Huihui Pao) at the Siege of Xiangyang (1273).",
+        "voice_line_type": "character_inspired_original",
+        "voice_language": "mn-MN",
+        "voice_tone": "tactical_sharp",
+        "audio_asset_id": "AUD_HC244_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "History of Yuan (Yuanshi), Biography of Ismail",
+        "source_url": "https://en.wikipedia.org/wiki/Siege_of_Xiangyang"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC244",
+          "ultimate_name_mn": "Хүйхүй Пао · Эсрэг Жингийн Бөмбөгдөлт",
+          "rage_cost": 100,
+          "target_pattern": "back_row",
+          "target_selection_rule_mn": "Дайсны арын эгнээний бүх амьд бай (дээд тал нь 3); cover алгасна.",
+          "max_targets": 3,
+          "base_damage_pct_per_target": 110,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.9,
+          "final_primary_damage_pct": 99,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "def_down",
+            "value": 10,
+            "unit": "percent",
+            "scope": "hit_enemies",
+            "duration": 1,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "Хубилай хааны урилгаар Сяньяны бүслэлтэд (1273) ашигласан алсын тусгалт эсрэг жингийн шидүүр (Counterweight Trebuchet).",
+          "ultimate_description_mn": "Дайсны арын эгнээн дэх 3 хүртэлх байд алсаас хүнд чулуу буулгаж, DEF-ийг нь 1 раунд 10% бууруулна.",
+          "ultimate_animation_direction_mn": "Аварга модон шидүүрийн эсрэг жин доош бууж, гурван хүнд чулуу арын эгнээнд зэрэг дэлбэрнэ.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC245",
+      "roster_no": 245,
+      "name_mn": "Себастьен де Вобан",
+      "name_en": "Marquis of Vauban",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "B",
+      "design_rarity": "B",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "XVII зуун (1633–1707)",
+        "civilization_tag": "Kingdom of France",
+        "region_tag": "Europe"
+      },
+      "combat_class": {
+        "primary_class_id": "siege_artillery",
+        "primary_class_name_mn": "Их буу / Бүслэлтийн зэвсэг",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_siege_artillery_cannon.png",
+        "class_badge_color_hex": "#B94742"
+      },
+      "stats": {
+        "hp": 2142,
+        "atk": 520,
+        "def": 206,
+        "spd": 101,
+        "utility_weight": 35,
+        "rarity_multiplier": 1,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Илүү их дарь шатааж, бага цус урсга!",
+        "original_quote_or_basis": "Burn more powder and spill less blood. (More powder, less blood.)",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "calm_command",
+        "audio_asset_id": "AUD_HC245_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Vauban's siege maxims / Cambridge military history",
+        "source_url": "https://en.wikipedia.org/wiki/Menno_van_Coehoorn"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC245",
+          "ultimate_name_mn": "Зэрэгцээ Шуудууны Рикошет Гал",
+          "rage_cost": 100,
+          "target_pattern": "all_enemies",
+          "target_selection_rule_mn": "Дайсны бүх амьд 6 байрлал.",
+          "max_targets": 6,
+          "base_damage_pct_per_target": 60,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.9,
+          "final_primary_damage_pct": 54,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "def_down",
+            "value": 8,
+            "unit": "percent",
+            "scope": "hit_enemies",
+            "duration": 1,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "Вобаны шинжлэх ухаанч бүслэлтийн зэрэгцээ шуудуу ба хэрмийн дагуу ойлгон бууддаг «рикошет» их бууны тактик.",
+          "ultimate_description_mn": "Дайсны бүх 6 байрлалд рикошет их бууны гал нээж, бүх дайсны DEF-ийг 1 раунд 8% бууруулна.",
+          "ultimate_animation_direction_mn": "Зураглалын шугам агаарт гэрэлтэж, их бууны сумнууд хэрэм даган ойж бүх 6 байг ононо.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC246",
+      "roster_no": 246,
+      "name_mn": "Мо Цзы",
+      "name_en": "Mozi",
+      "faction": {
+        "faction_id": "eastern_generals",
+        "name_mn": "Дорнын Жанжид"
+      },
+      "rarity": "B",
+      "design_rarity": "B",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Байлдаант улсуудын үе (470–391 BC)",
+        "civilization_tag": "Mohist School (Ancient China)",
+        "region_tag": "East Asia"
+      },
+      "combat_class": {
+        "primary_class_id": "siege_artillery",
+        "primary_class_name_mn": "Их буу / Бүслэлтийн зэвсэг",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_siege_artillery_cannon.png",
+        "class_badge_color_hex": "#B94742"
+      },
+      "stats": {
+        "hp": 2163,
+        "atk": 510,
+        "def": 208,
+        "spd": 101,
+        "utility_weight": 35,
+        "rarity_multiplier": 1,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Түрэмгий дайныг зогсоох хамгийн сайн арга бол нэвтэршгүй хамгаалалт юм!",
+        "original_quote_or_basis": "Universal love is the Way of Heaven; Mozi denounced offensive warfare and built defensive siege engines.",
+        "voice_line_type": "historical_tradition_quote",
+        "voice_language": "mn-MN",
+        "voice_tone": "calm_wise",
+        "audio_asset_id": "AUD_HC246_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Mozi (Against Offensive Warfare / Defensive Chapters)",
+        "source_url": "https://en.wikipedia.org/wiki/Mozi"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC246",
+          "ultimate_name_mn": "Моист Хамгаалалтын Арбалет",
+          "rage_cost": 100,
+          "target_pattern": "front_row",
+          "target_selection_rule_mn": "Дайсны урд эгнээний бүх амьд бай (дээд тал нь 3).",
+          "max_targets": 3,
+          "base_damage_pct_per_target": 115,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.85,
+          "final_primary_damage_pct": 97.8,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "shield",
+            "value": 10,
+            "unit": "percent_max_hp",
+            "scope": "own_front_row",
+            "duration": 1,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "Мо Цзыгийн сургуулийн хэрэм хамгаалах механик том арбалет (Liannu) ба довтлогч шатыг нураах инженерчлэл.",
+          "ultimate_description_mn": "Урд эгнээний дайснуудад том механик арбалетаар харваж, өөрийн урд эгнээнд 10% max HP бамбай 1 раунд өгнө.",
+          "ultimate_animation_direction_mn": "Модон цамхаг босож, давхар нумт аварга арбалет урд эгнээг шүршээд холбоотнуудыг хамгаална.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC247",
+      "roster_no": 247,
+      "name_mn": "Насү но Ёичи",
+      "name_en": "Nasu no Yoichi",
+      "faction": {
+        "faction_id": "eastern_generals",
+        "name_mn": "Дорнын Жанжид"
+      },
+      "rarity": "S",
+      "design_rarity": "S",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Гэмпэйгийн дайн (1169–1232)",
+        "civilization_tag": "Japanese Samurai (Minamoto)",
+        "region_tag": "East Asia"
+      },
+      "combat_class": {
+        "primary_class_id": "archer",
+        "primary_class_name_mn": "Харваач / Алсын зайн",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_archer_bow.png",
+        "class_badge_color_hex": "#75A843"
+      },
+      "stats": {
+        "hp": 2428,
+        "atk": 565,
+        "def": 229,
+        "spd": 135,
+        "utility_weight": 30,
+        "rarity_multiplier": 1.18,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Хачиман бурхан минь, тэр дэвүүрийн яг гол хадаасыг онохыг соёрх!",
+        "original_quote_or_basis": "Hail Hachiman, Great Bodhisattva... grant that I may strike the very center of that fan.",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "focused_calm",
+        "audio_asset_id": "AUD_HC247_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "The Tale of the Heike (Battle of Yashima, 1185)",
+        "source_url": "https://japaniche.org/places/nasu-yuzen-shrine"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC247",
+          "ultimate_name_mn": "Яшимагийн Ганц Сум · Дэвүүр Хагалагч",
+          "rage_cost": 100,
+          "target_pattern": "single_highest_atk",
+          "target_selection_rule_mn": "Хамгийн өндөр ATK-тэй нэг амьд дайсан; cover-оос үл хамаарна.",
+          "max_targets": 1,
+          "base_damage_pct_per_target": 240,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.95,
+          "final_primary_damage_pct": 228,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "mark",
+            "value": 12,
+            "unit": "percent_incoming_dmg",
+            "scope": "hit_enemy",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "1185 оны Яшимагийн тулаанд далайн давалгаанд ганхах завь дээрх дэвүүрийн гол хадаасыг ганц сумаар оносон домогт мэргэн харваа.",
+          "ultimate_description_mn": "Хамгийн өндөр ATK-тэй дайсанд (cover алгасна) яг онох ганц сумаар өндөр хохирол өгч, 2 раунд +12% Mark тавина.",
+          "ultimate_animation_direction_mn": "Далайн давалгаа намжих агшинд Ёичи урт юми нумаа татан харвахад алтан сум дэвүүр мэт байг яг голд нь сүлбэнэ.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC248",
+      "roster_no": 248,
+      "name_mn": "Сурена",
+      "name_en": "Surena",
+      "faction": {
+        "faction_id": "desert_lions",
+        "name_mn": "Цөлийн Арслангууд"
+      },
+      "rarity": "S",
+      "design_rarity": "S",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Парфийн эзэнт гүрэн (84–53 BC)",
+        "civilization_tag": "Parthian Empire",
+        "region_tag": "Persia / Mesopotamia"
+      },
+      "combat_class": {
+        "primary_class_id": "archer",
+        "primary_class_name_mn": "Харваач / Алсын зайн",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_archer_bow.png",
+        "class_badge_color_hex": "#75A843"
+      },
+      "stats": {
+        "hp": 2428,
+        "atk": 559,
+        "def": 229,
+        "spd": 137,
+        "utility_weight": 30,
+        "rarity_multiplier": 1.18,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Тэмээн жингийн сум шавхагдахгүй · ухарсан ч бидний нум ялна!",
+        "original_quote_or_basis": "Character-inspired line reflecting Surena's camel-supplied arrow logistics and Parthian shot at Carrhae (53 BC).",
+        "voice_line_type": "character_inspired_original",
+        "voice_language": "mn-MN",
+        "voice_tone": "tactical_sharp",
+        "audio_asset_id": "AUD_HC248_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Plutarch, Life of Crassus (Battle of Carrhae)",
+        "source_url": "https://en.wikipedia.org/wiki/Surena"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC248",
+          "ultimate_name_mn": "Каррын Парф Харвааны Бороо",
+          "rage_cost": 100,
+          "target_pattern": "random_4",
+          "target_selection_rule_mn": "Амьд дайснуудаас давхцахгүй санамсаргүй 4 бай.",
+          "max_targets": 4,
+          "base_damage_pct_per_target": 85,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.9,
+          "final_primary_damage_pct": 76.5,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "slow",
+            "value": 12,
+            "unit": "percent",
+            "scope": "hit_enemies",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "МЭӨ 53 оны Каррын тулаанд 1000 тэмээгээр сум зөөж, эргэж харвах «Парф харваа»-гаар Ромын легионуудыг бут цохисон гайхамшиг.",
+          "ultimate_description_mn": "Санамсаргүй 4 дайсанд зогсолтгүй сумны бороо буулгаж, оногдсон дайснуудын хурдыг 2 раунд 12% сааруулна.",
+          "ultimate_animation_direction_mn": "Парфийн морьт харваачид элсэн шуурга босгон эргэж харвахад тэнгэрээс хүрэл зэвтэй сумнууд асгарна.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC249",
+      "roster_no": 249,
+      "name_mn": "Ли Гуан (Нисдэг Жанжин)",
+      "name_en": "Li Guang",
+      "faction": {
+        "faction_id": "eastern_generals",
+        "name_mn": "Дорнын Жанжид"
+      },
+      "rarity": "B",
+      "design_rarity": "B",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Баруун Хань улс (?–119 BC)",
+        "civilization_tag": "Western Han Chinese",
+        "region_tag": "East Asia"
+      },
+      "combat_class": {
+        "primary_class_id": "archer",
+        "primary_class_name_mn": "Харваач / Алсын зайн",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_archer_bow.png",
+        "class_badge_color_hex": "#75A843"
+      },
+      "stats": {
+        "hp": 2079,
+        "atk": 474,
+        "def": 194,
+        "spd": 133,
+        "utility_weight": 30,
+        "rarity_multiplier": 1,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Дайсныг ойртуулж байгаад ганц сумаар чулууг ч нэвтэлнэ!",
+        "original_quote_or_basis": "Character-inspired line based on Sima Qian's Shiji account of Li Guang shooting an arrow deep into a tiger-shaped boulder.",
+        "voice_line_type": "character_inspired_original",
+        "voice_language": "mn-MN",
+        "voice_tone": "fierce_warrior",
+        "audio_asset_id": "AUD_HC249_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Sima Qian, Shiji (Biography of General Li Guang)",
+        "source_url": "https://en.wikipedia.org/wiki/Li_Guang"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC249",
+          "ultimate_name_mn": "Чулуун Бар Нэвтлэх Харваа",
+          "rage_cost": 100,
+          "target_pattern": "column_pierce",
+          "target_selection_rule_mn": "Нэг баганын урд бай 160%, ижил баганын арын бай 80%.",
+          "max_targets": 2,
+          "base_damage_pct_per_target": 160,
+          "secondary_target_base_damage_pct": 80,
+          "damage_multiplier_for_secondary": 0.88,
+          "final_primary_damage_pct": 140.8,
+          "final_secondary_damage_pct": 70.4,
+          "secondary_effect": {
+            "type": "atk_up",
+            "value": 8,
+            "unit": "percent",
+            "scope": "self",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "Шөнийн харанхуйд бар хэмээн андуурсан хад руу харвахад сум нь өдөө хүртэл шигдсэн домогт хүчтэй харваа.",
+          "ultimate_description_mn": "Нэг баганын урд болон арын дайсныг нэвт харваж, өөрийн ATK-ийг 2 раунд +8% нэмэгдүүлнэ.",
+          "ultimate_animation_direction_mn": "Ли Гуан хөвчөө тултал татан харвахад цахилгаан шиг сум урд бамбайг цоолон арын байг ононо.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC250",
+      "roster_no": 250,
+      "name_mn": "Есүнгэ Мэргэн",
+      "name_en": "Yesungge",
+      "faction": {
+        "faction_id": "steppe_lords",
+        "name_mn": "Тал Нутгийн Эзэд"
+      },
+      "rarity": "B",
+      "design_rarity": "B",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Их Монгол Улс (XIII зуун)",
+        "civilization_tag": "Mongolic steppe",
+        "region_tag": "Central Asia"
+      },
+      "combat_class": {
+        "primary_class_id": "archer",
+        "primary_class_name_mn": "Харваач / Алсын зайн",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_archer_bow.png",
+        "class_badge_color_hex": "#75A843"
+      },
+      "stats": {
+        "hp": 2079,
+        "atk": 478,
+        "def": 194,
+        "spd": 133,
+        "utility_weight": 30,
+        "rarity_multiplier": 1,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Гурван зуун гучин таван алдын цаанаас ч бай минь үл мултарна!",
+        "original_quote_or_basis": "Historically attested on the 1225 Stele of Genghis Khan: Yesüngge shot an arrow 335 alds (~536 meters).",
+        "voice_line_type": "historical_tradition_quote",
+        "voice_language": "mn-MN",
+        "voice_tone": "heroic_resolve",
+        "audio_asset_id": "AUD_HC250_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Stone of Chinggis (Чингисийн чулууны бичиг, 1225)",
+        "source_url": "https://en.wikipedia.org/wiki/Stele_of_Genghis_Khan"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC250",
+          "ultimate_name_mn": "Гурван Зуун Гучин Таван Алдын Харваа",
+          "rage_cost": 100,
+          "target_pattern": "single_backline",
+          "target_selection_rule_mn": "Арын эгнээний нэг дайсан; урд эгнээний cover-ийг алгасна.",
+          "max_targets": 1,
+          "base_damage_pct_per_target": 240,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.95,
+          "final_primary_damage_pct": 228,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "mark",
+            "value": 8,
+            "unit": "percent_incoming_dmg",
+            "scope": "hit_enemy",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "1225 оны Чингисийн чулууны бичигт мөнхөрсөн, Хасарын хүү Есүнгэ мэргэний 335 алд (~536 м) алсын харвааны түүхэн дээд амжилт.",
+          "ultimate_description_mn": "Арын эгнээний нэг дайсанд хэт алсын зайнаас хүчтэй сум харваж, 2 раунд +8% Mark тавина.",
+          "ultimate_animation_direction_mn": "Тэнгэрийн хаяанаас шүгэлдэн буусан монгол сум арын эгнээний байг яг голд нь ононо.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC251",
+      "roster_no": 251,
+      "name_mn": "Елүй Чуцай",
+      "name_en": "Yelu Chucai",
+      "faction": {
+        "faction_id": "steppe_lords",
+        "name_mn": "Тал Нутгийн Эзэд"
+      },
+      "rarity": "B",
+      "design_rarity": "B",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Их Монгол Улс (1190–1244)",
+        "civilization_tag": "Khitan / Mongol Empire",
+        "region_tag": "Central / East Asia"
+      },
+      "combat_class": {
+        "primary_class_id": "strategist",
+        "primary_class_name_mn": "Стратегич / Тактикч",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_strategist_scroll.png",
+        "class_badge_color_hex": "#875DB7"
+      },
+      "stats": {
+        "hp": 2121,
+        "atk": 213,
+        "def": 202,
+        "spd": 119,
+        "utility_weight": 55,
+        "rarity_multiplier": 1,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Эзэнт гүрнийг морин дэл дээрээс байгуулж болох ч морин дэл дээрээс засаглаж болохгүй!",
+        "original_quote_or_basis": "Although the empire was conquered on horseback, it cannot be ruled on horseback.",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "calm_wise",
+        "audio_asset_id": "AUD_HC251_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Yuanshi / Biography of Yelü Chucai",
+        "source_url": "https://en.wikipedia.org/wiki/Yel%C3%BC_Chucai"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC251",
+          "ultimate_name_mn": "Их Төрийн Тэнцвэрт Бодлого",
+          "rage_cost": 100,
+          "target_pattern": "all_allies",
+          "target_selection_rule_mn": "Өөрийн багийн бүх амьд холбоотон.",
+          "max_targets": 6,
+          "base_damage_pct_per_target": 0,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0,
+          "final_primary_damage_pct": 0,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "rage_restore",
+            "value": 15,
+            "unit": "rage_points",
+            "scope": "all_allies",
+            "duration": 0,
+            "duration_unit": "instant"
+          },
+          "cultural_historical_motif_mn": "Чингис ба Өгэдэй хааны их зөвлөх, татвар, бичиг хэрэг ба одон орны шинэтгэлээр эзэнт гүрнийг тогтворжуулсан төрийн зүтгэлтэн.",
+          "ultimate_description_mn": "Хохирол учруулахгүй; өөрийн бүх амьд холбоотны Rage-ийг +15 оноогоор нөхөж, багийн Ultimate эргэлтийг хурдасгана.",
+          "ultimate_animation_direction_mn": "Урт сахалт Елүй Чуцай одон орны хүрд эргүүлэхэд бүх холбоотны Rage хураагуур алтан гэрлээр дүүрнэ.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC252",
+      "roster_no": 252,
+      "name_mn": "Квинт Фабий Максим",
+      "name_en": "Quintus Fabius Maximus",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "B",
+      "design_rarity": "B",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Хоёрдугаар Пунийн дайн (280–203 BC)",
+        "civilization_tag": "Roman Republic",
+        "region_tag": "Italy / Mediterranean"
+      },
+      "combat_class": {
+        "primary_class_id": "strategist",
+        "primary_class_name_mn": "Стратегич / Тактикч",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_strategist_scroll.png",
+        "class_badge_color_hex": "#875DB7"
+      },
+      "stats": {
+        "hp": 2163,
+        "atk": 211,
+        "def": 208,
+        "spd": 115,
+        "utility_weight": 55,
+        "rarity_multiplier": 1,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Эх орны аюулгүй байдлын төлөө болгоомжлох нь ичгүүр биш, харин мэргэн ухаан мөн!",
+        "original_quote_or_basis": "It is no shame for a man to stand fearful and jealous of the welfare and safety of his country.",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "stoic_command",
+        "audio_asset_id": "AUD_HC252_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Plutarch, Life of Fabius Maximus",
+        "source_url": "https://www.amblesideonline.org/plutarch-fabius"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC252",
+          "ultimate_name_mn": "Фабийн Саатуулах Тактик",
+          "rage_cost": 100,
+          "target_pattern": "all_enemies",
+          "target_selection_rule_mn": "Дайсны бүх амьд 6 байрлал.",
+          "max_targets": 6,
+          "base_damage_pct_per_target": 60,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.9,
+          "final_primary_damage_pct": 54,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "slow",
+            "value": 12,
+            "unit": "percent",
+            "scope": "hit_enemies",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "Ганнибалын эсрэг шууд тулаанаас зайлсхийж, хангамжийг нь таслан цуцаасан «Фабийн стратеги» (Cunctator).",
+          "ultimate_description_mn": "Бүх 6 дайсанд бага хэмжээний хохирол учруулж, бүх дайсны SPD-ийг 2 раунд 12% бууруулна.",
+          "ultimate_animation_direction_mn": "Уулын хяр дээрээс манан бууж, дайсны бүх 6 байрлалын хөдөлгөөнийг элсэн цаг шиг удаашруулна.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC253",
+      "roster_no": 253,
+      "name_mn": "Низам аль-Мульк",
+      "name_en": "Nizam al-Mulk",
+      "faction": {
+        "faction_id": "desert_lions",
+        "name_mn": "Цөлийн Арслангууд"
+      },
+      "rarity": "B",
+      "design_rarity": "B",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Сельжукийн эзэнт гүрэн (1018–1092)",
+        "civilization_tag": "Seljuk Persian",
+        "region_tag": "Persia / Middle East"
+      },
+      "combat_class": {
+        "primary_class_id": "strategist",
+        "primary_class_name_mn": "Стратегич / Тактикч",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_strategist_scroll.png",
+        "class_badge_color_hex": "#875DB7"
+      },
+      "stats": {
+        "hp": 2121,
+        "atk": 213,
+        "def": 202,
+        "spd": 119,
+        "utility_weight": 55,
+        "rarity_multiplier": 1,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Ертөнц итгэлгүйгээр оршиж чадах ч шударга ёсгүйгээр оршиж чадахгүй!",
+        "original_quote_or_basis": "The world can endure with unbelief, but it cannot endure with injustice.",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "calm_wise",
+        "audio_asset_id": "AUD_HC253_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Nizam al-Mulk, Siyasatnama (The Book of Government)",
+        "source_url": "https://en.wikipedia.org/wiki/Siyasatnama"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC253",
+          "ultimate_name_mn": "Сиясатнаме · Төрийн Дэг Журам",
+          "rage_cost": 100,
+          "target_pattern": "all_allies",
+          "target_selection_rule_mn": "Өөрийн багийн бүх амьд холбоотон.",
+          "max_targets": 6,
+          "base_damage_pct_per_target": 0,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.88,
+          "final_primary_damage_pct": 0,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "atk_up",
+            "value": 9,
+            "unit": "percent",
+            "scope": "all_allies",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "Сельжукийн их шадар сайд, Низамийя медресегийн үндэслэгч ба «Сиясатнаме» төрийн ухааны судар.",
+          "ultimate_description_mn": "Хохирол учруулахгүй; өөрийн бүх 6 холбоотны ATK-ийг 2 раунд +9% нэмэгдүүлнэ.",
+          "ultimate_animation_direction_mn": "Перс хээтэй номин цэнхэр судар нээгдэж, бүх холбоотны зэвсэгт алтан гэрэл шингэнэ.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC254",
+      "roster_no": 254,
+      "name_mn": "Сүн Бинь",
+      "name_en": "Sun Bin",
+      "faction": {
+        "faction_id": "eastern_generals",
+        "name_mn": "Дорнын Жанжид"
+      },
+      "rarity": "B",
+      "design_rarity": "B",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Байлдаант улсуудын үе (IV зуун BC)",
+        "civilization_tag": "State of Qi (Warring States China)",
+        "region_tag": "East Asia"
+      },
+      "combat_class": {
+        "primary_class_id": "strategist",
+        "primary_class_name_mn": "Стратегич / Тактикч",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_strategist_scroll.png",
+        "class_badge_color_hex": "#875DB7"
+      },
+      "stats": {
+        "hp": 2058,
+        "atk": 220,
+        "def": 198,
+        "spd": 121,
+        "utility_weight": 55,
+        "rarity_multiplier": 1,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Вэй улсыг бүсэлж Жао улсыг авар · дайсны сул цэгт цохилт өг!",
+        "original_quote_or_basis": "Besiege Wei to rescue Zhao (圍魏救趙) · avoid the enemy's strength and strike their weakness.",
+        "voice_line_type": "historical_tradition_quote",
+        "voice_language": "mn-MN",
+        "voice_tone": "tactical_sharp",
+        "audio_asset_id": "AUD_HC254_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Sima Qian, Shiji / Battle of Guiling (353 BC)",
+        "source_url": "https://en.wikipedia.org/wiki/Battle_of_Guiling"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC254",
+          "ultimate_name_mn": "Вэйг Бүсэлж Жаог Аврах Заль",
+          "rage_cost": 100,
+          "target_pattern": "back_row",
+          "target_selection_rule_mn": "Дайсны арын эгнээний бүх амьд бай (дээд тал нь 3); cover алгасна.",
+          "max_targets": 3,
+          "base_damage_pct_per_target": 110,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.9,
+          "final_primary_damage_pct": 99,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "atk_down",
+            "value": 12,
+            "unit": "percent",
+            "scope": "hit_enemies",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "Гуйлиний тулаанд (МЭӨ 353) дайсны хүчирхэг урд армийг тойрч нийслэл рүү нь довтолсон 36 заль мэхийн 2-р стратеги.",
+          "ultimate_description_mn": "Дайсны арын эгнээнд тактикийн отолт хийж, оногдсон дайснуудын ATK-ийг 2 раунд 12% бууруулна.",
+          "ultimate_animation_direction_mn": "Хулсан дэвтэр дэлгэгдэж, Ци улсын туг арын эгнээнд гэнэт мандан дайсны довтолгоог сарниулна.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC255",
+      "roster_no": 255,
+      "name_mn": "Кусуноки Масашигэ",
+      "name_en": "Kusunoki Masashige",
+      "faction": {
+        "faction_id": "eastern_generals",
+        "name_mn": "Дорнын Жанжид"
+      },
+      "rarity": "SS",
+      "design_rarity": "SS",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Намбокучо үе (1294–1336)",
+        "civilization_tag": "Japanese Samurai",
+        "region_tag": "East Asia"
+      },
+      "combat_class": {
+        "primary_class_id": "swordsman",
+        "primary_class_name_mn": "Илдчин / Дайчин",
+        "preferred_row": "front",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_swordsman_blades.png",
+        "class_badge_color_hex": "#C74343"
+      },
+      "stats": {
+        "hp": 3182,
+        "atk": 696,
+        "def": 328,
+        "spd": 117,
+        "utility_weight": 20,
+        "rarity_multiplier": 1.3,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Долоон удаа дахин төрсөн ч эх орныхоо төлөө илдээ өргөнө!",
+        "original_quote_or_basis": "Seven lives to serve the nation! (七生報国 · Shichishō Hōkoku)",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "heroic_resolve",
+        "audio_asset_id": "AUD_HC255_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Taiheiki Chronicle / Minatogawa Shrine",
+        "source_url": "https://hyogo-en.mytabi.net/minatogawa-shrine.php"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC255",
+          "ultimate_name_mn": "Минатогавагийн Долоон Амьны Илд",
+          "rage_cost": 100,
+          "target_pattern": "front_row",
+          "target_selection_rule_mn": "Дайсны урд эгнээний бүх амьд бай (дээд тал нь 3).",
+          "max_targets": 3,
+          "base_damage_pct_per_target": 115,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.88,
+          "final_primary_damage_pct": 101.2,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "atk_up",
+            "value": 14,
+            "unit": "percent",
+            "scope": "own_front_row",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "Усан дахь хризантем (Кикусуй) сүлд, Чихая цайзын хамгаалалт болон Минатогавагийн тулааны үнэнч самурайн үлгэр жишээ.",
+          "ultimate_description_mn": "Урд эгнээний бүх дайсанд хүчтэй тачи илдний долгион буулгаж, өөрийн урд эгнээний ATK-ийг 2 раунд +14% нэмэгдүүлнэ.",
+          "ultimate_animation_direction_mn": "Алтан хризантем цэцгийн дэлбээ салхинд хийсэж, Масашигэгийн илд урд эгнээг хөндлөн зүснэ.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC256",
+      "roster_no": 256,
+      "name_mn": "Арминий",
+      "name_en": "Arminius",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "SS",
+      "design_rarity": "SS",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Ромын эзэнт гүрний үе (18 BC–21 AD)",
+        "civilization_tag": "Germanic (Cherusci)",
+        "region_tag": "Central Europe"
+      },
+      "combat_class": {
+        "primary_class_id": "swordsman",
+        "primary_class_name_mn": "Илдчин / Дайчин",
+        "preferred_row": "front",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_swordsman_blades.png",
+        "class_badge_color_hex": "#C74343"
+      },
+      "stats": {
+        "hp": 3151,
+        "atk": 703,
+        "def": 318,
+        "spd": 122,
+        "utility_weight": 20,
+        "rarity_multiplier": 1.3,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Тевтбургийн ойд Ромын гурван легион ч эрх чөлөөний сэлмийг зогсоохгүй!",
+        "original_quote_or_basis": "Character-inspired battle cry reflecting Arminius's ambush of three Roman legions at Teutoburg Forest (9 AD).",
+        "voice_line_type": "character_inspired_original",
+        "voice_language": "mn-MN",
+        "voice_tone": "fierce_warrior",
+        "audio_asset_id": "AUD_HC256_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Tacitus, Annals / Cassius Dio (Battle of Teutoburg Forest)",
+        "source_url": "https://en.wikipedia.org/wiki/Arminius"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC256",
+          "ultimate_name_mn": "Тевтбургийн Ойн Шуурга",
+          "rage_cost": 100,
+          "target_pattern": "two_front_columns",
+          "target_selection_rule_mn": "Урд эгнээний 2 өөр баганын амьд дайсан.",
+          "max_targets": 2,
+          "base_damage_pct_per_target": 155,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.9,
+          "final_primary_damage_pct": 139.5,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "def_down",
+            "value": 16,
+            "unit": "percent",
+            "scope": "hit_enemies",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "МЭ 9 онд бороотой харанхуй Тевтбургийн ойд Херуск овгийн дайчдаар Ромын XVII, XVIII, XIX легионуудыг бут цохисон гавьяа.",
+          "ultimate_description_mn": "Урд эгнээний 2 өөр баганын дайсанд ой модны гэнэтийн сэлэмний цохилт буулгаж, DEF-ийг нь 2 раунд 16% бууруулна.",
+          "ultimate_animation_direction_mn": "Аянга бороо цахилах ойн дундаас Арминий сэлмээ далайн үсэрч, хоёр баганын эгнээг эвдэнэ.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC257",
+      "roster_no": 257,
+      "name_mn": "Антара ибн Шаддад",
+      "name_en": "Antarah ibn Shaddad",
+      "faction": {
+        "faction_id": "desert_lions",
+        "name_mn": "Цөлийн Арслангууд"
+      },
+      "rarity": "S",
+      "design_rarity": "S",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Исламын өмнөх Араб (525–608)",
+        "civilization_tag": "Pre-Islamic Arabian (Banu Abs)",
+        "region_tag": "Arabian Peninsula"
+      },
+      "combat_class": {
+        "primary_class_id": "swordsman",
+        "primary_class_name_mn": "Илдчин / Дайчин",
+        "preferred_row": "front",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_swordsman_blades.png",
+        "class_badge_color_hex": "#C74343"
+      },
+      "stats": {
+        "hp": 2832,
+        "atk": 638,
+        "def": 289,
+        "spd": 121,
+        "utility_weight": 20,
+        "rarity_multiplier": 1.18,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Дайчид намайг дуудахад зүрхний шарх минь эдгэрч, хар хүлгээрээ дайсныг сэтэлнэ!",
+        "original_quote_or_basis": "My soul was healed by the cry of the warriors saying: Well done, Antara, charge again!",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "heroic_resolve",
+        "audio_asset_id": "AUD_HC257_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Mu'allaqa (Ode) of Antarah ibn Shaddad",
+        "source_url": "https://en.wikipedia.org/wiki/Antarah_ibn_Shaddad"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC257",
+          "ultimate_name_mn": "Муаллакат · Хар Арслангийн Илд",
+          "rage_cost": 100,
+          "target_pattern": "single_front",
+          "target_selection_rule_mn": "Сонгосон баганын урд дайсан; байхгүй бол ижил баганын арын дайсан.",
+          "max_targets": 1,
+          "base_damage_pct_per_target": 240,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.88,
+          "final_primary_damage_pct": 211.2,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "atk_up",
+            "value": 12,
+            "unit": "percent",
+            "scope": "self",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "Арабын сонгодог «Муаллакат» найраглалын эзэн, эрх чөлөөгөө илдээрээ олсон Бану Абс овгийн баатар-яруу найрагч.",
+          "ultimate_description_mn": "Урд эгнээний нэг дайсанд сэлэмний хүчтэй дуэль цохилт өгч, өөрийн ATK-ийг 2 раунд +12% нэмэгдүүлнэ.",
+          "ultimate_animation_direction_mn": "Элсэн шуурга босож, Антара шүлгийн мөр уншин алтан-хар гэрэлтэй сэлмээр ганц дайсныг цавчина.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC258",
+      "roster_no": 258,
+      "name_mn": "Флавий Аэций",
+      "name_en": "Flavius Aetius",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "SS",
+      "design_rarity": "SS",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Хожуу Ромын эзэнт гүрэн (391–454)",
+        "civilization_tag": "Western Roman Empire",
+        "region_tag": "Europe / Gaul"
+      },
+      "combat_class": {
+        "primary_class_id": "guardian",
+        "primary_class_name_mn": "Танк / Хамгаалагч",
+        "preferred_row": "front",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_guardian_shield.png",
+        "class_badge_color_hex": "#2F75B5"
+      },
+      "stats": {
+        "hp": 4056,
+        "atk": 353,
+        "def": 608,
+        "spd": 104,
+        "utility_weight": 15,
+        "rarity_multiplier": 1.3,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Ромын сүүлчийн бамбай энд зогсож байгаа цагт Галлийн тал үл унана!",
+        "original_quote_or_basis": "Character-inspired line reflecting Aetius's title 'Last of the Romans' and defense at the Catalaunian Plains (451 AD).",
+        "voice_line_type": "character_inspired_original",
+        "voice_language": "mn-MN",
+        "voice_tone": "stoic_command",
+        "audio_asset_id": "AUD_HC258_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Jordanes, Getica / Late Roman chronicles",
+        "source_url": "https://en.wikipedia.org/wiki/Flavius_Aetius"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC258",
+          "ultimate_name_mn": "Каталауны Талын Сүүлчийн Бамбай",
+          "rage_cost": 100,
+          "target_pattern": "front_allies",
+          "target_selection_rule_mn": "Өөрийн урд эгнээний бүх амьд холбоотон.",
+          "max_targets": 3,
+          "base_damage_pct_per_target": 0,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.85,
+          "final_primary_damage_pct": 0,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "shield",
+            "value": 22,
+            "unit": "percent_max_hp",
+            "scope": "front_allies",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "451 оны Каталауны талын тулаанд Ром болон холбоотон аймгуудыг нэгтгэн Аттилагийн довтолгоог тогтоосон «Сүүлчийн Ром хүн».",
+          "ultimate_description_mn": "Хохирол учруулахгүй; өөрийн урд эгнээний бүх холбоотонд дээд HP-ийн 22%-тай тэнцэх хүнд бамбай 2 раунд өгнө.",
+          "ultimate_animation_direction_mn": "Ромын бүргэд сүлд гэрэлтэж, урд эгнээний бүх баатруудыг алтан гантиг бамбай хүрээлэн хамгаална.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC259",
+      "roster_no": 259,
+      "name_mn": "Султан Кутуз",
+      "name_en": "Saif ad-Din Qutuz",
+      "faction": {
+        "faction_id": "desert_lions",
+        "name_mn": "Цөлийн Арслангууд"
+      },
+      "rarity": "S",
+      "design_rarity": "S",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Мамлюкийн султант улс (?–1260)",
+        "civilization_tag": "Mamluk Sultanate of Egypt",
+        "region_tag": "Egypt / Levant"
+      },
+      "combat_class": {
+        "primary_class_id": "guardian",
+        "primary_class_name_mn": "Танк / Хамгаалагч",
+        "preferred_row": "front",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_guardian_shield.png",
+        "class_badge_color_hex": "#2F75B5"
+      },
+      "stats": {
+        "hp": 3646,
+        "atk": 330,
+        "def": 547,
+        "spd": 104,
+        "utility_weight": 15,
+        "rarity_multiplier": 1.18,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Ва Ислама! Нэг ч алхам ухрахгүй, Айн Жалутад бид зогсооно!",
+        "original_quote_or_basis": "Wa Islamah! (O Islam! · attested battle cry of Sultan Qutuz at the Battle of Ain Jalut, 1260).",
+        "voice_line_type": "historical_tradition_quote",
+        "voice_language": "mn-MN",
+        "voice_tone": "commanding_battle_cry",
+        "audio_asset_id": "AUD_HC259_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Mamluk chronicles of the Battle of Ain Jalut (1260)",
+        "source_url": "https://en.wikipedia.org/wiki/Qutuz"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC259",
+          "ultimate_name_mn": "Айн Жалутын Төмөр Хаалт",
+          "rage_cost": 100,
+          "target_pattern": "front_row",
+          "target_selection_rule_mn": "Дайсны урд эгнээний бүх амьд бай (дээд тал нь 3).",
+          "max_targets": 3,
+          "base_damage_pct_per_target": 115,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.85,
+          "final_primary_damage_pct": 97.8,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "shield",
+            "value": 16,
+            "unit": "percent_max_hp",
+            "scope": "self",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "1260 оны Айн Жалутын тулаанд дуулгаа газарт шидэн «Ва Ислама!» хэмээн уухайлж, цэргүүдээ эгнээнд нь буцаан босгосон эрэлхэг хамгаалалт.",
+          "ultimate_description_mn": "Урд эгнээний дайснуудад сөрөг цохилт буулгаж, өөртөө дээд HP-ийн 16%-тай тэнцэх бамбай 2 раунд үүсгэнэ.",
+          "ultimate_animation_direction_mn": "Кутуз сэлмээ тэнгэрт өргөн уухайлахад элсэн алтан бамбай урд шугамыг бүрхэж сөрөг цохилт буулгана.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC260",
+      "roster_no": 260,
+      "name_mn": "Борохул Баатар",
+      "name_en": "Borokhula",
+      "faction": {
+        "faction_id": "steppe_lords",
+        "name_mn": "Тал Нутгийн Эзэд"
+      },
+      "rarity": "B",
+      "design_rarity": "B",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Их Монгол Улс (XII–XIII зуун)",
+        "civilization_tag": "Mongolic steppe",
+        "region_tag": "Central Asia"
+      },
+      "combat_class": {
+        "primary_class_id": "guardian",
+        "primary_class_name_mn": "Танк / Хамгаалагч",
+        "preferred_row": "front",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_guardian_shield.png",
+        "class_badge_color_hex": "#2F75B5"
+      },
+      "stats": {
+        "hp": 3090,
+        "atk": 277,
+        "def": 464,
+        "spd": 103,
+        "utility_weight": 15,
+        "rarity_multiplier": 1,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Шархадсан андыгаа дайсны дунд орхих нь Монгол баатрын ёс биш!",
+        "original_quote_or_basis": "Character-inspired oath reflecting Borokhula rescuing wounded Ögedei at Khalakhaljid Sands (Secret History of the Mongols).",
+        "voice_line_type": "character_inspired_original",
+        "voice_language": "mn-MN",
+        "voice_tone": "warm_steadfast",
+        "audio_asset_id": "AUD_HC260_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "The Secret History of the Mongols (§173)",
+        "source_url": "https://en.wikipedia.org/wiki/Borokhula"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC260",
+          "ultimate_name_mn": "Халхалжидын Элсний Авралын Бамбай",
+          "rage_cost": 100,
+          "target_pattern": "single_ally",
+          "target_selection_rule_mn": "HP хамгийн бага нэг амьд холбоотон.",
+          "max_targets": 1,
+          "base_damage_pct_per_target": 0,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.85,
+          "final_primary_damage_pct": 0,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "shield",
+            "value": 24,
+            "unit": "percent_max_hp",
+            "scope": "lowest_hp_ally",
+            "duration": 2,
+            "duration_unit": "rounds"
+          },
+          "cultural_historical_motif_mn": "Халхалжидын элсний тулаанд хүзүүндээ сум туссан Өгэдэйг цусыг нь шимэн авч гарсан Дөрвөн хүлэг баатрын нөхөрлөл.",
+          "ultimate_description_mn": "Хохирол учруулахгүй; HP хамгийн бага нэг холбоотонд дээд HP-ийн 24%-тай тэнцэх хамгаалалтын бамбай 2 раунд өгнө.",
+          "ultimate_animation_direction_mn": "Борохул мориор давхин ирж, хамгийн бага амьтай холбоотны өмнө зогсон хүрэл бамбайгаар халхална.",
+          "counterplay_mn": "Байны тоогоор нэг байнд өгөх хохирол буурна; lane хамгаалалт, shield, heal, cleanse болон ангиллын сөрөг давуу тал (+25%) ашиглан сөрнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC261",
+      "roster_no": 261,
+      "name_mn": "Их Пётр (Пётр I)",
+      "name_en": "Peter the Great",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "SS",
+      "design_rarity": "SS",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Оросын Эзэнт Гүрэн (1672–1725)",
+        "civilization_tag": "Imperial Russia",
+        "region_tag": "Russia / Baltic Sea"
+      },
+      "combat_class": {
+        "primary_class_id": "siege_artillery",
+        "primary_class_name_mn": "Их буу / Стратегич",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_siege_artillery_cannon.png",
+        "class_badge_color_hex": "#B94742"
+      },
+      "stats": {
+        "hp": 2730,
+        "atk": 676,
+        "def": 260,
+        "spd": 109,
+        "utility_weight": 35,
+        "rarity_multiplier": 1.3,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Цэргүүд ээ, эх орныхоо төлөө тулалдах цаг ирлээ! Пётр амь насаа хайрладаггүй, харин Орос орон амар амгалан, алдар суутай оршихыг л хүсдэг гэдгийг мэдтүгэй!",
+        "original_quote_or_basis": "Воины! Вот пришел час, который решит судьбу Отечества. А о Петре ведайте, что ему жизнь его не дорога, только бы жила Россия в блаженстве и славе (Order before the Battle of Poltava, June 27, 1709).",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "commanding_battle_cry",
+        "audio_asset_id": "AUD_HC261_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Peter I Order of the Day before the Battle of Poltava (1709)",
+        "source_url": "https://en.wikipedia.org/wiki/Battle_of_Poltava"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC261",
+          "ultimate_name_mn": "Полтавын Их Бууны Батарей ба Балтийн Флот",
+          "rage_cost": 100,
+          "target_pattern": "front_row",
+          "target_selection_rule_mn": "Дайсны урд эгнээний бүх амьд бай (дээд тал нь 3).",
+          "max_targets": 3,
+          "base_damage_pct_per_target": 148,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.88,
+          "final_primary_damage_pct": 148,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "armor_break_and_shield_shatter",
+            "value": 25,
+            "unit": "percent",
+            "scope": "enemy_front_row",
+            "duration": 2,
+            "duration_unit": "rounds",
+            "description_mn": "Урд эгнээний 3 дайсны Бамбайг 100% эвдэж, DEF -25% бууруулан багийн Их буу/Стратегичийн ATK +15% (2 ээлж)"
+          },
+          "cultural_historical_motif_mn": "Оросын Эзэнт Гүрнийг тунхаглаж, Балтийн тэнгисийн флот болон орчин үеийн их бууны армийг үндэслэн 1709 оны Полтавын тулалдаанд Шведийн армийг бут цохисон шинэчлэгч эзэн хаан.",
+          "ultimate_description_mn": "Полтавын 102 их бууны батарейгаар дайсны урд эгнээний 3 байг 148% ATK хүчээр бөмбөгдөж, бамбайг 100% эвдлэн DEF-ийг 2 ээлж -25% бууруулна (Танк дээр +25%, Жадчин дээр +15% давуу талтай).",
+          "ultimate_animation_direction_mn": "Преображенскийн ногоон мундиртай Их Пётр дурангаа буулган дохио өгөхөд хүрэл их буунууд болон Балтийн хөлөг онгоцнууд зэрэг галлана.",
+          "counterplay_mn": "Морьт цэрэг эсвэл Ассасинаар арын эгнээ рүү шууд дайрахад Их бууны цохилт -15% буурна."
+        }
+      }
+    },
+    {
+      "card_id": "HC262",
+      "roster_no": 262,
+      "name_mn": "Их Екатерина (Екатерина II)",
+      "name_en": "Catherine the Great",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "SS",
+      "design_rarity": "SS",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Оросын Эзэнт Гүрний Алтан Үе (1729–1796)",
+        "civilization_tag": "Imperial Russia",
+        "region_tag": "Saint Petersburg / Black Sea"
+      },
+      "combat_class": {
+        "primary_class_id": "strategist",
+        "primary_class_name_mn": "Стратегич / Дэмжигч",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_strategist_scroll.png",
+        "class_badge_color_hex": "#875DB7"
+      },
+      "stats": {
+        "hp": 2730,
+        "atk": 520,
+        "def": 260,
+        "spd": 118,
+        "utility_weight": 40,
+        "rarity_multiplier": 1.3,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Би Орос орны хил хязгаарыг зөвхөн илдээр бус, хууль цааз, соён гэгээрэл, суут жанждынхаа ухаанаар хамгаална!",
+        "original_quote_or_basis": "I shall be an autocrat: that is my trade. And the good Lord will forgive me: that is his. / Nakaz (Grand Instruction of Catherine II, 1767).",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "regal_authoritative",
+        "audio_asset_id": "AUD_HC262_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Catherine II Memoirs & The Nakaz (1767)",
+        "source_url": "https://en.wikipedia.org/wiki/Catherine_the_Great"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC262",
+          "ultimate_name_mn": "Эрмитажийн Алтан Тунхаг ба Хар Тэнгисийн Тэлэлт",
+          "rage_cost": 100,
+          "target_pattern": "all_allies",
+          "target_selection_rule_mn": "Өөрийн багийн бүх 6 холбоотон баатар.",
+          "max_targets": 6,
+          "base_damage_pct_per_target": 98,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 1,
+          "final_primary_damage_pct": 98,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "imperial_aura_and_rage",
+            "value": 15,
+            "unit": "percent",
+            "scope": "all_allies",
+            "duration": 2,
+            "duration_unit": "rounds",
+            "description_mn": "Бүх 6 холбоотны ATK +15%, DEF +15%, Rage +25 нэмж, дебаффыг цэвэрлэнэ (2 ээлж)"
+          },
+          "cultural_historical_motif_mn": "Оросын Эзэнт Гүрний «Алтан үе»-ийг цогцлоож, Суворов, Потёмкин, Ушаков нарын жанждаар Хар тэнгис, Крымийг нэгтгэн Эрмитаж ба Шинжлэх ухааны академийг ивээн тэтгэсэн хатан хаан.",
+          "ultimate_description_mn": "Өвлийн ордны эзэн хааны зарлигаар бүх 6 холбоотны сөрөг нөлөөг арилгаж, 98% ATK сэргээлт/дэмжлэг үзүүлэн 2 раунд ATK +15%, DEF +15%, Rage +25 олгоно.",
+          "ultimate_animation_direction_mn": "Гэгээн Андреевийн тууз, очир эрдэнийн титэмтэй Их Екатерина хааны очирт таяг өргөхөд алтан бүргэдийн гэрэл бүх багийг бүрхэнэ.",
+          "counterplay_mn": "Ассасин болон Мэргэн харваачаар арын эгнээний Стратегичийг эрт устгаж Rage цэнэглэлтийг нь зогсооно."
+        }
+      }
+    },
+    {
+      "card_id": "HC263",
+      "roster_no": 263,
+      "name_mn": "Ермак Тимофеевич",
+      "name_en": "Yermak Timofeyevich",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "S",
+      "design_rarity": "S",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Сибирийн Аян Дайн (1532–1585)",
+        "civilization_tag": "Russian Cossack Hetmanate",
+        "region_tag": "Ural / Irtysh River, Siberia"
+      },
+      "combat_class": {
+        "primary_class_id": "swordsman",
+        "primary_class_name_mn": "Илдчин / Буучин",
+        "preferred_row": "front",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_swordsman_blades.png",
+        "class_badge_color_hex": "#C74343"
+      },
+      "stats": {
+        "hp": 2832,
+        "atk": 614,
+        "def": 295,
+        "spd": 117,
+        "utility_weight": 20,
+        "rarity_multiplier": 1.18,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Иртыш мөрний урсгал сөрөн Казак нөхөд минь урагшаа! Уралын цаадах Сибирийн уудам тайга эрэлхэг дайчдыг дуудаж байна!",
+        "original_quote_or_basis": "Historical Stroganov and Kungur Chronicles of Cossack Ataman Yermak Timofeyevich crossing the Urals and the Battle of Chuvash Cape (1582).",
+        "voice_line_type": "character_inspired_original",
+        "voice_language": "mn-MN",
+        "voice_tone": "fierce_frontline",
+        "audio_asset_id": "AUD_HC263_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Sibirskie Letopisi (Siberian Chronicles / Stroganov Chronicle, 1582)",
+        "source_url": "https://en.wikipedia.org/wiki/Yermak_Timofeyevich"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC263",
+          "ultimate_name_mn": "Чуваш Хошууны Казак Буу ба Сэлмэн Дайралт",
+          "rage_cost": 100,
+          "target_pattern": "cleave_3",
+          "target_selection_rule_mn": "Дайсны гол бай болон хоёр хажуугийн зэргэлдээ бай (3 бай).",
+          "max_targets": 3,
+          "base_damage_pct_per_target": 148,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.88,
+          "final_primary_damage_pct": 148,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "crit_and_armor_pierce",
+            "value": 20,
+            "unit": "percent",
+            "scope": "hit_targets",
+            "duration": 2,
+            "duration_unit": "rounds",
+            "description_mn": "Гол бай болон хажуугийн 2 дайсанд CRIT +20% цохилт өгч, DEF -18% бууруулна (Жадчин дээр +25% давуу талтай)"
+          },
+          "cultural_historical_motif_mn": "1581–1585 онд 840 Казак дайчныг удирдан Уралын нурууг давж, Чуваш хошууны тулалдаанд галт зэвсэг ба казак сэлмээр ялалт байгуулж Сибирийн замыг нээсэн домогт атаман.",
+          "ultimate_description_mn": "Цахиур бууны залп галаар дайсны хамгаалалтыг сэтлээд казак сэлмээр гол бай ба хажуугийн 2 дайсныг 148% ATK хүчээр цавчиж DEF -18% унагана.",
+          "ultimate_animation_direction_mn": "Хаан Иван IV-ийн бэлэглэсэн хоёр бүргэдтэй төмөр хөө хуяг өмссөн Ермак голын завинаас үсрэн бууж буу ба сэлмээр хослон дайрна.",
+          "counterplay_mn": "Морьт цэрэг болон Танк ангиллаар Илдчний дайралтыг хааж сөрөг цохилт өгнө."
+        }
+      }
+    },
+    {
+      "card_id": "HC264",
+      "roster_no": 264,
+      "name_mn": "Илья Муромец",
+      "name_en": "Ilya Muromets",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "S",
+      "design_rarity": "S",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Домог",
+        "era_label": "Эртний Киевийн Русь (XII зуун)",
+        "civilization_tag": "Kievan Rus Bogatyr",
+        "region_tag": "Murom / Kiev"
+      },
+      "combat_class": {
+        "primary_class_id": "guardian",
+        "primary_class_name_mn": "Танк / Хамгаалагч",
+        "preferred_row": "front",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_guardian_shield.png",
+        "class_badge_color_hex": "#2F75B5"
+      },
+      "stats": {
+        "hp": 3680,
+        "atk": 342,
+        "def": 555,
+        "spd": 103,
+        "utility_weight": 15,
+        "rarity_multiplier": 1.18,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Муром нутгийн хөрснөөс хүч авсан Богатырь би Русийн хилийн зааг дээр хад чулуу мэт зогсоно!",
+        "original_quote_or_basis": "Kievan Rus epic Bylina of Ilya Muromets guarding the heroic outpost (Богатырская застава) alongside Dobrynya Nikitich and Alyosha Popovich.",
+        "voice_line_type": "historical_tradition_quote",
+        "voice_language": "mn-MN",
+        "voice_tone": "deep_heroic_bass",
+        "audio_asset_id": "AUD_HC264_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Russian Byliny Epic Cycle & Relics of St. Ilya Pechersky (Kiev Pechersk Lavra)",
+        "source_url": "https://en.wikipedia.org/wiki/Ilya_Muromets"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC264",
+          "ultimate_name_mn": "Гурван Богатырийн Хилийн Харуул ба Дөчин Пүү Шийдэм",
+          "rage_cost": 100,
+          "target_pattern": "own_front_row",
+          "target_selection_rule_mn": "Өөрийн урд эгнээний 3 баатар болон эсрэг талын урд эгнээ.",
+          "max_targets": 3,
+          "base_damage_pct_per_target": 132,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 1,
+          "final_primary_damage_pct": 132,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "shield_and_taunt",
+            "value": 25,
+            "unit": "percent_max_hp",
+            "scope": "own_front_row",
+            "duration": 2,
+            "duration_unit": "rounds",
+            "description_mn": "Өөрийн урд эгнээний 3 баатарт 25% Max HP Бамбай + DEF +22% олгож, дайсны цохилтыг өөр дээрээ дуудна (Taunt)"
+          },
+          "cultural_historical_motif_mn": "Эртний Русийн былина туульсын хамгийн хүчирхэг баатар (Богатырь) бөгөөд Киев-Печерийн лаврт XII зууны бодит дайчин Илья Печерскийн шарил нь хадгалагдсан түүхт хамгаалагч.",
+          "ultimate_description_mn": "Хүнд төмөр шийдмээр газар ниргэн урд эгнээнд 132% ATK цохилт өгч, өөрийн урд эгнээний 3 баатарт 25% Max HP бамбай болон DEF +22% үүсгэнэ (Ассасин/Илдчний эсрэг +15% сөрөг давуу талтай).",
+          "ultimate_animation_direction_mn": "Хөө хуяг, шовх дуулгатай аварга биет Илья Муромец улаан бамбайгаа газарт тулж, дөчин пүүгийн төмөр бялуугаар газрыг доргионо.",
+          "counterplay_mn": "Их буу / Бүслэлтийн зэвсгээр Танкийн бамбайг +25% давуу талаар эвдэнэ."
+        }
+      }
+    },
+    {
+      "card_id": "HC265",
+      "roster_no": 265,
+      "name_mn": "Святослав I Игоревич",
+      "name_en": "Sviatoslav I of Kiev",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "S",
+      "design_rarity": "S",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Киевийн Русь (942–972)",
+        "civilization_tag": "Kievan Rus Druzhina",
+        "region_tag": "Kiev / Danube / Khazaria"
+      },
+      "combat_class": {
+        "primary_class_id": "cavalry",
+        "primary_class_name_mn": "Илдчин / Морьт",
+        "preferred_row": "front",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_cavalry_horse.png",
+        "class_badge_color_hex": "#C49A3A"
+      },
+      "stats": {
+        "hp": 2832,
+        "atk": 565,
+        "def": 305,
+        "spd": 138,
+        "utility_weight": 15,
+        "rarity_multiplier": 1.18,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Иду на Вы! Би хулгайч мэт сэм гэтэхгүй, «Та нарын эсрэг мориллоо!» хэмээн урьдчилан зарлаад ирж байна. Үхэгсэд ичгүүрийг үл мэднэ!",
+        "original_quote_or_basis": "Иду на Вы! (I come at you!) and Мёртвые сраму не имут! (The dead have no shame! - Primary Chronicle / Tale of Bygone Years, 964-971).",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "fierce_warrior_prince",
+        "audio_asset_id": "AUD_HC265_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Primary Chronicle (Повесть временных лет, entries for 964-971)",
+        "source_url": "https://en.wikipedia.org/wiki/Sviatoslav_I"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC265",
+          "ultimate_name_mn": "«Иду на Вы!» · Дружинагийн Ирвэс Мэт Дайралт",
+          "rage_cost": 100,
+          "target_pattern": "column_2",
+          "target_selection_rule_mn": "Дайсны нэг баганын урд болон арын 2 бай.",
+          "max_targets": 2,
+          "base_damage_pct_per_target": 188,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.9,
+          "final_primary_damage_pct": 188,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "fearless_charge_atk_spd",
+            "value": 18,
+            "unit": "percent",
+            "scope": "self_and_cavalry",
+            "duration": 2,
+            "duration_unit": "rounds",
+            "description_mn": "1 баганын урд ба арын 2 дайсныг 188% ATK хүчээр нэвт дайрч, өөрийн ATK +18%, SPD +15% өсгөнө (Илдчин/Харваач дээр +25% давуу талтай)"
+          },
+          "cultural_historical_motif_mn": "Хазарын хаант улс болон Дунайн Болгарыг буулган авсан Киевийн Русийн дайчин ван; майхан тэрэггүй эмээл дээрээ унтаж ирвэс мэт хурдан довтлохын өмнө дайсандаа «Иду на Вы!» (Та нарын эсрэг мориллоо!) хэмээн элч илгээдэг байв.",
+          "ultimate_description_mn": "Варяг-Русийн хүнд илд ба морин дружинагаар дайсны 1 баганын урд ба арын 2 байг 188% ATK хүчээр нэвт сэтлэн дайрч, 2 ээлж ATK +18%, SPD +15% авна.",
+          "ultimate_animation_direction_mn": "Оселедец халимаг үстэй, нэг чихэндээ бадмаараг ээмэг зүүсэн Святослав ван морин дээрээс хоёр талт хүнд илдээрээ дайсны эгнээг нэвт зүснэ.",
+          "counterplay_mn": "Урд эгнээнд Жадчин / Фаланга (+25% давуу тал) тавьж морин дайралтыг тогтооно."
+        }
+      }
+    },
+    {
+      "card_id": "HC266",
+      "roster_no": 266,
+      "name_mn": "Оросын Стрелец",
+      "name_en": "Russian Streltsy",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "B",
+      "design_rarity": "B",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Нэгж (нийлмэл цэргийн дүр)",
+        "era_label": "Оросын Царьт Улс (XVI–XVII зуун)",
+        "civilization_tag": "Muscovite Tsardom Infantry",
+        "region_tag": "Moscow / Kazan / Astrakhan"
+      },
+      "combat_class": {
+        "primary_class_id": "siege_artillery",
+        "primary_class_name_mn": "Их буу / Буучин",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_siege_artillery_cannon.png",
+        "class_badge_color_hex": "#B94742"
+      },
+      "stats": {
+        "hp": 2100,
+        "atk": 520,
+        "def": 205,
+        "spd": 103,
+        "utility_weight": 35,
+        "rarity_multiplier": 1,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Бердыш сүхээ газарт зоо! Пищаль буугаа тулж зэрэг галла!",
+        "original_quote_or_basis": "Collective tactical command of the Muscovite Streltsy positioning their crescent bardiche (бердыш) axes as firing rests for heavy matchlock muskets (пищаль).",
+        "voice_line_type": "historical_tradition_quote",
+        "voice_language": "mn-MN",
+        "voice_tone": "disciplined_volley_bark",
+        "audio_asset_id": "AUD_HC266_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Muscovite Streltsy Prikaz Military Regulations (1550-1698)",
+        "source_url": "https://en.wikipedia.org/wiki/Streltsy"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC266",
+          "ultimate_name_mn": "Гуляй-Городын Бердыш ба Пищаль Бууны Залп",
+          "rage_cost": 100,
+          "target_pattern": "front_row",
+          "target_selection_rule_mn": "Дайсны урд эгнээний бүх амьд бай (дээд тал нь 3).",
+          "max_targets": 3,
+          "base_damage_pct_per_target": 134,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.88,
+          "final_primary_damage_pct": 134,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "def_down_and_bleed",
+            "value": 15,
+            "unit": "percent",
+            "scope": "enemy_front_row",
+            "duration": 2,
+            "duration_unit": "rounds",
+            "description_mn": "Дайсны урд эгнээний 3 байны DEF -15% бууруулж, бамбайг 35% сэтэлнэ"
+          },
+          "cultural_historical_motif_mn": "1550 онд байгуулагдсан Хаант Оросын анхны байнгын галт зэвсэгт явган цэрэг; хавирган саран хэлбэртэй урт «Бердыш» сүхийг газарт зоон «Пищаль» цахиур бууны тулгуур болгон буудаж, ойрын тулаанд сүхээрээ цавчдаг байв.",
+          "ultimate_description_mn": "Бердыш сүхэн дээр тулсан хүнд пищаль буугаар дайсны урд эгнээний 3 байнд 134% ATK залп цохилт өгч, DEF -15% бууруулна.",
+          "ultimate_animation_direction_mn": "Улаан кафтан дээл, үслэг малгайтай Стрелец цэрэг бердыш сүхээ газарт зоон буугаа тулж утаа манаруулан буудна.",
+          "counterplay_mn": "Арын эгнээ рүү хурдан морьт цэргээр довтолж дахин цэнэглэх хугацаанд нь дарна."
+        }
+      }
+    },
+    {
+      "card_id": "HC267",
+      "roster_no": 267,
+      "name_mn": "Отто фон Бисмарк",
+      "name_en": "Otto von Bismarck",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "SS",
+      "design_rarity": "SS",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Прусс ба Германы Эзэнт Гүрэн (1815–1898)",
+        "civilization_tag": "Prussian / German Empire",
+        "region_tag": "Berlin / Prussia"
+      },
+      "combat_class": {
+        "primary_class_id": "strategist",
+        "primary_class_name_mn": "Стратегич",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_strategist_scroll.png",
+        "class_badge_color_hex": "#875DB7"
+      },
+      "stats": {
+        "hp": 2730,
+        "atk": 530,
+        "def": 265,
+        "spd": 117,
+        "utility_weight": 40,
+        "rarity_multiplier": 1.3,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Цаг үеийн их асуудлуудыг уран илтгэл, олонхын саналаар бус, гагцхүү Төмөр ба Цусаар л шийдвэрлэдэг юм!",
+        "original_quote_or_basis": "Nicht durch Reden und Majoritätsbeschlüsse werden die großen Fragen der Zeit entschieden · sondern durch Eisen und Blut (Blood and Iron speech to the Prussian Landtag Budget Committee, September 30, 1862).",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "iron_chancellor_gravitas",
+        "audio_asset_id": "AUD_HC267_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Otto von Bismarck, Blood and Iron Speech (September 30, 1862)",
+        "source_url": "https://en.wikipedia.org/wiki/Blood_and_Iron_(speech)"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC267",
+          "ultimate_name_mn": "«Төмөр ба Цус» · Реалполитикийн Их Стратеги",
+          "rage_cost": 100,
+          "target_pattern": "all_allies",
+          "target_selection_rule_mn": "Өөрийн багийн бүх 6 холбоотон болон дайсны тэргүүн эгнээ.",
+          "max_targets": 6,
+          "base_damage_pct_per_target": 96,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 1,
+          "final_primary_damage_pct": 96,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "blood_and_iron_buff",
+            "value": 15,
+            "unit": "percent",
+            "scope": "all_allies",
+            "duration": 2,
+            "duration_unit": "rounds",
+            "description_mn": "Бүх 6 холбоотны ATK +15%, DEF +15%, CRIT +15% нэмж, дайсны хамгийн өндөр Rage-тэй баатрыг 1 ээлж тусгаарлана"
+          },
+          "cultural_historical_motif_mn": "«Төмөр Канцлер» хэмээн алдаршсан Пруссийн ерөнхий сайд; Реалполитик дипломат бодлого болон гурван ялалтын дайнаар (1864, 1866, 1870–1871) Германы улсуудыг нэгтгэн Германы Эзэнт Гүрнийг байгуулсан суут стратегич.",
+          "ultimate_description_mn": "Төмөр Канцлерийн Реалполитик стратегиар багийн бүх 6 гишүүнд 96% ATK тактикийн дэмжлэг өгч, 2 ээлж ATK +15%, DEF +15%, CRIT +15% нэмэн дайсны гол аюулыг дипломат бүслэлтэд оруулна.",
+          "ultimate_animation_direction_mn": "Шовх оройт Пикельхаубе дуулга, Пруссийн кирасир хуягтай Бисмарк Европын газрын зураг дээр төмөр тамга дарахад ган бамбай ба их бууны гялбаа багийг хүчирхэгжүүлнэ.",
+          "counterplay_mn": "Хурдан Ассасин ангиллаар арын эгнээний Стратегичийг устгаж багийн баффыг тасална."
+        }
+      }
+    },
+    {
+      "card_id": "HC268",
+      "roster_no": 268,
+      "name_mn": "Хатан Хаан Елизавета I",
+      "name_en": "Queen Elizabeth I",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "SS",
+      "design_rarity": "SS",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Тюдорын Английн Алтан Үе (1533–1603)",
+        "civilization_tag": "Tudor Kingdom of England",
+        "region_tag": "Tilbury / English Channel"
+      },
+      "combat_class": {
+        "primary_class_id": "strategist",
+        "primary_class_name_mn": "Стратегич / Далайчин",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_strategist_scroll.png",
+        "class_badge_color_hex": "#875DB7"
+      },
+      "stats": {
+        "hp": 2730,
+        "atk": 525,
+        "def": 260,
+        "spd": 119,
+        "utility_weight": 40,
+        "rarity_multiplier": 1.3,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Би сул дорой эмэгтэй хүний биетэй ч, хаан хүний, тэр дундаа Английн хааны зүрх сэтгэл, эр зориг надад бий!",
+        "original_quote_or_basis": "I know I have the body of a weak and feeble woman; but I have the heart and stomach of a king, and of a king of England too! (Speech to the Troops at Tilbury before the Spanish Armada, August 9, 1588).",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "inspiring_royal_oration",
+        "audio_asset_id": "AUD_HC268_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Queen Elizabeth I, Speech to the Troops at Tilbury (1588)",
+        "source_url": "https://en.wikipedia.org/wiki/Speech_to_the_Troops_at_Tilbury"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC268",
+          "ultimate_name_mn": "Тилберийн Хатан Зориг ба Ла-Маншийн Галын Хөлөг",
+          "rage_cost": 100,
+          "target_pattern": "all_enemies",
+          "target_selection_rule_mn": "Дайсны бүх 6 бай болон өөрийн багийн мораль.",
+          "max_targets": 6,
+          "base_damage_pct_per_target": 90,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 1,
+          "final_primary_damage_pct": 90,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "armada_fire_and_team_spd",
+            "value": 15,
+            "unit": "percent",
+            "scope": "all_enemies_and_allies",
+            "duration": 2,
+            "duration_unit": "rounds",
+            "description_mn": "Дайсны бүх 6 байнд 90% ATK далайн галын цохилт өгч SPD -15% унаган, өөрийн багийн ATK +15%, SPD +15% өсгөнө"
+          },
+          "cultural_historical_motif_mn": "1588 онд Тилберийн хуаранд мөнгөлөг хуяг өмсөн цэргүүдээ зоригжуулж, Фрэнсис Дрейкийн галт хөлөг болон далайн шуургаар Испанийн «Ялагдашгүй Армада»-г бут цохин Английн далайн ноёрхлыг эхлүүлсэн Тюдорын хатан хаан.",
+          "ultimate_description_mn": "Ла-Маншийн галт хөлөг ба далайн шуургыг дуудан дайсны бүх 6 байнд 90% ATK (Баланс лимит <=92%) хохирол учруулж SPD -15% бууруулан, өөрийн багийн ATK ба SPD-ийг 2 ээлж +15% нэмнэ.",
+          "ultimate_animation_direction_mn": "Сувдан чимэглэлт Тюдор даашинз дээр мөнгөн цээживч хуяг өмссөн Елизавета I цагаан хүлэг дээрээс илдээ өргөхөд Английн далайн флот галт сумаар дайсныг бүрхэнэ.",
+          "counterplay_mn": "Эмч / Домч ангиллаар бүх талбайн шаталт ба хурд бууралтыг цэвэрлэнэ."
+        }
+      }
+    },
+    {
+      "card_id": "HC269",
+      "roster_no": 269,
+      "name_mn": "Эрнан Кортес",
+      "name_en": "Hernan Cortes",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "S",
+      "design_rarity": "S",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Испанийн Эзэнт Гүрэн (1485–1547)",
+        "civilization_tag": "Spanish Conquistador",
+        "region_tag": "Castile / Tenochtitlan"
+      },
+      "combat_class": {
+        "primary_class_id": "cavalry",
+        "primary_class_name_mn": "Морьт / Илдчин",
+        "preferred_row": "front",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_cavalry_horse.png",
+        "class_badge_color_hex": "#C49A3A"
+      },
+      "stats": {
+        "hp": 2832,
+        "atk": 560,
+        "def": 300,
+        "spd": 136,
+        "utility_weight": 15,
+        "rarity_multiplier": 1.18,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Хөлөг онгоцнуудаа живүүл! Буцах зам үгүй болсон цагт дайчин хүн зөвхөн ялалтын төлөө урагшилдаг!",
+        "original_quote_or_basis": "Cortes scuttling his ships at Veracruz in 1519 so his men had no retreat except victory (Bernal Diaz del Castillo, Historia verdadera de la conquista de la Nueva Espana).",
+        "voice_line_type": "historical_tradition_quote",
+        "voice_language": "mn-MN",
+        "voice_tone": "audacious_conquistador",
+        "audio_asset_id": "AUD_HC269_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Bernal Diaz del Castillo, True History of the Conquest of New Spain (1568)",
+        "source_url": "https://en.wikipedia.org/wiki/Hern%C3%A1n_Cort%C3%A9s"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC269",
+          "ultimate_name_mn": "«Хөлгөө Шатаасан Тангараг» · Отумбагийн Морьт Дайралт",
+          "rage_cost": 100,
+          "target_pattern": "column_2",
+          "target_selection_rule_mn": "Дайсны нэг баганын урд болон арын 2 бай.",
+          "max_targets": 2,
+          "base_damage_pct_per_target": 185,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.9,
+          "final_primary_damage_pct": 185,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "no_retreat_crit_lifesteal",
+            "value": 20,
+            "unit": "percent",
+            "scope": "self",
+            "duration": 2,
+            "duration_unit": "rounds",
+            "description_mn": "Урд ба арын 2 байг 185% ATK хүчээр сэтлэн, өөрийн CRIT +20%, Lifesteal +18% өсгөнө"
+          },
+          "cultural_historical_motif_mn": "1519 онд Веракрузын эрэгт ухрах замгүй болгохын тулд өөрийн хөлөг онгоцнуудыг живүүлж, 1520 оны Отумбагийн тулалдаанд цөөн морьт рыцариар дайсны туг баригч жанжин руу шууд дайран ялалт байгуулсан Испанийн конкистадор.",
+          "ultimate_description_mn": "Толедо ган сэлэм ба морьт конкистадороор дайсны 1 баганын 2 байг 185% ATK хүчээр нэвт дайрч, 2 ээлж өөрийн CRIT +20%, Lifesteal +18% нэмнэ.",
+          "ultimate_animation_direction_mn": "Морион төмөр дуулга, сийлбэртэй ган кираса өмссөн Кортес арын далайд шатаж буй хөлгийн гэрэлд морио давиран дайсны жанжин руу шууд довтолно.",
+          "counterplay_mn": "Жадчин / Фаланга ангиллаар (+25% давуу тал) морьт конкистадорын дайралтыг зогсооно."
+        }
+      }
+    },
+    {
+      "card_id": "HC270",
+      "roster_no": 270,
+      "name_mn": "Кастилийн Изабелла I (Арагоны Изабелла)",
+      "name_en": "Isabella I of Castile",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "S",
+      "design_rarity": "S",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Бодит",
+        "era_label": "Кастиль ба Арагоны Нэгдэл (1451–1504)",
+        "civilization_tag": "Crown of Castile and Aragon",
+        "region_tag": "Segovia / Granada / Seville"
+      },
+      "combat_class": {
+        "primary_class_id": "healer_support",
+        "primary_class_name_mn": "Дэмжигч / Стратегич",
+        "preferred_row": "back",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_healer_support_staff.png",
+        "class_badge_color_hex": "#279B78"
+      },
+      "stats": {
+        "hp": 2832,
+        "atk": 355,
+        "def": 300,
+        "spd": 116,
+        "utility_weight": 40,
+        "rarity_multiplier": 1.18,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Tanto monta, monta tanto! Кастиль ба Арагоны титэм нэгдэн Испани орныг босгож, далайн цаадах шинэ ертөнцийн үүдийг нээнэ!",
+        "original_quote_or_basis": "Tanto monta, monta tanto, Isabel como Fernando (Royal motto of Isabella I of Castile and Ferdinand II of Aragon uniting Spain and sponsoring the 1492 expedition).",
+        "voice_line_type": "historical_quote_translation",
+        "voice_language": "mn-MN",
+        "voice_tone": "sovereign_blessing",
+        "audio_asset_id": "AUD_HC270_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Royal Motto & Chronicles of the Catholic Monarchs (1474-1504)",
+        "source_url": "https://en.wikipedia.org/wiki/Isabella_I_of_Castile"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC270",
+          "ultimate_name_mn": "Кастиль ба Арагоны Алтан Титмийн Ивээл",
+          "rage_cost": 100,
+          "target_pattern": "all_allies",
+          "target_selection_rule_mn": "Өөрийн багийн бүх 6 холбоотон.",
+          "max_targets": 6,
+          "base_damage_pct_per_target": 95,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 1,
+          "final_primary_damage_pct": 95,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "heal_and_def_buff",
+            "value": 15,
+            "unit": "percent",
+            "scope": "all_allies",
+            "duration": 2,
+            "duration_unit": "rounds",
+            "description_mn": "Бүх 6 холбоотны HP-ийг 95% ATK-аар сэргээж, 2 ээлжийн турш DEF +15%, ATK +14% олгоно"
+          },
+          "cultural_historical_motif_mn": "Арагоны Фердинандтай гэрлэн Кастиль ба Арагоныг нэгтгэж, 1492 онд Реконкистаг дуусган орчин үеийн Испани улсыг үндэслэж, далайн их нээлтийн аяллыг ивээн тэтгэсэн хатан хаан.",
+          "ultimate_description_mn": "Кастиль-Арагоны нэгдсэн титмийн ивээлээр багийн бүх 6 гишүүний HP-ийг 95% ATK-аар эмчилж, 2 ээлж DEF +15%, ATK +14% бафф олгоно.",
+          "ultimate_animation_direction_mn": "Сеговийн Алькасар цайзын өмнө алтан титэмтэй Изабелла хатан хааны зарлиг өргөхөд Кастилийн цайз ба арслангийн сүлд багийг алтан гэрлээр анагаана.",
+          "counterplay_mn": "Ассасин ангиллаар арын эгнээний Эмч / Дэмжигчийг түрүүлж устгана."
+        }
+      }
+    },
+    {
+      "card_id": "HC271",
+      "roster_no": 271,
+      "name_mn": "Польшийн Далавчит Гусар",
+      "name_en": "Polish Winged Hussar",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "S",
+      "design_rarity": "S",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Нэгж (нийлмэл цэргийн дүр)",
+        "era_label": "Польш-Литвийн Хамтын Нөхөрлөл (XVI–XVII зуун)",
+        "civilization_tag": "Polish-Lithuanian Commonwealth",
+        "region_tag": "Kircholm / Klushino / Vienna (1683)"
+      },
+      "combat_class": {
+        "primary_class_id": "cavalry",
+        "primary_class_name_mn": "Морьт цэрэг",
+        "preferred_row": "front",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_cavalry_horse.png",
+        "class_badge_color_hex": "#C49A3A"
+      },
+      "stats": {
+        "hp": 2832,
+        "atk": 572,
+        "def": 310,
+        "spd": 140,
+        "utility_weight": 15,
+        "rarity_multiplier": 1.18,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Бүргэдийн далавчаа салхинд исгэрүүлэн Копия жадаа буулга! Каленбергийн энгэрээс аянга мэт дайр!",
+        "original_quote_or_basis": "Collective cavalry charge cry of the Polish Winged Hussars (Husaria) at Kircholm (1605), Klushino (1610), and the Relief of Vienna (1683).",
+        "voice_line_type": "historical_tradition_quote",
+        "voice_language": "mn-MN",
+        "voice_tone": "thunderous_cavalry_roar",
+        "audio_asset_id": "AUD_HC271_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Polish-Lithuanian Commonwealth Husaria Chronicles (1576-1683)",
+        "source_url": "https://en.wikipedia.org/wiki/Polish_hussars"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC271",
+          "ultimate_name_mn": "Каленбергийн Далавчит Гусарын Аянгат Дайралт",
+          "rage_cost": 100,
+          "target_pattern": "front_row",
+          "target_selection_rule_mn": "Дайсны урд эгнээний бүх амьд бай (дээд тал нь 3).",
+          "max_targets": 3,
+          "base_damage_pct_per_target": 148,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 0.88,
+          "final_primary_damage_pct": 148,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "winged_charge_spd_morale",
+            "value": 15,
+            "unit": "percent",
+            "scope": "all_allied_cavalry",
+            "duration": 2,
+            "duration_unit": "rounds",
+            "description_mn": "Дайсны урд эгнээний 3 байг 148% ATK хүчээр дайрч, багийн Морьт ангиллын ATK +15%, SPD +15% өсгөнө"
+          },
+          "cultural_historical_motif_mn": "Нуруундаа бүргэдийн өдөт хос модон далавч, мөрөндөө ирвэсийн арьс нөмөрч 5.5 метр урт хөндий «Копия» жадаар зэвсэглэсэн Польш-Литвийн элит хүнд морьт цэрэг; 1605 оны Кирхольм болон 1683 оны Венийн бүслэлтийг сэтэлсэн түүхэн дэх хамгийн сүртэй морин анги.",
+          "ultimate_description_mn": "Бүргэдийн далавчаа салхинд шуугиулан 5.5 метрийн Копия жадаар дайсны урд эгнээний 3 байг 148% ATK хүчээр дайрч, багийн морьт цэргүүдийн ATK ба SPD-ийг 2 ээлж +15% нэмнэ.",
+          "ultimate_animation_direction_mn": "Улаан-цагаан дарцагтай Копия жад барьж, нуруундаа өндөр бүргэдийн далавч зүүсэн Гусар морьтон гал мэт хурдалж дайсны урд эгнээг сэтэлнэ.",
+          "counterplay_mn": "Урд эгнээнд Жадчин / Фаланга (+25% давуу тал) байршуулж морин цэргийн цохилтыг тогтооно."
+        }
+      }
+    },
+    {
+      "card_id": "HC272",
+      "roster_no": 272,
+      "name_mn": "Тевтоны Хөлөг Баатар",
+      "name_en": "Teutonic Knight",
+      "faction": {
+        "faction_id": "western_conquerors",
+        "name_mn": "Өрнөдийн Байлдан Дагуулагчид"
+      },
+      "rarity": "B",
+      "design_rarity": "B",
+      "roster_segment": "expansion_40_balance_wave",
+      "roster_status": "proposed_balance_expansion_v8",
+      "identity": {
+        "historical_status": "Нэгж (нийлмэл цэргийн дүр)",
+        "era_label": "Тевтоны Орден (XII–XV зуун)",
+        "civilization_tag": "Teutonic Order (Ordenstaat)",
+        "region_tag": "Marienburg / Lake Peipus / Grunwald"
+      },
+      "combat_class": {
+        "primary_class_id": "guardian",
+        "primary_class_name_mn": "Танк / Илдчин",
+        "preferred_row": "front",
+        "class_icon_asset": "Assets/Addressables/UI/ClassIcons/class_guardian_shield.png",
+        "class_badge_color_hex": "#2F75B5"
+      },
+      "stats": {
+        "hp": 3120,
+        "atk": 285,
+        "def": 468,
+        "spd": 103,
+        "utility_weight": 15,
+        "rarity_multiplier": 1,
+        "status": "calibrated_v8_expansion",
+        "item_slots": [
+          "weapon",
+          "head",
+          "chest",
+          "boots",
+          "accessory_1",
+          "accessory_2"
+        ]
+      },
+      "voice": {
+        "voice_line_mn": "Хар загалмайн бамбайгаа нийлүүл! Тевтоны төмөр шаантаг жагсаал нэг ч алхам ухрахгүй!",
+        "original_quote_or_basis": "Collective battle command of the Teutonic Order heavy knights forming the Iron Wedge (Schweinskopf / Boar Head formation) in the Northern Crusades.",
+        "voice_line_type": "historical_tradition_quote",
+        "voice_language": "mn-MN",
+        "voice_tone": "helmeted_iron_resolve",
+        "audio_asset_id": "AUD_HC272_ULT_MN_V01",
+        "audio_status": "script_only_not_recorded",
+        "historical_source": "Statutes of the Teutonic Order & Livonian Rhymed Chronicle (XIII century)",
+        "source_url": "https://en.wikipedia.org/wiki/Teutonic_Order"
+      },
+      "skills": {
+        "ultimate": {
+          "ultimate_id": "ULT_HC272",
+          "ultimate_name_mn": "Мариенбургийн Хар Загалмайт Төмөр Шаантаг",
+          "rage_cost": 100,
+          "target_pattern": "single_target",
+          "target_selection_rule_mn": "Дайсны урд эгнээний тэргүүн бай.",
+          "max_targets": 1,
+          "base_damage_pct_per_target": 225,
+          "secondary_target_base_damage_pct": null,
+          "damage_multiplier_for_secondary": 1,
+          "final_primary_damage_pct": 225,
+          "final_secondary_damage_pct": null,
+          "secondary_effect": {
+            "type": "iron_cross_shield",
+            "value": 20,
+            "unit": "percent_max_hp",
+            "scope": "self",
+            "duration": 2,
+            "duration_unit": "rounds",
+            "description_mn": "Урд эгнээний 1 байнд 225% ATK цохилт өгч, өөртөө 20% Max HP Бамбай болон DEF +18% үүсгэнэ"
+          },
+          "cultural_historical_motif_mn": "Эвэртэй битүү төмөр дуулга (Great Helm), хар загалмайтай цагаан нөмрөг, хүнд ган хуяг өмссөн Тевтоны ордены рыцарь; 1242 оны Чудын нуурын «Мөсөн тулалдаан»-д Александр Невскийтэй, 1410 оны Грюнвальдад Польш-Литвитэй тулгарсан дундад зууны хүнд хуягт цэрэг.",
+          "ultimate_description_mn": "Хар загалмайт хүнд бамбай болон хоёр гарын илдээр дайсны урд эгнээний 1 байнд 225% ATK хүчтэй цохилт өгч, өөртөө 20% Max HP бамбай болон DEF +18% авна (Илдчин/Ассасины эсрэг +15% давуу талтай).",
+          "ultimate_animation_direction_mn": "Эвэртэй ган дуулга, хар загалмайт цагаан нөмрөгтэй Тевтоны рыцарь хүнд бамбайгаараа дайсныг мөргөн ухрааж урт илдээрээ буулгана.",
+          "counterplay_mn": "Их буу / Бүслэлтийн зэвсгээр (+25% давуу тал) хүнд хуягт Танкийг сэтэлнэ."
+        }
+      }
+    }
+  ]
+}

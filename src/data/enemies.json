@@ -1,0 +1,363 @@
+[
+  {
+    "stage_id": 1,
+    "name_mn": "1. Хэрлэнгийн Тал Нутгийн Мөргөлдөөн",
+    "name_en": "Kherlen Steppe Skirmish",
+    "region_mn": "Монголын Тал Нутаг",
+    "difficulty": "Хялбар",
+    "recommended_power": 3200,
+    "background": "/src/assets/images/battlefield_mongol_steppe_1794995829528.jpg",
+    "rewards": { "gold": 450, "gems": 150 },
+    "terrain": {
+      "id": "STEPPE_WIND",
+      "name_mn": "Талын Салхи",
+      "icon": "🐎",
+      "desc_mn": "Морьт ба Харваач анги +12% ATK, +8 Speed",
+      "modifiers": [
+        { "classes": ["Cavalry", "Archer"], "atkPct": 0.12, "spdDelta": 8 }
+      ]
+    },
+    "boss_dialogue": [
+      { "side": "enemy", "card_id": "HC020", "name": "Галл Туршуул", "line": "Хэрлэнгийн талд хэн зөвшөөрөлгүй цэрэг татав?!" },
+      { "side": "player", "card_id": "HC001", "name": "Чингис Хаан", "line": "Тэнгэр газар нийлж, тал нутаг миний тугийн дор нэгдэнэ!" }
+    ],
+    "enemy_slots": [
+      { "slot": 0, "card_id": "HC020", "levelScale": 0.68 },
+      { "slot": 1, "card_id": "HC040", "levelScale": 0.68 },
+      { "slot": 2, "card_id": "HC030", "levelScale": 0.68 },
+      { "slot": 3, "card_id": "HC010", "levelScale": 0.68 },
+      { "slot": 4, "card_id": "HC039", "levelScale": 0.68 },
+      { "slot": 5, "card_id": "HC020", "levelScale": 0.68 }
+    ]
+  },
+  {
+    "stage_id": 2,
+    "name_mn": "2. Шөнийн Ойн Манантай Отолт",
+    "name_en": "Misty Night Forest Ambush",
+    "region_mn": "Умардын Харанхуй Ой",
+    "difficulty": "Хялбар+",
+    "recommended_power": 4300,
+    "background": "/src/assets/images/battlefield_night_forest_mist_1794996053967.jpg",
+    "rewards": { "gold": 580, "gems": 180 },
+    "terrain": {
+      "id": "NIGHT_MIST",
+      "name_mn": "Шөнийн Манан",
+      "icon": "🌫️",
+      "desc_mn": "Туршуул +15% ATK, Харваач -10% ATK",
+      "modifiers": [
+        { "classes": ["Assassin"], "atkPct": 0.15, "spdDelta": 6 },
+        { "classes": ["Archer"], "atkPct": -0.1 }
+      ]
+    },
+    "enemy_slots": [
+      { "slot": 0, "card_id": "HC071", "levelScale": 0.74 },
+      { "slot": 1, "card_id": "HC137", "levelScale": 0.76 },
+      { "slot": 2, "card_id": "HC138", "levelScale": 0.76 },
+      { "slot": 3, "card_id": "HC020", "levelScale": 0.74 },
+      { "slot": 4, "card_id": "HC149", "levelScale": 0.76 },
+      { "slot": 5, "card_id": "HC039", "levelScale": 0.74 }
+    ]
+  },
+  {
+    "stage_id": 3,
+    "name_mn": "3. Уулын Хавцлын Даваа",
+    "name_en": "Mountain Gorge Pass",
+    "region_mn": "Спарта ба Грекийн Уулс",
+    "difficulty": "Дунд",
+    "recommended_power": 5400,
+    "background": "/src/assets/images/battlefield_mountain_gorge_pass_1794996096733.jpg",
+    "rewards": { "gold": 700, "gems": 210, "dropItemId": "eq_arm_lamellar" },
+    "terrain": {
+      "id": "MOUNTAIN_GORGE",
+      "name_mn": "Нарийн Хавцал",
+      "icon": "⛰️",
+      "desc_mn": "Жадчин ба Хамгаалагч +15% DEF, Морьт -12% ATK",
+      "modifiers": [
+        { "classes": ["Spearman", "Tank"], "defPct": 0.15 },
+        { "classes": ["Cavalry"], "atkPct": -0.12, "spdDelta": -6 }
+      ]
+    },
+    "boss_dialogue": [
+      { "side": "enemy", "card_id": "HC014", "name": "Леонид Хаан", "line": "Энэ нарийн хавцалд танай мянган морьтон ч багтахгүй!" },
+      { "side": "player", "card_id": "HC003", "name": "Сүбээдэй Баатар", "line": "Хавцал бүрийг тойрох арга бий. Урагшаа, цэргүүд ээ!" }
+    ],
+    "enemy_slots": [
+      { "slot": 0, "card_id": "HC019", "levelScale": 0.8 },
+      { "slot": 1, "card_id": "HC014", "levelScale": 0.82 },
+      { "slot": 2, "card_id": "HC127", "levelScale": 0.82 },
+      { "slot": 3, "card_id": "HC126", "levelScale": 0.8 },
+      { "slot": 4, "card_id": "HC030", "levelScale": 0.8 },
+      { "slot": 5, "card_id": "HC039", "levelScale": 0.78 }
+    ]
+  },
+  {
+    "stage_id": 4,
+    "name_mn": "4. Хар Цайзын Хавцал",
+    "name_en": "Dark Castle Canyon",
+    "region_mn": "Дорнод Европын Хавцал",
+    "difficulty": "Дунд",
+    "recommended_power": 6500,
+    "background": "/src/assets/images/battlefield_dark_castle_canyon_1794996058205.jpg",
+    "rewards": { "gold": 840, "gems": 240 },
+    "terrain": {
+      "id": "DARK_FORTRESS",
+      "name_mn": "Цайзын Сүүдэр",
+      "icon": "🏰",
+      "desc_mn": "Хамгаалагч +15% HP, Стратегич +10% ATK",
+      "modifiers": [
+        { "classes": ["Tank"], "hpPct": 0.15 },
+        { "classes": ["Strategist"], "atkPct": 0.1 }
+      ]
+    },
+    "enemy_slots": [
+      { "slot": 0, "card_id": "HC132", "levelScale": 0.85 },
+      { "slot": 1, "card_id": "HC131", "levelScale": 0.86 },
+      { "slot": 2, "card_id": "HC173", "levelScale": 0.85 },
+      { "slot": 3, "card_id": "HC172", "levelScale": 0.86 },
+      { "slot": 4, "card_id": "HC136", "levelScale": 0.84 },
+      { "slot": 5, "card_id": "HC135", "levelScale": 0.84 }
+    ]
+  },
+  {
+    "stage_id": 5,
+    "name_mn": "5. Цагаан Хэрмийн Бүслэлт",
+    "name_en": "Siege of the Great Wall",
+    "region_mn": "Умард Их Хэрэм",
+    "difficulty": "Дунд+",
+    "recommended_power": 7600,
+    "background": "/src/assets/images/battlefield_great_wall_fortress_1794995832678.jpg",
+    "rewards": { "gold": 980, "gems": 270, "dropItemId": "eq_rel_art_war" },
+    "terrain": {
+      "id": "GREAT_WALL",
+      "name_mn": "Өндөр Хэрэм",
+      "icon": "🏯",
+      "desc_mn": "Харваач ба Дэмжигч +15% ATK, Илдчин +8% DEF",
+      "modifiers": [
+        { "classes": ["Archer", "Support"], "atkPct": 0.15 },
+        { "classes": ["Swordsman"], "defPct": 0.08 }
+      ]
+    },
+    "boss_dialogue": [
+      { "side": "enemy", "card_id": "HC175", "name": "Чжу Юаньчжан", "line": "Түмэн газрын Цагаан хэрмийг давах цэрэг төрөөгүй!" },
+      { "side": "player", "card_id": "HC001", "name": "Чингис Хаан", "line": "Хэрэм бүр тэнгэрийн хил биш, морьдын туурайн өмнө нурна!" }
+    ],
+    "enemy_slots": [
+      { "slot": 0, "card_id": "HC040", "levelScale": 0.9 },
+      { "slot": 1, "card_id": "HC038", "levelScale": 0.91 },
+      { "slot": 2, "card_id": "HC175", "levelScale": 0.92 },
+      { "slot": 3, "card_id": "HC121", "levelScale": 0.9 },
+      { "slot": 4, "card_id": "HC033", "levelScale": 0.92 },
+      { "slot": 5, "card_id": "HC037", "levelScale": 0.9 }
+    ]
+  },
+  {
+    "stage_id": 6,
+    "name_mn": "6. Тэнгисийн Их Флотын Тулаан",
+    "name_en": "Grand Naval Armada",
+    "region_mn": "Газрын Дундад Тэнгис",
+    "difficulty": "Дунд+",
+    "recommended_power": 8600,
+    "background": "/src/assets/images/battlefield_naval_deck_1794996056253.jpg",
+    "rewards": { "gold": 1150, "gems": 300, "dropItemId": "eq_wpn_damascus_blade" },
+    "terrain": {
+      "id": "NAVAL_DECK",
+      "name_mn": "Далайн Давалгаа",
+      "icon": "⚓",
+      "desc_mn": "Харваач ба Дэмжигч +15% ATK, Морьт -10 Speed",
+      "modifiers": [
+        { "classes": ["Archer", "Support"], "atkPct": 0.15 },
+        { "classes": ["Cavalry"], "spdDelta": -10 }
+      ]
+    },
+    "boss_dialogue": [
+      { "side": "enemy", "card_id": "HC153", "name": "Хайреддин Барбаросса", "line": "Тэнгисийн тавцан дээр танай морьт цэрэг хүчгүй!" },
+      { "side": "player", "card_id": "HC002", "name": "Хубилай Хаан", "line": "Миний их флот ба их бууны сумыг хүлээж ав!" }
+    ],
+    "enemy_slots": [
+      { "slot": 0, "card_id": "HC154", "levelScale": 0.93 },
+      { "slot": 1, "card_id": "HC157", "levelScale": 0.93 },
+      { "slot": 2, "card_id": "HC036", "levelScale": 0.94 },
+      { "slot": 3, "card_id": "HC153", "levelScale": 0.94 },
+      { "slot": 4, "card_id": "HC159", "levelScale": 0.93 },
+      { "slot": 5, "card_id": "HC156", "levelScale": 0.92 }
+    ]
+  },
+  {
+    "stage_id": 7,
+    "name_mn": "7. Ромын Колизейн Сорилт",
+    "name_en": "Roman Colosseum Clash",
+    "region_mn": "Ромын Эзэнт Гүрэн",
+    "difficulty": "Хүнд",
+    "recommended_power": 9400,
+    "background": "/src/assets/images/battlefield_desert_colosseum_1794995831561.jpg",
+    "rewards": { "gold": 1320, "gems": 340, "dropItemId": "eq_mnt_warhorse" },
+    "terrain": {
+      "id": "COLOSSEUM",
+      "name_mn": "Гладиаторын Дэвжээ",
+      "icon": "🏟️",
+      "desc_mn": "Илдчин ба Жадчин +12% ATK ба Эхлэх Rage +15",
+      "modifiers": [
+        { "classes": ["Swordsman", "Spearman"], "atkPct": 0.12, "startRage": 15 }
+      ]
+    },
+    "boss_dialogue": [
+      { "side": "enemy", "card_id": "HC012", "name": "Юлий Цезарь", "line": "Би ирсэн, би харсан, одоо би ялна!" },
+      { "side": "player", "card_id": "HC001", "name": "Чингис Хаан", "line": "Ромын легионыг Монгол илдээр шалгая!" }
+    ],
+    "enemy_slots": [
+      { "slot": 0, "card_id": "HC128", "levelScale": 0.96 },
+      { "slot": 1, "card_id": "HC062", "levelScale": 0.96 },
+      { "slot": 2, "card_id": "HC012", "levelScale": 0.98 },
+      { "slot": 3, "card_id": "HC129", "levelScale": 0.96 },
+      { "slot": 4, "card_id": "HC130", "levelScale": 0.97 },
+      { "slot": 5, "card_id": "HC168", "levelScale": 0.95 }
+    ]
+  },
+  {
+    "stage_id": 8,
+    "name_mn": "8. Ширэнгэн Ойн Эртний Сүм",
+    "name_en": "Ancient Jungle Temple",
+    "region_mn": "Өмнөд Азийн Ширэнгэ",
+    "difficulty": "Хүнд",
+    "recommended_power": 10200,
+    "background": "/src/assets/images/battlefield_jungle_temple_savanna_1794996055986.jpg",
+    "rewards": { "gold": 1500, "gems": 380 },
+    "terrain": {
+      "id": "JUNGLE_TEMPLE",
+      "name_mn": "Өтгөн Ширэнгэ",
+      "icon": "🌿",
+      "desc_mn": "Эмч ба Туршуул +12% ATK/Эмчилгээ, Морьт -8 Speed",
+      "modifiers": [
+        { "classes": ["Healer", "Assassin"], "atkPct": 0.12 },
+        { "classes": ["Cavalry"], "spdDelta": -8 }
+      ]
+    },
+    "enemy_slots": [
+      { "slot": 0, "card_id": "HC145", "levelScale": 0.99 },
+      { "slot": 1, "card_id": "HC142", "levelScale": 1.0 },
+      { "slot": 2, "card_id": "HC144", "levelScale": 1.0 },
+      { "slot": 3, "card_id": "HC158", "levelScale": 0.98 },
+      { "slot": 4, "card_id": "HC174", "levelScale": 1.0 },
+      { "slot": 5, "card_id": "HC143", "levelScale": 0.98 }
+    ]
+  },
+  {
+    "stage_id": 9,
+    "name_mn": "9. Саваннагийн Их Тулаан",
+    "name_en": "African Savanna Showdown",
+    "region_mn": "Африкийн Саванна",
+    "difficulty": "Хүнд+",
+    "recommended_power": 11000,
+    "background": "/src/assets/images/battlefield_african_savanna_baobab_1794996097409.jpg",
+    "rewards": { "gold": 1680, "gems": 420, "dropItemId": "eq_arm_spartan" },
+    "terrain": {
+      "id": "SAVANNA_HEAT",
+      "name_mn": "Халуун Саванна",
+      "icon": "☀️",
+      "desc_mn": "Бүх Ойрын тулаанч +10% ATK, Эхлэх Rage +10",
+      "modifiers": [
+        { "classes": ["Swordsman", "Spearman", "Cavalry"], "atkPct": 0.1, "startRage": 10 }
+      ]
+    },
+    "enemy_slots": [
+      { "slot": 0, "card_id": "HC147", "levelScale": 1.02 },
+      { "slot": 1, "card_id": "HC148", "levelScale": 1.02 },
+      { "slot": 2, "card_id": "HC122", "levelScale": 1.03 },
+      { "slot": 3, "card_id": "HC149", "levelScale": 1.02 },
+      { "slot": 4, "card_id": "HC124", "levelScale": 1.01 },
+      { "slot": 5, "card_id": "HC146", "levelScale": 1.02 }
+    ]
+  },
+  {
+    "stage_id": 10,
+    "name_mn": "10. Самаркандын Элсэн Шуурга",
+    "name_en": "Gobi & Samarkand Dunes",
+    "region_mn": "Төв Азийн Их Цөл",
+    "difficulty": "Маш Хүнд",
+    "recommended_power": 11800,
+    "background": "/src/assets/images/battlefield_desert_gobi_dunes_1794996094278.jpg",
+    "rewards": { "gold": 1850, "gems": 460, "dropItemId": "eq_rel_paiza" },
+    "terrain": {
+      "id": "SANDSTORM",
+      "name_mn": "Элсэн Шуурга",
+      "icon": "🌪️",
+      "desc_mn": "Стратегич ба Харваач +12% ATK, Явган анги -6 Speed",
+      "modifiers": [
+        { "classes": ["Strategist", "Archer"], "atkPct": 0.12 },
+        { "classes": ["Tank", "Swordsman", "Spearman"], "spdDelta": -6 }
+      ]
+    },
+    "boss_dialogue": [
+      { "side": "enemy", "card_id": "HC024", "name": "Халид ибн Валид", "line": "Цөлийн шуургыг гатлан хүрч ирсэнд хүндэтгэе!" },
+      { "side": "player", "card_id": "HC005", "name": "Зэв Ноён", "line": "Манай сум салхинаас ч хурдан, чиглэлээ алдахгүй!" }
+    ],
+    "enemy_slots": [
+      { "slot": 0, "card_id": "HC024", "levelScale": 1.05 },
+      { "slot": 1, "card_id": "HC152", "levelScale": 1.05 },
+      { "slot": 2, "card_id": "HC021", "levelScale": 1.06 },
+      { "slot": 3, "card_id": "HC150", "levelScale": 1.04 },
+      { "slot": 4, "card_id": "HC025", "levelScale": 1.04 },
+      { "slot": 5, "card_id": "HC151", "levelScale": 1.05 }
+    ]
+  },
+  {
+    "stage_id": 11,
+    "name_mn": "11. Шинэ Тивийн Утаат Хавцал",
+    "name_en": "New World Canyon Smoke",
+    "region_mn": "Америк Тивийн Хавцал",
+    "difficulty": "Маш Хүнд",
+    "recommended_power": 12700,
+    "background": "/src/assets/images/battlefield_new_world_canyon_smoke_1794996098337.jpg",
+    "rewards": { "gold": 2100, "gems": 520, "dropItemId": "eq_wpn_honjo_masamune" },
+    "terrain": {
+      "id": "CANYON_SMOKE",
+      "name_mn": "Утаат Хавцал",
+      "icon": "💨",
+      "desc_mn": "Туршуул ба Харваач +14% ATK, Хамгаалагч +8% DEF",
+      "modifiers": [
+        { "classes": ["Assassin", "Archer"], "atkPct": 0.14 },
+        { "classes": ["Tank"], "defPct": 0.08 }
+      ]
+    },
+    "enemy_slots": [
+      { "slot": 0, "card_id": "HC164", "levelScale": 1.07 },
+      { "slot": 1, "card_id": "HC162", "levelScale": 1.08 },
+      { "slot": 2, "card_id": "HC185", "levelScale": 1.08 },
+      { "slot": 3, "card_id": "HC163", "levelScale": 1.07 },
+      { "slot": 4, "card_id": "HC161", "levelScale": 1.08 },
+      { "slot": 5, "card_id": "HC169", "levelScale": 1.06 }
+    ]
+  },
+  {
+    "stage_id": 12,
+    "name_mn": "12. Мөнх Тэнгэрийн Мөсөн Оргил",
+    "name_en": "Eternal Sky Glacier Summit",
+    "region_mn": "Хархорумын Мөсөн Талбар",
+    "difficulty": "Босс Үе",
+    "recommended_power": 14000,
+    "background": "/src/assets/images/battlefield_frozen_lake_glacier_1794995835963.jpg",
+    "rewards": { "gold": 2800, "gems": 750, "dropItemId": "eq_rel_sulde" },
+    "terrain": {
+      "id": "GLACIER_PEAK",
+      "name_mn": "Хүйтэн Мөсөн Оргил",
+      "icon": "❄️",
+      "desc_mn": "Морьт цэрэг -12 Speed, Хамгаалагч ба Эмч +14% DEF/HP",
+      "modifiers": [
+        { "classes": ["Cavalry"], "spdDelta": -12 },
+        { "classes": ["Tank", "Healer"], "defPct": 0.14, "hpPct": 0.12 }
+      ]
+    },
+    "boss_dialogue": [
+      { "side": "enemy", "card_id": "HC001", "name": "Мөнх Тэнгэрийн Сүүдэр", "line": "Оргилд хүрэх хамгийн сүүлийн сорилт — өөрийн түүхэн сүртэй тулгар!" },
+      { "side": "player", "card_id": "HC008", "name": "Мандухай Хатан", "line": "Хааны үр хойчийн сүлд хэзээ ч бөхийхгүй. Тулаан эхэл!" }
+    ],
+    "enemy_slots": [
+      { "slot": 0, "card_id": "HC139", "levelScale": 1.1 },
+      { "slot": 1, "card_id": "HC006", "levelScale": 1.12 },
+      { "slot": 2, "card_id": "HC001", "levelScale": 1.12 },
+      { "slot": 3, "card_id": "HC005", "levelScale": 1.1 },
+      { "slot": 4, "card_id": "HC003", "levelScale": 1.12 },
+      { "slot": 5, "card_id": "HC002", "levelScale": 1.1 }
+    ]
+  }
+]

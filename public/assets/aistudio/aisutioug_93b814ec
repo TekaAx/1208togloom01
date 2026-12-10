@@ -1,0 +1,63 @@
+Historical Conquerors — Hero Detail / Lore / Tactics + SS Hybrid Progression Developer v6.0,
+Хувилбар,2026-11-19
+Зориулалт,Unity/PlayFab-д импортлохын өмнөх normalized synergy data specification.
+Card ID,HC001–HC180; ID нь roster_no-той 1:1. ID-г дахин дугаарлахгүй.
+Faction mapping,Canonical faction_id / faction_name_mn from Art Bible v2.0 are mapped across all 180 cards; original faction assignments are immutable.
+Rarity,Source rarity from Art Bible is immutable. Runtime design_rarity is a separate field; SS20 = 8 source SS retained + 12 proposed promotions (10 source-S + 2 source-A).
+Normalized model,Card_Master=1 карт/мөр; Synergy_Groups=бүлгийн master; Card_Group_Membership=many-to-many; Special_Bonds/Rivalries=exact card_id links; Military_Formations=tag bucket rules.
+6v6 combat,"Одоогийн 2x3 grid, нэг squad-д 6 unique card_id."
+Group tier,Нэг selected group доторх unique member count: 3/4/5/6. Хамгийн өндөр tier л идэвхжинэ; tier-үүдийг нэмж тооцохгүй.
+Activation slots,Нэг squad-д хамгийн ихдээ 1 primary group + 1 Special Bond + 1 Military Formation. Rivalry нь эсрэг багийн matchup trigger.
+Stack/cap,Ижил stat-ийн group + bond + formation + rivalry бонусыг нийлүүлээд +15%-д cap хийнэ. Ижил effect_id давхар орвол нэг удаа л хэрэглэнэ.
+Unique count,Нэг card_id нэг group-д нэг удаа тоологдоно. Formation-ийн нэг карт олон tag-тай байсан ч зөвхөн нэг requirement bucket бөглөнө.
+Historical labels,canonical=түүхэн баримт; canonical_association=улс/алба/кампанит холбоо; canonical_tradition=хожуу уламжлал; what_if=зохиомол баг/хослол.
+Unit archetypes,Generic unit-ийн unit_tags нь gameplay ангилал; тодорхой хааны үед яг энэ нэртэй анги байсан гэсэн баталгаа биш.
+Risk flags,"HC028 Janissary Musketeer үеийн зөрүүтэй; HC072 Gladiator arena combatant; HC107 Shaolin Monk, HC108 Ninja conventional field unit биш; HC035/095/117/131/137/148 маргаантай/домгийн шинжтэй."
+Sources,"Sources sheet-д эх сурвалжийн нэр, publisher, URL, checked_date, ашигласан хүрээ, хязгаарлалт бүртгэсэн."
+Historical audit limitation,"180 картын бүх намтар, улс төрийн харьяалал, он цаг, role/unit/class tag бүрийг тус тусад нь академик эхээр бүрэн шалгасан гэж үзэхгүй. Сонгосон холбоос/бүлэг/эрсдэлийг шалгасан developer-ready draft."
+Implementation note,Production server дээр group membership болон exact link validation-ийг сервер талд хийнэ; client зөвхөн серверээс ирсэн effect-ийг харуулна.
+Recommended import order,1) Card_Master 2) Synergy_Groups 3) Card_Group_Membership 4) Special_Bonds 5) Rivalries 6) Military_Formations 7) Unit_Combinations 8) Bonus_Rules.
+,
+Voice & Ultimate layer,"Voice_Ultimate_Master contains 180 Mongolian voice scripts, historical identity labels, ultimate target logic and balance numbers."
+Audio status,All asset IDs are placeholders; WAV/OGG recordings have not been produced.
+Target balance,See Ultimate_Target_Templates and Ultimate_Balance_Rules for per-target coefficients and modifiers.
+Historical quote policy,Only HC041 Modu and HC012 Caesar are labeled translated historical quotations; all other lines are original inspired writing or collective unit barks.
+Battle integration,Ultimate target patterns use the existing 6v6 / 2x3 Battle_Rules structure.
+Validation,"Voice_Ultimate_Validation reports coverage, ID integrity, balance bounds and source/recording caveats."
+Hero Detail UI,4 tab бүтэц: Stats / Skills / Tactics / History. Voice + Share header actions.
+Lore data source,Pasted text(4).txt — Historical Conquerors 180 Character Art Prompt Bible v2.0; source reference SRC001.
+Faction mapping update,Art Bible v2.0-оос 4 faction name батлагдсан тул Card_Master.primary_faction болон Faction_Config шинэчлэгдсэн.
+Rarity mapping update,Art Bible v2.0-ийн SS/S/A/B/C/D утгыг Card_Master.rarity_placeholder баганад оруулсан.
+140 candidate status,HC041–HC180 нь candidate_140_pending сегмент бөгөөд roster selection эцэслэн баталгаажаагүй гэж ил тод хадгалсан.
+Terrain affinity,"Primary terrain +6%, secondary +3%; бусад terrain-д нэмэлт bonus байхгүй, terrain mismatch penalty автоматаар оноохгүй."
+Tactical counters,Hero_Counter_Strategies дахь counter pair-ууд gameplay counter; historical rivalry биш.
+Historical status,Бодит/домог/маргаантай/нийлмэл нэгж гэсэн эх сурвалжийн статусыг Hero_Lore_Master болон Historical_Facts-д хадгална.
+Affinity unlock,"Affinity level 1/3/5 нь гарал, гол үйл явдал, баримт ба тайлбарын архив нээнэ; түүхэн нотолгоогүй нууц түүх зохиохгүй."
+Numeric stats limitation,HP/ATK/DEF/SPD болон 6 item slot-ын бодит тохиргоо тусдаа Unit Balance / Inventory data шаарддаг; одоогоор тоон утга өгөөгүй.
+Skills limitation,Ultimate нь Voice_Ultimate_Master-тэй холбогдсон. Basic attack болон 3rd-hit effect нь тусдаа skill sheet-ээр дараа хөгжүүлнэ.
+JSON runtime export,heroes_lore_tactics_v6.json contains HC001–HC180 profiles and the v6 SS rarity / progression design layer.
+Art Bible mapping sheet,"Card_Master_ArtBible_Mapping — 180 cards, exact faction / source-rarity / roster-approval mapping from the user-supplied Art Bible."
+Additional source registry,Source_References_Additional — provenance for the user-supplied Art Bible source.
+SS Rarity System v6.0,Hybrid SS20: 8 source SS retained + 8 user-priority promotions + 4 supplementary promotions to reach the 20-identity target.
+Source rarity preservation,Source rarity and Card_Master_ArtBible_Mapping are unchanged; design_rarity is the separate game-design field.
+Faction SS balance,Source-faction distribution: Steppe 5 / Western 5 / Desert 6 / Eastern 4; source faction_id is not modified to force parity.
+Candidate approval,candidate_140_pending approvals remain unchanged; SS rarity design is not roster approval. Pending entries require roster approval before production pool release.
+Historical form progression,10 featured progression paths; 6 showcased historical-era variant pairs; 33 playable forms + 1 archive-only childhood form; no new card_id.
+Unique person deployment,unique_person_group_id rejects two forms of the same real person in one squad.
+Childhood scene policy,HC001 childhood Temujin remains archive-only and non-combat.
+SS / progression sheets,"SS_System_Design, SS_Roster_Mapping, Rarity_Balance, Faction_SS_Target, SS_Promotion_Priorities, Progression_Paths, Hero_Forms, Progression_Rules, SS_Form_Sources, Variant_Awakening_Eras, Awakening_Acquisition, Awakening_Economy, SS_Candidate_Backlog."
+SS acquisition routes,Direct SS summon OR same-card_id progression: card star level 5 + Chronicle Chapter 4 + ITEM_TENGER_SEAL; direct summon unlocks the final form immediately.
+Awakening material,ITEM_TENGER_SEAL = Тэнгэрийн Тамга; shop-eligible but has deterministic free earning routes; not paywall-exclusive.
+SS pool cap,Exactly 20 unique SS card_id identities in the direct summon plan. Variants use form_id and do not create extra card_ids or summon identities.
+Progression-only SS form,HC003 Subutai F02 is an extra SS-rarity progression form only; excluded from the SS20 direct summon identity pool.
+Balance guardrails,Team buffs obey +15% same-stat cap; shield and DEF penetration are capped; temporary DEF buff ignore may be 100% but innate DEF penetration is capped at 35%.
+Promotion priority split,The 8 user-requested promotions are separated from 4 supplementary picks in SS_Promotion_Priorities; prior-v4 candidates are retained in SS_Candidate_Backlog.
+Combat Class System,v1.0 — 9 gameplay classes mapped to all HC001-HC180 cards.
+Primary class,Exactly one primary_class_id per card; no double class badges. Secondary historical roles stay in specialization_tags.
+Class badge UI,"Generated class logo in card top-right corner; relative size 12% card width, 44-72 px; shape + color + label."
+Balance baseline,"+25% class advantage, -20% countered damage; control/heal use separate multipliers; one damage matchup per hit."
+Class roster,See Hero_Class_Assignment and Class_Distribution; 180 unique card_id rows.
+Class logos,Generated PNG assets in Historical_Conquerors_Class_Icons_v1; Unity path Assets/Addressables/UI/ClassIcons/.
+Historical accuracy,"Primary class is a gameplay interpretation, not a claim that the historical person served in a unit with that modern game label."
+Production gate,Class matchup values are initial balancing baseline; 6v6 battle simulation and playtesting required before production.
+Import order,Class_Dictionary → Hero_Class_Assignment → Class_Matchups/Class_Matchup_Matrix → Unity UI badge binding.

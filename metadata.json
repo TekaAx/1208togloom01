@@ -1,0 +1,6 @@
+{
+  "name": "Unity 6 URP UI Card Shine Shader Studio",
+  "description": "Unity 6 (URP) 2D UI Image картны хүрээний алтан шаргал гэрэл (Shine/Glint) HLSL шейдер үүсгэгч, Inspector тохиргоо болон бодит цагийн симулятор.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
